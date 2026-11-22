@@ -39,25 +39,19 @@ def _position_row(
         entry_px = _num(doc.get("entry_price"))
     last_close = _num(doc.get("last_close"))
 
-    market_value = _num(doc.get("market_value"))
-    if last_close is not None:
-        # Always re-derive: shares * last_close is the definition, the stored field can lag a share-count change.
-        market_value = shares * last_close
+    # A stored market value can be stale after a share-count or price update.
+    market_value = shares * last_close if last_close is not None else None
     outlay = _num(doc.get("entry_outlay"))
     if outlay is None and entry_px is not None:
         outlay = shares * entry_px
 
-    pnl = _num(doc.get("unrealized_pnl"))
-    if last_close is not None and outlay is not None:
-        pnl = market_value - outlay  # net of entry fees, before exit costs
+    pnl = market_value - outlay if market_value is not None and outlay is not None else None
 
     gain_pct = None
     if entry_px and last_close is not None and entry_px > 0:
         gain_pct = (last_close / entry_px - 1.0) * 100.0
 
     peak_px = _num(doc.get("peak_price"))
-    if peak_px is None and last_close is not None and entry_px is not None:
-        peak_px = max(entry_px, last_close)
 
     peak_gain_pct = None
     if entry_px and peak_px is not None and entry_px > 0:
@@ -94,16 +88,38 @@ def _position_row(
     }
 
 
-def _trade_row(doc: Dict[str, Any]) -> Dict[str, Any]:
-    raw_ret = _num(doc.get("return_pct"))
-    ret_pct = None
-    if raw_ret is not None:
-        ret_pct = raw_ret * 100.0 if abs(raw_ret) < 2.0 else raw_ret
+def _trade_row(doc: Dict[str, Any], price_bars=None) -> Dict[str, Any]:
+    # TradeModel.return_pct is already in percentage points. Guessing its unit
+    # from magnitude turns a +1.25% return into +125%.
+    ret_pct = _num(doc.get("return_pct"))
+    entry_px = _num(doc.get("entry_price"))
+    peak_px = _num(doc.get("peak_price"))
+    peak_source = (doc.get("peak_source") or "RECORDED_POSITION_HIGH") if peak_px is not None else None
+    if peak_px is None and price_bars is not None:
+        entry_date = str(doc.get("entry_date") or "")[:10]
+        exit_date = str(doc.get("exit_date") or "")[:10]
+        if entry_date and exit_date and entry_date < exit_date:
+            # Legacy trades did not persist the peak. An EOD high is an
+            # estimate: the entry-day high could precede the 09:16 fill.
+            bars = price_bars.find(
+                {"symbol": doc.get("symbol"), "date": {"$gte": entry_date, "$lt": exit_date}}
+            )
+            highs = [_num(bar.get("high")) for bar in bars]
+            highs = [value for value in highs if value is not None and value > 0]
+            if highs:
+                peak_px = max(highs + ([entry_px] if entry_px is not None and entry_px > 0 else []))
+                peak_source = "DAILY_HIGH_ESTIMATE"
+
+    peak_gain_pct = (
+        (peak_px / entry_px - 1.0) * 100.0
+        if peak_px is not None and entry_px is not None and entry_px > 0
+        else None
+    )
 
     return {
         "symbol": doc.get("symbol"),
         "entry_date": doc.get("entry_date"),
-        "entry_price": _num(doc.get("entry_price")),
+        "entry_price": entry_px,
         "exit_date": doc.get("exit_date"),
         "exit_price": _num(doc.get("exit_price")),
         "shares": int(_num(doc.get("shares")) or 0),
@@ -111,6 +127,9 @@ def _trade_row(doc: Dict[str, Any]) -> Dict[str, Any]:
         "gross_pnl": _num(doc.get("gross_pnl")),
         "net_pnl": _num(doc.get("net_pnl")),
         "return_pct": ret_pct,
+        "peak_price": peak_px,
+        "peak_gain_pct": peak_gain_pct,
+        "peak_source": peak_source,
         "exit_reason": doc.get("exit_reason") or "EXIT",
     }
 
@@ -129,6 +148,19 @@ def _order_row(doc: Dict[str, Any]) -> Dict[str, Any]:
     }
 
 
+def _execution_row(doc: Dict[str, Any]) -> Dict[str, Any]:
+    return {
+        "session_date": doc.get("session_date") or str(doc.get("executed_at") or "")[:10],
+        "symbol": doc.get("symbol"),
+        "action": doc.get("action"),
+        "shares": int(_num(doc.get("shares")) or 0),
+        "raw_price": _num(doc.get("raw_price")),
+        "fill_price": _num(doc.get("fill_price")),
+        "fees": _num(doc.get("fees")),
+        "net_cash": _num(doc.get("net_cash")),
+    }
+
+
 def _strategy_block(db, sdoc: Dict[str, Any], mode: str) -> Dict[str, Any]:
     sid = sdoc["strategy_id"]
 
@@ -136,21 +168,12 @@ def _strategy_block(db, sdoc: Dict[str, Any], mode: str) -> Dict[str, Any]:
     pending_orders = []
     pending_by_sym = {}
     if orders_col is not None:
-        try:
-            o_docs = list(
-                orders_col.find({
-                    "strategy_id": sid,
-                    "mode": mode,
-                    "status": "PENDING_OPEN",
-                })
-            )
-            for o in o_docs:
-                row = _order_row(o)
-                pending_orders.append(row)
-                if row.get("symbol"):
-                    pending_by_sym[row["symbol"]] = row
-        except Exception:
-            pass
+        o_docs = list(orders_col.find({"strategy_id": sid, "mode": mode, "status": "PENDING_OPEN"}))
+        for o in o_docs:
+            row = _order_row(o)
+            pending_orders.append(row)
+            if row.get("symbol"):
+                pending_by_sym[row["symbol"]] = row
 
     pos_docs = list(db.positions.find({"strategy_id": sid, "mode": mode}))
     rows = [_position_row(p, pending_by_sym) for p in pos_docs]
@@ -158,21 +181,21 @@ def _strategy_block(db, sdoc: Dict[str, Any], mode: str) -> Dict[str, Any]:
     trades_col = getattr(db, "trades", None)
     closed_trades = []
     if trades_col is not None:
-        try:
-            t_docs = list(
-                trades_col.find({"strategy_id": sid, "mode": mode})
-                .sort("exit_date", -1)
-                .limit(20)
-            )
-            closed_trades = [_trade_row(t) for t in t_docs]
-        except Exception:
-            pass
+        t_docs = list(trades_col.find({"strategy_id": sid, "mode": mode}))
+        t_docs.sort(key=lambda t: str(t.get("exit_date") or ""), reverse=True)
+        price_bars = getattr(db, "upstox_fulltier_daily", None)
+        closed_trades = [_trade_row(t, price_bars) for t in t_docs[:20]]
+
+    executions_col = getattr(db, "executions", None)
+    recent_executions = []
+    if executions_col is not None:
+        e_docs = list(executions_col.find({"strategy_id": sid, "mode": mode})
+                      .sort("executed_at", -1).limit(20))
+        recent_executions = [_execution_row(e) for e in e_docs]
 
     unpriced = [r["symbol"] for r in rows if r["market_value"] is None]
-    holdings = sum(
-        r["market_value"] for r in rows if r["market_value"] is not None
-    )
-    pnl_total = sum(r["pnl"] for r in rows if r["pnl"] is not None)
+    holdings = sum(r["market_value"] for r in rows) if not unpriced else None
+    pnl_total = sum(r["pnl"] for r in rows) if all(r["pnl"] is not None for r in rows) else None
 
     cash = _num(sdoc.get("cash"))
     nav_rows = list(
@@ -185,7 +208,7 @@ def _strategy_block(db, sdoc: Dict[str, Any], mode: str) -> Dict[str, Any]:
         cash = _num(last_nav.get("cash"))
 
     initial = _num(sdoc.get("initial_capital"))
-    total = (cash + holdings) if cash is not None else None
+    total = (cash + holdings) if cash is not None and holdings is not None else None
     ret_pct = (
         ((total / initial - 1.0) * 100.0)
         if (total is not None and initial)
@@ -201,14 +224,13 @@ def _strategy_block(db, sdoc: Dict[str, Any], mode: str) -> Dict[str, Any]:
     rows.sort(key=lambda r: (r["gain_pct"] is None, -(r["gain_pct"] or 0.0)))
 
     realized = _num(sdoc.get("realized_pnl"))
-    if realized is None and closed_trades:
-        realized = sum(
-            t["net_pnl"] for t in closed_trades if t["net_pnl"] is not None
-        )
+    if trades_col is not None:
+        amounts = [_num(t.get("net_pnl")) for t in t_docs]
+        realized = sum(amounts) if all(a is not None for a in amounts) else None
 
     total_pnl = None
-    if realized is not None or pnl_total is not None:
-        total_pnl = (realized or 0.0) + (pnl_total or 0.0)
+    if realized is not None and pnl_total is not None:
+        total_pnl = realized + pnl_total
 
     return {
         "strategy_id": sid,
@@ -232,6 +254,8 @@ def _strategy_block(db, sdoc: Dict[str, Any], mode: str) -> Dict[str, Any]:
         "unpriced_symbols": unpriced,
         "positions": rows,
         "closed_trades": closed_trades,
+        "closed_trades_count": len(t_docs) if trades_col is not None else 0,
+        "recent_executions": recent_executions,
         "pending_orders": pending_orders,
     }
 
@@ -265,25 +289,26 @@ def build_snapshot(db, mode: str = "paper") -> Dict[str, Any]:
         vals = [b[key] for b in visible if b.get(key) is not None]
         return sum(vals) if vals else None
 
-    total = _sum("total_value")
+    total = _sum("total_value") if all(b["total_value"] is not None for b in visible) else None
+    holdings_total = _sum("holdings_value") if all(b["holdings_value"] is not None for b in visible) else None
     initial = _sum("initial_capital")
-    realized_sum = _sum("realized_pnl")
-    unrealized_sum = _sum("unrealized_pnl")
+    realized_sum = _sum("realized_pnl") if all(b["realized_pnl"] is not None for b in visible) else None
+    unrealized_sum = _sum("unrealized_pnl") if all(b["unrealized_pnl"] is not None for b in visible) else None
     total_pnl_sum = None
-    if realized_sum is not None or unrealized_sum is not None:
-        total_pnl_sum = (realized_sum or 0.0) + (unrealized_sum or 0.0)
+    if realized_sum is not None and unrealized_sum is not None and all(b["total_pnl"] is not None for b in visible):
+        total_pnl_sum = realized_sum + unrealized_sum
 
     totals = {
         "initial_capital": initial,
         "cash": _sum("cash"),
-        "holdings_value": _sum("holdings_value"),
+        "holdings_value": holdings_total,
         "total_value": total,
         "realized_pnl": realized_sum,
         "unrealized_pnl": unrealized_sum,
         "total_pnl": total_pnl_sum,
         "open_positions": sum(b["open_positions"] for b in visible),
         "closed_trades_count": sum(
-            len(b.get("closed_trades", [])) for b in visible
+            b["closed_trades_count"] for b in visible
         ),
         "pending_orders_count": sum(
             len(b.get("pending_orders", [])) for b in visible
@@ -328,6 +353,7 @@ h1{font-size:18px;margin:0 0 4px}
 table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
 th,td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
 th{color:var(--mut);font-weight:500;font-size:12px;text-align:right;cursor:pointer;user-select:none}
+tbody tr:hover{background:rgba(139,152,168,.08)}
 td{text-align:right}
 th:first-child,td:first-child{text-align:left}
 .up{color:var(--up)}.down{color:var(--down)}.warn{color:var(--warn)}.mut{color:var(--mut)}
@@ -448,11 +474,37 @@ const TRADE_COLS = [
   ["shares", "Shares", r => r.shares.toLocaleString("en-IN"), null],
   ["entry_date", "Entry Date", r => r.entry_date || "-", null],
   ["entry_price", "Entry Price", r => px(r.entry_price), null],
+  ["peak_price", "Peak high", r => px(r.peak_price), null],
+  ["peak_gain_pct", "Peak %", r => pct(r.peak_gain_pct), r => cls(r.peak_gain_pct)],
+  ["peak_source", "Peak source", r => r.peak_source === "DAILY_HIGH_ESTIMATE" ? "EOD estimate" : (r.peak_source ? "Held high" : "-"), r => r.peak_source === "DAILY_HIGH_ESTIMATE" ? "warn" : "mut"],
   ["hold_days", "Days", r => r.hold_days == null ? "-" : String(r.hold_days), null],
   ["net_pnl", "Net P&L (Rs)", r => (r.net_pnl == null ? "-" : (r.net_pnl >= 0 ? "+" : "") + inr(r.net_pnl)), r => cls(r.net_pnl)],
   ["return_pct", "Return %", r => pct(r.return_pct), r => cls(r.return_pct)],
   ["exit_reason", "Exit Reason", r => r.exit_reason || "EXIT", null],
 ];
+
+const EXEC_COLS = [
+  ["session_date", "Session", r => r.session_date || "-", null],
+  ["symbol", "Symbol", r => r.symbol || "-", null],
+  ["action", "Side", r => r.action || "-", r => r.action === "SELL" ? "down" : "up"],
+  ["shares", "Shares", r => r.shares.toLocaleString("en-IN"), null],
+  ["raw_price", "Open / quote", r => px(r.raw_price), null],
+  ["fill_price", "Model fill", r => px(r.fill_price), null],
+  ["fees", "Fees (Rs)", r => px(r.fees), null],
+  ["net_cash", "Cash change (Rs)", r => inr(r.net_cash), r => cls(r.net_cash)],
+];
+
+function executionTable(executions) {
+  const head = el("tr");
+  for (const [, label] of EXEC_COLS) head.append(el("th", null, label));
+  const tb = el("tbody");
+  for (const r of executions) {
+    const tr = el("tr");
+    for (const [, , f, c] of EXEC_COLS) tr.append(el("td", {class: c ? c(r) : ""}, f(r)));
+    tb.append(tr);
+  }
+  return el("div", {class: "tw"}, el("table", null, el("thead", null, head), tb));
+}
 
 function closedTradesTable(trades) {
   const head = el("tr");
@@ -496,11 +548,13 @@ function render(d) {
       kpi("Unrealised P&L", "Rs " + inr(s.unrealized_pnl), cls(s.unrealized_pnl)),
       kpi("Total P&L", "Rs " + inr(s.total_pnl), cls(s.total_pnl)),
       kpi("Positions", String(s.open_positions)),
+      kpi("Closed exits", String(s.closed_trades_count)),
+      kpi("Last execution", s.last_execution_date || "-"),
       kpi("Last EOD run", s.last_nav_date || "-"));
     const card = el("div", {class: "card"}, h, k);
 
     if (s.unpriced_symbols.length)
-      card.append(el("div", {class: "warn"}, "No price for: " + s.unpriced_symbols.join(", ") + " (excluded from holdings value)"));
+      card.append(el("div", {class: "warn"}, "Valuation unavailable: no last close for " + s.unpriced_symbols.join(", ")));
 
     card.append(el("div", {class: "sect-title"}, "Open Positions (" + s.positions.length + ")"));
     card.append(s.positions.length ? posTable(s) : el("div", {class: "mut"}, "No open positions - all cash."));
@@ -510,9 +564,16 @@ function render(d) {
       card.append(pendingOrdersTable(s.pending_orders));
     }
 
+    if (s.recent_executions && s.recent_executions.length) {
+      card.append(el("div", {class: "sect-title"}, "Recent " + d.mode + " executions (latest " + s.recent_executions.length + ")"));
+      card.append(executionTable(s.recent_executions));
+      card.append(el("div", {class: "note"}, d.mode === "paper" ? "Model fills and fees from the execution ledger; these are not broker confirmations." : "Executions from the account ledger."));
+    }
+
     if (s.closed_trades && s.closed_trades.length) {
       card.append(el("div", {class: "sect-title"}, "Recent Exits / Closed Trades (" + s.closed_trades.length + ")"));
       card.append(closedTradesTable(s.closed_trades));
+      card.append(el("div", {class: "note"}, "Peak high is the highest recorded held-session daily high. Legacy exits without a saved peak use an EOD estimate; an entry-day high may have preceded the 09:16 paper fill. Return % is net trade return after costs."));
     }
 
     root.append(card);

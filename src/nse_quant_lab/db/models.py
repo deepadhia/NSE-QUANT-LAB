@@ -98,6 +98,9 @@ class TradeModel:
     return_pct: float
     exit_reason: str
     exec_id: Optional[str] = None       # idempotency key: one trade per execution
+    peak_price: Optional[float] = None  # highest recorded held-session high
+    peak_gain_pct: Optional[float] = None
+    peak_source: Optional[str] = None
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
     def to_dict(self) -> Dict[str, Any]:

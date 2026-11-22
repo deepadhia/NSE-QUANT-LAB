@@ -539,6 +539,13 @@ class PaperTradingManager:
         ret_pct = (net_pnl / outlay) * 100.0 if outlay > 0 else 0.0
         pos_entry_slip = float(pos.get("entry_slip_loss", (entry_fill_px - entry_price) * shares))
         exit_slip = (open_price - fill_price) * shares
+        peak_price = pos.get("peak_price")
+        try:
+            peak_price = float(peak_price) if peak_price is not None else None
+            if peak_price is not None and (not np.isfinite(peak_price) or peak_price <= 0):
+                peak_price = None
+        except (TypeError, ValueError):
+            peak_price = None
         trade_model = TradeModel(
             strategy_id=self.config.strategy_id,
             mode=self._mode,
@@ -556,6 +563,9 @@ class PaperTradingManager:
             return_pct=round(ret_pct, 4),
             exit_reason=order.get("reason") or "FORCED_DELISTING_LIQUIDATION",
             exec_id=exec_id,
+            peak_price=peak_price,
+            peak_gain_pct=round((peak_price / entry_fill_px - 1.0) * 100.0, 4) if peak_price is not None and entry_fill_px > 0 else None,
+            peak_source="RECORDED_POSITION_HIGH" if peak_price is not None else None,
         )
         try:
             self.db.trades.insert_one(trade_model.to_dict())

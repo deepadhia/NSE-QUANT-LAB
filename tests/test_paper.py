@@ -133,6 +133,27 @@ class MockMongoDbWrapper:
         return True
 
 
+def test_closed_trade_persists_held_peak_and_percent_units():
+    db = MockMongoDbWrapper()
+    cfg = PaperTradingConfig(strategy_id="peak_test", telegram_enabled=False)
+    mgr = PaperTradingManager(TrendMomentumStrategy(cfg), cfg, db)
+    mgr._record_trade(
+        pos={"entry_date": "2026-11-05", "entry_price": 100.0,
+             "entry_fill_price": 100.0, "entry_outlay": 1000.0,
+             "peak_price": 125.0},
+        order={"symbol": "PEAK", "reason": "TEST_EXIT"},
+        shares=10, open_price=110.0, fill_price=109.0,
+        net_proceeds=1080.0, fees_total=10.0,
+        execution_date=pd.Timestamp("2026-11-17"),
+        date_str="2026-11-17", exec_id="EXEC_PEAK_TEST",
+    )
+    trade = db.trades.find_one({"exec_id": "EXEC_PEAK_TEST"})
+    assert trade["peak_price"] == 125.0
+    assert trade["peak_gain_pct"] == 25.0
+    assert trade["peak_source"] == "RECORDED_POSITION_HIGH"
+    assert trade["return_pct"] == 8.0
+
+
 def test_paper_trading_lifecycle():
     """
     Tests end-to-end forward paper trading workflow:

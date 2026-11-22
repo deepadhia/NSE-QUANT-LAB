@@ -24,6 +24,7 @@ class FakeDb:
         self.daily_nav = InMemoryCollection()
         self.trades = InMemoryCollection()
         self.orders = InMemoryCollection()
+        self.executions = InMemoryCollection()
 
 
 def _seed():
@@ -48,7 +49,9 @@ def _seed():
 
 
 def test_snapshot_values_are_rederived_and_hand_checkable():
-    snap = build_snapshot(_seed(), "paper")
+    db = _seed()
+    db.positions.docs = [p for p in db.positions.docs if p.get("symbol") != "NOPX"]
+    snap = build_snapshot(db, "paper")
     a = next(s for s in snap["strategies"] if s["strategy_id"] == "A")
     win = next(p for p in a["positions"] if p["symbol"] == "WIN")
     lose = next(p for p in a["positions"] if p["symbol"] == "LOSE")
@@ -68,7 +71,7 @@ def test_snapshot_values_are_rederived_and_hand_checkable():
     assert a["last_nav_date"] == "2026-11-07"
     assert win["weight_pct"] == pytest.approx(12_000.0 / 421_000.0 * 100.0)
     assert [p["symbol"] for p in a["positions"]][0] == "WIN"     # best gain first, unpriced last
-    assert a["positions"][-1]["symbol"] == "NOPX"
+    assert a["positions"][-1]["symbol"] == "LOSE"
 
 
 def test_missing_price_is_flagged_not_zeroed():
@@ -76,18 +79,29 @@ def test_missing_price_is_flagged_not_zeroed():
     nopx = next(p for p in a["positions"] if p["symbol"] == "NOPX")
     assert nopx["last_close"] is None and nopx["gain_pct"] is None and nopx["market_value"] is None
     assert a["unpriced_symbols"] == ["NOPX"]
+    assert a["holdings_value"] is None and a["total_value"] is None
+    assert a["return_pct"] is None and a["unrealized_pnl"] is None
+    assert build_snapshot(_seed(), "paper")["totals"]["total_value"] is None
+
+
+def test_missing_peak_is_not_fabricated_from_last_close():
+    a = next(s for s in build_snapshot(_seed(), "paper")["strategies"] if s["strategy_id"] == "A")
+    win = next(p for p in a["positions"] if p["symbol"] == "WIN")
+    assert win["peak_price"] is None and win["peak_gain_pct"] is None
 
 
 def test_modes_are_isolated_and_archived_empty_hidden_and_totals_reconcile():
-    paper = build_snapshot(_seed(), "paper")
+    db = _seed()
+    db.positions.docs = [p for p in db.positions.docs if p.get("symbol") != "NOPX"]
+    paper = build_snapshot(db, "paper")
     assert {s["strategy_id"] for s in paper["strategies"]} == {"A", "B"}   # no real-mode account, no empty archived one
     assert paper["totals"]["total_value"] == pytest.approx(421_000.0 + 500_000.0)
     assert paper["totals"]["cash"] == pytest.approx(900_000.0)
-    assert paper["totals"]["open_positions"] == 3
-    real = build_snapshot(_seed(), "real")
+    assert paper["totals"]["open_positions"] == 2
+    real = build_snapshot(db, "real")
     assert [s["strategy_id"] for s in real["strategies"]] == ["R"]
     with pytest.raises(ValueError):
-        build_snapshot(_seed(), "backtest")
+        build_snapshot(db, "backtest")
 
 
 def test_nan_and_garbage_never_become_numbers():
@@ -217,9 +231,83 @@ def test_closed_trades_and_realized_pnl_reconciliation():
     assert t["symbol"] == "HFCL"
     assert t["net_pnl"] == -1111.38
     assert a["realized_pnl"] == pytest.approx(-1111.38)
-    assert a["total_pnl"] == pytest.approx(-1111.38 + a["unrealized_pnl"])
+    assert a["total_pnl"] is None  # one open position has no price
     assert snap["totals"]["realized_pnl"] == pytest.approx(-1111.38)
     assert snap["totals"]["closed_trades_count"] == 1
+
+
+def test_exited_position_peak_high_is_derived_only_before_open_exit():
+    db = _seed()
+    db.upstox_fulltier_daily = InMemoryCollection()
+    db.upstox_fulltier_daily.docs += [
+        {"symbol": "HFCL", "date": "2026-11-05", "high": 230.95},
+        {"symbol": "HFCL", "date": "2026-11-16", "high": 220.0},
+        {"symbol": "HFCL", "date": "2026-11-17", "high": 300.0},  # after the sell open
+    ]
+    db.trades.docs.append({
+        "strategy_id": "A", "mode": "paper", "symbol": "HFCL",
+        "entry_date": "2026-11-05", "entry_price": 225.79,
+        "exit_date": "2026-11-17", "exit_price": 188.44,
+        "shares": 29, "net_pnl": -1111.38, "return_pct": -16.95,
+    })
+    trade = next(s for s in build_snapshot(db, "paper")["strategies"] if s["strategy_id"] == "A")["closed_trades"][0]
+    assert trade["peak_price"] == pytest.approx(230.95)
+    assert trade["peak_gain_pct"] == pytest.approx((230.95 / 225.79 - 1) * 100)
+    assert trade["peak_source"] == "DAILY_HIGH_ESTIMATE"
+
+
+def test_closed_trade_return_uses_trade_models_percent_unit():
+    db = _seed()
+    db.trades.docs.append({
+        "strategy_id": "A", "mode": "paper", "symbol": "SMALL",
+        "entry_price": 100.0, "exit_price": 101.25,
+        "exit_date": "2026-11-18", "shares": 10,
+        "net_pnl": 12.5, "return_pct": 1.25,
+        "peak_price": 104.0,
+    })
+    trade = next(s for s in build_snapshot(db, "paper")["strategies"] if s["strategy_id"] == "A")["closed_trades"][0]
+    assert trade["return_pct"] == pytest.approx(1.25)
+    assert trade["peak_gain_pct"] == pytest.approx(4.0)
+    assert trade["peak_source"] == "RECORDED_POSITION_HIGH"
+
+
+def test_realized_pnl_and_exit_count_use_full_ledger():
+    db = _seed()
+    db.trades.docs = [
+        {"strategy_id": "A", "mode": "paper", "symbol": f"T{i}",
+         "exit_date": f"2026-11-{i + 1:02d}", "net_pnl": 10.0}
+        for i in range(25)
+    ]
+    a = next(s for s in build_snapshot(db, "paper")["strategies"] if s["strategy_id"] == "A")
+    assert len(a["closed_trades"]) == 20
+    assert a["closed_trades_count"] == 25
+    assert a["realized_pnl"] == 250.0
+
+
+def test_closed_trade_query_failure_is_not_hidden():
+    db = _seed()
+    class BrokenTrades:
+        def find(self, *_args, **_kwargs):
+            raise RuntimeError("trade ledger unavailable")
+    db.trades = BrokenTrades()
+    with pytest.raises(RuntimeError, match="trade ledger unavailable"):
+        build_snapshot(db, "paper")
+
+
+def test_recent_executions_show_ledger_values_and_stay_mode_isolated():
+    db = _seed()
+    db.executions.docs += [
+        {"strategy_id": "A", "mode": "paper", "symbol": "HFCL", "action": "SELL",
+         "shares": 29, "raw_price": 188.6, "fill_price": 188.4403,
+         "fees": 8.0, "net_cash": 5456.77, "session_date": "2026-11-17",
+         "executed_at": "2026-11-17T03:46:00Z"},
+        {"strategy_id": "A", "mode": "real", "symbol": "SECRET", "action": "BUY",
+         "shares": 1, "executed_at": "2026-11-18T03:46:00Z"},
+    ]
+    a = next(s for s in build_snapshot(db, "paper")["strategies"] if s["strategy_id"] == "A")
+    assert len(a["recent_executions"]) == 1
+    assert a["recent_executions"][0]["fill_price"] == pytest.approx(188.4403)
+    assert a["recent_executions"][0]["session_date"] == "2026-11-17"
 
 
 def test_pending_orders_tagging_on_open_positions():

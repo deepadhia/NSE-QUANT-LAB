@@ -83,10 +83,27 @@ else
 fi
 
 DASHBOARD_SERVICE="nse-quant-lab-dashboard.service"
+DASHBOARD_EXPECTED=false
 if systemctl is-active --quiet "$DASHBOARD_SERVICE"; then
+    DASHBOARD_EXPECTED=true
     echo "--> Restarting $DASHBOARD_SERVICE..."
     sudo systemctl restart "$DASHBOARD_SERVICE"
-    echo "--> Dashboard service restarted successfully."
+elif systemctl is-enabled --quiet "$DASHBOARD_SERVICE" 2>/dev/null; then
+    DASHBOARD_EXPECTED=true
+    echo "--> Starting enabled $DASHBOARD_SERVICE..."
+    sudo systemctl start "$DASHBOARD_SERVICE"
+else
+    echo "--> DASHBOARD NOT DEPLOYED: $DASHBOARD_SERVICE is inactive and not enabled."
+    echo "    Install and enable deploy/service/$DASHBOARD_SERVICE before expecting a dashboard restart."
+fi
+if [ "$DASHBOARD_EXPECTED" = true ]; then
+    sleep 2
+    if ! systemctl is-active --quiet "$DASHBOARD_SERVICE"; then
+        echo "❌ ERROR: $DASHBOARD_SERVICE failed to stay active."
+        sudo journalctl -u "$DASHBOARD_SERVICE" -n 30 --no-pager || true
+        exit 1
+    fi
+    echo "--> Dashboard service is active."
 fi
 
 echo "==========================================================="
