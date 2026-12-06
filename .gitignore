@@ -43,6 +43,32 @@ external/
 data/external/*
 !data/external/README.md
 
+# Local PIT filing downloads, rebuilt stores, and database backups.
+# Keep these on disk for research/recovery; do not add thousands of source files to Git.
+data/pit/
+data/backups/
+
+# Reproducible breakout ledgers stay local; protocols, findings, and runners are source files.
+research/high_rs_adr_breakout_2026-11-25/
+research/high_rs_adr_breakout_followup_2026-11-25/
+research/high_rs_adr_breakout_verified_2026-11-25/
+research/high_rs_adr_breakout_followup_verified_2026-11-25/
+research/high_rs_adr_breakout_terminal_lastclose_2026-11-25/
+research/high_rs_adr_2026-11-24*/
+
+# Detailed one-shot study exports are archived locally in data/backups.
+# Keep protocols, findings, result JSON, and the active R0 forward record visible.
+research/multibagger_study_2026-11-21/**/*.csv
+research/multibagger_study_2026-11-21/**/*.txt
+!research/multibagger_study_2026-11-21/doublers_2024_26_episodes.csv
+!research/multibagger_study_2026-11-21/band_verdict_holdout.csv
+!research/multibagger_study_2026-11-21/band_verdict_late.csv
+!research/multibagger_study_2026-11-21/setup_holdout_verdict.csv
+!research/multibagger_study_2026-11-21/forward_log/r0_download_universe_2026-10-30.txt
+!research/multibagger_study_2026-11-21/forward_log/r0_picks_review_2026-10-30.csv
+!research/multibagger_study_2026-11-21/forward_log/r0_signals.csv
+!research/multibagger_study_2026-11-21/forward_log/r0_universe_2026-10-30.csv
+
 # Archives
 *.zip
 *.dump.gz
@@ -71,3 +97,13 @@ FULL_REPO_AUDIT_PROMPT_FOR_ARGON.md
 research/audit_2026-11-08/fix_suite_1.txt
 research/audit_2026-11-08/small_capital_grid/runs/
 research/audit_2026-11-08/small_capital_grid/results_prelim_no_ledgers.csv
+
+# 2026-12-02: per-run ledgers (config/daily_nav/executions/orders/trades/metrics) are regenerable; summary CSVs at the top of each results/research/<study>/ stay trackable
+results/research/*/*/
+research/eml_edge_test_2026-11-30/null_runs/
+
+# 2026-12-06: specific bulky regenerable ledgers and snapshots (backed up in archive zips; keeps summary CSVs and manifests trackable)
+results/research/**/*.csv.gz
+results/research/external_mr_validation_2026_12/compact_trade_ledger_10cr.csv
+results/research/recent_doublers_2025_2026/snapshot_*.csv
+research/eml_edge_test_2026-11-30/test1_rows.csv

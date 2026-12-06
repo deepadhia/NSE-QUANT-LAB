@@ -1,0 +1,4 @@
+arm,status,final_nav,cagr,max_dd,trades,wr%,pf,doublers,top1,years,elapsed_s,out_dir
+PROD_TREND_MOM_15,OK (last_close),277743.0,18.57,-39.78,203,42.9,1.84,12,RAIN(18%),"{2014: 99.7, 2015: 3.1, 2016: -1.7, 2017: 98.9, 2018: -24.0, 2019: -9.2}",75.2,results/research/pure_tech_2014_2019\PROD_TREND_MOM_15_4cr_last_close
+TECH_T2_ATR4_10,OK (last_close),254182.0,16.83,-34.73,111,32.4,1.48,8,DHANI(37%),"{2014: 124.3, 2015: -8.6, 2016: -18.3, 2017: 71.5, 2018: -18.4, 2019: 8.5}",60.2,results/research/pure_tech_2014_2019\TECH_T2_ATR4_10_4cr_last_close
+TECH_T4_ATR4_10,OK (last_close),338689.0,22.56,-38.07,95,38.9,1.95,9,DHANI(26%),"{2014: 107.9, 2015: -2.1, 2016: 9.7, 2017: 86.7, 2018: -11.5, 2019: -8.2}",62.6,results/research/pure_tech_2014_2019\TECH_T4_ATR4_10_4cr_last_close

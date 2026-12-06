@@ -1,0 +1,15 @@
+tag,kind,adt_cr,policy,unverified_pol,status,nav,cagr,cagr_07_13,cagr_14_19,max_dd,sharpe0,trades,wr%,pf,doublers,ended_exits,top1,avg_cash%,elapsed_s
+PROD_2cr_write_off_strict,PROD,2.0,write_off,strict,OK,801204.0,17.37,17.38,16.26,-44.29,0.91,434,43.3,1.69,26,5,RAIN(12%),27.0,373.4
+PROD_3cr_write_off_strict,PROD,3.0,write_off,strict,OK,685023.0,15.96,16.11,14.84,-44.44,0.85,436,42.9,1.65,24,5,RAIN(13%),27.9,280.9
+PROD_4cr_write_off_strict,PROD,4.0,write_off,strict,OK,687637.0,16.0,16.32,14.76,-42.61,0.86,432,42.8,1.7,22,4,RAIN(12%),27.8,274.3
+PROD_5cr_write_off_strict,PROD,5.0,write_off,strict,OK,594428.0,14.7,14.68,13.91,-44.75,0.81,443,42.9,1.72,17,2,RAIN(13%),28.1,191.4
+PROD_6cr_write_off_strict,PROD,6.0,write_off,strict,OK,706551.0,16.24,14.28,17.79,-45.77,0.85,452,42.3,1.84,20,2,HEGAM(22%),28.1,176.5
+PROD_8cr_write_off_strict,PROD,8.0,write_off,strict,OK,805554.0,17.42,15.64,18.8,-45.67,0.91,447,42.3,2.02,19,0,HEGAM(22%),27.9,171.5
+PROD_10cr_write_off_strict,PROD,10.0,write_off,strict,OK,617997.0,15.05,13.91,15.59,-41.33,0.81,464,40.3,1.86,17,0,HEGAM(24%),28.8,144.0
+T4_2cr_write_off_strict,T4,2.0,write_off,strict,OK,465993.0,12.57,10.86,13.19,-47.85,0.62,206,41.7,1.46,17,6,DHANI(30%),21.7,368.9
+T4_3cr_write_off_strict,T4,3.0,write_off,strict,OK,590786.0,14.65,16.05,11.76,-47.56,0.7,192,43.2,1.53,16,5,DHANI(25%),24.1,358.8
+T4_4cr_write_off_strict,T4,4.0,write_off,strict,OK,704185.0,16.21,16.87,14.14,-44.17,0.77,190,42.1,1.66,17,3,DHANI(21%),23.8,272.0
+T4_5cr_write_off_strict,T4,5.0,write_off,strict,OK,626234.0,15.16,10.86,18.98,-46.89,0.72,193,42.5,1.84,17,3,HEGAM(20%),25.3,187.0
+T4_6cr_write_off_strict,T4,6.0,write_off,strict,OK,626333.0,15.17,13.28,16.21,-43.27,0.73,190,43.2,1.85,15,3,HEGAM(19%),25.0,184.1
+T4_8cr_write_off_strict,T4,8.0,write_off,strict,OK,372752.0,10.66,13.45,6.46,-41.01,0.54,192,40.1,1.45,14,5,HEGAM(23%),25.3,165.9
+T4_10cr_write_off_strict,T4,10.0,write_off,strict,OK,389809.0,11.04,12.51,8.28,-43.91,0.56,187,40.1,1.49,13,4,HEGAM(22%),26.9,137.6

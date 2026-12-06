@@ -1,0 +1,5 @@
+era,miss_policy,total_opps,obs_n,censored_n,e3_filled_n,e3_exec_skip_n,native_cash_wait_n,e3_mean_ret_pct,native_sched_mean_ret_pct,paired_delta_sym_mean_pct,paired_delta_sym_med_pct,paired_delta_sym_ex_top3_pct,paired_delta_sym_pos_pct,paired_delta_sym_p10_pct,paired_delta_rankgated_mean_pct,paired_delta_rankgated_ex_top3_pct
+2022_2026_100K,write_off,54,39,15,36,3,5,8.21,4.44,3.77,1.92,1.19,56.4,-8.94,5.31,-4.51
+HIST_2007_2021_100K,write_off,142,122,20,118,4,12,2.29,3.12,-0.83,0.47,-1.45,51.6,-11.51,-1.36,-2.1
+2022_2026_100K,last_close,54,39,15,36,3,5,11.13,7.37,3.76,1.92,1.18,56.4,-8.94,8.24,-1.34
+HIST_2007_2021_100K,last_close,142,122,20,118,4,12,2.29,3.12,-0.83,0.47,-1.45,51.6,-11.51,-1.36,-2.1

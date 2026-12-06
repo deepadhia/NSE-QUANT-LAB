@@ -1,0 +1,4 @@
+arm,adt_cr,status,elapsed_s
+PROD_TREND_MOM_15,4.0,BLOCKED: MISSING_HELD_BAR: UPERGANGES on 2017-03-23; no executable liquidation inferred,66.6
+TECH_T2_ATR4_10,4.0,BLOCKED: MISSING_HELD_BAR: MAKE on 2015-05-26; no executable liquidation inferred,26.9
+TECH_T4_ATR4_10,4.0,BLOCKED: MISSING_HELD_BAR: MAKE on 2015-05-26; no executable liquidation inferred,26.0

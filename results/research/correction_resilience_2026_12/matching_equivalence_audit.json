@@ -1,0 +1,23 @@
+{
+  "rows_tested": 16,
+  "all_sig_ids_exact": true,
+  "max_ess_diff": 0.0,
+  "max_w_share_diff": 0.0,
+  "max_reuse_diff": 0,
+  "max_smd_diff": 1.2240208846492351e-14,
+  "max_mean_diff": 3.410605131648481e-13,
+  "max_med_diff": 0.008277263139253699,
+  "max_mat60_smd_diff": 8.43769498715119e-15,
+  "max_overlap_pct_diff_intentional_unweighted_quantile": 37.50000000000013,
+  "max_spread_pct_diff": 0.0,
+  "max_wo_spread_pct_diff": 0.0,
+  "max_raw_spread_diff": 1.2490009027033011e-14,
+  "max_matched_tr_mean_diff": 0.0,
+  "max_ci_diff": 0.0,
+  "max_pval_diff": 0.0,
+  "max_axis_w_diff": 3.6862957131234e-11,
+  "max_axis_ws_diff": 1.6825651982799172e-11,
+  "total_status_mismatches": 0,
+  "total_inf_valid_mismatches": 0,
+  "max_ctrl_weight_sum_diff": 1.1368683772161603e-13
+}

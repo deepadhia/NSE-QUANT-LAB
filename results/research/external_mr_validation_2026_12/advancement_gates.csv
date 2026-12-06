@@ -1,0 +1,10 @@
+strategy,exit_mode,gate_sample,gate_econ,gate_stat,gate_ctrl,gate_robust,passes_2022_26_screening,classification
+M1_RSI2,MR5_10,True,False,False,False,False,False,NO GO
+M1_RSI2,RR2_20,True,False,False,False,False,False,NO GO
+M1_RSI2,RR3_40,True,False,False,False,False,False,NO GO
+M2_3DOWN,MR5_10,True,False,False,False,False,False,NO GO
+M2_3DOWN,RR2_20,True,False,False,False,False,False,NO GO
+M2_3DOWN,RR3_40,True,True,False,False,False,False,NO GO
+M3_BBLOW,MR5_10,True,False,False,False,False,False,NO GO
+M3_BBLOW,RR2_20,True,False,False,False,False,False,NO GO
+M3_BBLOW,RR3_40,True,True,False,False,False,False,NO GO

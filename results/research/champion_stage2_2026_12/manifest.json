@@ -1,0 +1,49 @@
+{
+  "study": "champion_stage2_2026_12",
+  "stage": "STAGE_2_COMBINED_DIAGNOSTIC_ONLY",
+  "panel_path": "D:\\Personal Projects\\Learning-Lab\\external\\nse_archive\\clean_panel_execution_v2.parquet",
+  "panel_sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3",
+  "s1_manifest_sha256": "ffcb287abf9a0269f9cf5dc244c96f7cb65848f1cfd0520e7cb212b1a6e586a6",
+  "s1_checklist_pre_run_sha256": "5b2c03ef484c80b556691c5524047d9273b3d3f753137c7f7a5955272a2fb87e",
+  "s1_checklist_final_sha256": "d6a31d4359a15760bee2e567c34c29aa9863e67dfd0f3a0a9b9f5c07974d1aaa",
+  "hist_2007_2021_baseline_strict_blocker": "FRACTIONAL_ENTITLEMENT_UNRESOLVED: AEGISLOG on 2010-08-18",
+  "hist_2007_2021_write_off_nav": 1508421.26,
+  "hist_2007_2021_write_off_cagr_pct": 19.84,
+  "prod_files_sha256": {
+    "src/nse_quant_lab/strategies/trend_momentum_pit.py": "34a774635932866ee6465e0dff4ab0cdcac2d0bd62908c8b47a19dcf5cb55a5e",
+    "src/nse_quant_lab/indicators.py": "45e6e3adda35f52f88c5f6d94c0f950d4de97cc4a197c6403ca53fce82e0bd69",
+    "src/nse_quant_lab/engine.py": "ea1693995e8544c604ef7f064eb086d88d30ca446afa97592e6c3035a280f6c2",
+    "src/nse_quant_lab/config.py": "dea9d2359289182cb1561c2d313ca67fd617627620a233cb3805a631308d7358",
+    "src/nse_quant_lab/execution.py": "f1624f43c52650bd1f5237d8129ad99f3bc0fc091d6d0630f323b62e7cede537",
+    "src/nse_quant_lab/cost_model.py": "cfc9e6906604e8038ae375af6f1a61346ef24361278d999687359ee6f1edbca4",
+    "src/nse_quant_lab/fees.py": "dff0735e471d0af02aedb27190ea9d256d0cc8c0df52eead8be4fc03daf005c7",
+    "src/nse_quant_lab/price_basis.py": "5e99e7e5922f17e1e9c12b8bbceb84a7783b01b78d32bd9e9dd24d7fc4d3c49e",
+    "src/nse_quant_lab/tax_india.py": "129d3857cdd81af17ef39a7e37efbb044922a8fc14b31572170f124501eb4eb9",
+    "scripts/manage_strategy.py": "d8dda1ca9c71ff1c13477fd628ca2833a4dcaf015f411c009e1d859405c48a7f"
+  },
+  "stage2_files_sha256": {
+    "FINDINGS.md": "b6fe0cc5b26aff2ee797981e7cab13d4f17bb58ac186f0206331e3e50a136b02",
+    "PROTOCOL.md": "6ff63d7b88a6dcd5d3cbe03aba7d837a42c3ed316b82de6d4f75dd6dbbaa4924",
+    "RESEARCH_COVERAGE_CHECKLIST.md": "e850e44086cf82157d0e1e9a68c9cdb2a2db8eb63b025cfefb19a8092210588e",
+    "run_stage2_study.py": "70871fed677b9ac4270d31a0f9cdf5aba57b84c5a0f1dac56b5333275975b3c5",
+    "stage2_core.py": "216411c2a03e7752538e7b89bd76ecfe5cfcf057dc3d2feed031c2c855a36fbc",
+    "test_stage2.py": "90b93ffd8d1c376d0cada6096bd76a0c80ed187b426ff59ab7a1be0ab11cef99"
+  },
+  "outputs_sha256": {
+    "challenger_decision_register.csv": "947781848ead0490fe3c64edd5afe53bde9022e153c3e929afb3413d91ec8032",
+    "exit_hysteresis_comparison.csv": "3b98951d75bf939b27c95007243fb9d2aa09cbafe31945f39498447b0e953b63",
+    "historical_stability_summary.csv": "2d9184b30fbacb1fb723addc7a1d671d2a788c67f39dd59aa5890490208e3f11",
+    "ranking_concentration_and_dedup_summary.csv": "ea944ded1bd1adc705bf47dea67d9ea75db7f158c14e0c09644bcf549550acc3",
+    "ranking_robustness_summary.csv": "785f9b5381344d9d16132d60eebfb38d7c6f08f48b07548cee93f3c3aaf6bf43",
+    "reentry_opportunity_summary.csv": "e8335605534ea0ec1c62355eca00f2a3b0b231114e8662c30c5228cbaae2fe9a",
+    "stage1_attribution_corrections.csv": "8735cd40a03f279350f63718753288235a7b3060191737b7aafd1546e9648f27",
+    "stage1_corrected_episode_ledger.csv.gz": "d9dc1b2f975658ee958c5c2bd33a4e6da1e6ee6d12de5241a94601936ee658cd",
+    "stage1_exit_reentry_per_trade.csv.gz": "f64f7efdc2de5262e18a59ba2731144418472330b7dfcd836e64956cfdba8c66",
+    "track_a_picks_compact.csv.gz": "c1b5bf4b2c7be4c532069425c4a40e7a5d58d5ec3fec8966cdfcc3e932ad82fc",
+    "track_b_exit_paths.csv.gz": "867c0ec56e118ffa9726262af36b438174916d498da4f7515a2b47afca22722e",
+    "track_b_reentry_paths.csv.gz": "d1a11f6bc5f9b94ac513c2c811ab6e5624ea7236ac70060c8f00989c93f64600",
+    "track_c_vacant_slot_events.csv.gz": "e3d70f0c451a3877fe5fb9451336393adbd46eee524663534218d8e3de6c451d",
+    "vacant_slot_opportunity_summary.csv": "0a11ed27053a4c83949c399bf579a75fdbddc27a3eba3ac1878de08e166d470e"
+  },
+  "elapsed_sec": 1177.0
+}

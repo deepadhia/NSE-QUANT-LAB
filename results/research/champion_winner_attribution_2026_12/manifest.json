@@ -1,0 +1,63 @@
+{
+  "study": "champion_winner_attribution_2026_12",
+  "stage": "STAGE_1_ATTRIBUTION_ONLY",
+  "window": {
+    "warmup_start": "2020-06-01",
+    "start_date": "2022-01-01",
+    "end_date": "2026-10-30"
+  },
+  "panel_path": "D:\\Personal Projects\\Learning-Lab\\external\\nse_archive\\clean_panel_execution_v2.parquet",
+  "panel_sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3",
+  "t3_out_win_sha256": "0f16f02701ab940a4e3c59ba8be6c7aecffada547c56b5df61fab9b7cf66acee",
+  "t3_feat_all_sha256": "131e48f2ec07b2d89e66c37abb66c7f9611755df1e2f77eb41d40600eccdb934",
+  "track2_vs_track3_reconciliation": {
+    "gt_primary_episodes_10cr_252d_2x": 528,
+    "gt_primary_issuers_10cr_252d_2x": 391,
+    "t2_10cr_252d_total_episodes": 528,
+    "t2_tm_pool_actionable_episodes": 182,
+    "t2_tm_top15_actionable_episodes": 33,
+    "t3_tm_pool_actionable_episodes": 183,
+    "t3_tm_top15_actionable_episodes": 33,
+    "champion_native_sub_rs20_ep_candidate_rows": 21,
+    "champion_native_sub_rs20_unique_syms": [
+      "BAJAJHIND",
+      "HCC",
+      "IFCI",
+      "SBC"
+    ],
+    "champion_native_hist226_252_ep_candidate_rows": 8,
+    "champion_native_hist226_252_unique_syms": [
+      "DATAPATTNS",
+      "KFINTECH",
+      "LLOYDSME",
+      "NETWEB",
+      "PARAS",
+      "SAMHI",
+      "SYRMA"
+    ],
+    "note": "Track 2 used MIN_HIST=251 vs Track 3 MIN_HIST=253 on identical exchange calendar (sess 500..1696), shifting newly seasoned base dates (e.g. KAYNES|969 vs KAYNES|971, ETERNAL, FORCEMOT, PPLPHARMA, PCBL) and causing 182 vs 183 TM_ELIG_POOL actionable difference while both yield 528 total episodes and 33 TM_TOP15."
+  },
+  "parity_all_passed": true,
+  "files_sha256": {
+    "attribution_core.py": "b5d40843bab6a4a2a5e3730d285c8b92fed39804ab05c3f04ad1c8bf6341630a",
+    "PROTOCOL.md": "341634d098e90869812cb3150ab447ee3d2b389d71849716a2ea012b475773b8",
+    "RESEARCH_COVERAGE_CHECKLIST.md": "5b2c03ef484c80b556691c5524047d9273b3d3f753137c7f7a5955272a2fb87e",
+    "run_attribution_study.py": "5de936b3fe32a0fae2e55fb7a41159242d43603a867acde21607bb1e227955f4",
+    "test_winner_attribution.py": "800bca4a3e7e51ccf3fb4f279660ef4c62342352508f6c996ec2c8b5eb59b414"
+  },
+  "outputs_sha256": {
+    "blocker_summary.csv": "0dccacfc2238b0b2046355be14ef18888022492b3d1c81b3373eb1db40ef0a76",
+    "capital_sensitivity_summary.csv": "52572e07391e677ed93f4cabb14633d8b90c1a4b1574e4cb252fd118dbd0b6be",
+    "champion_replay_summary.csv": "cf7573a93398afa1eabf7bd73e7ab3c63dce1dade53348d7f3110d0a2d1a6318",
+    "decision_candidate_ledger.csv.gz": "cce36a0cc87a0ff7fab29ef68d870e8804386e0d6264af7ad98662f75080b1bd",
+    "entry_delay_and_extension.csv": "532b5c2947eb97ca94b5a235a3834788aef17084bd7f7a31188637bbaa61edfb",
+    "episode_attribution.csv.gz": "887ebcc9e55b20eb4e88571d23dbe2fdec78974cf4a722a6ad0d71f82941b54d",
+    "execution_ledger.csv.gz": "22bcfd2ecf8257dbf74d00752373a6b474a8fec8d8e4203015964b0eedc92729",
+    "exit_and_reentry_attribution.csv": "9bbd043f0c7f42000ac5a42e3663ac4be357c778c274908b7efdf7aafa7084c9",
+    "opportunity_capture_funnel.csv": "eb226ebc4419c36a0bb3f458ed7c74b32216e2e73225d8c5ca7c5017f8a60901",
+    "parity_test_results.json": "75da9adbf14896a23fa56d420bd1daa59890b024a941f5568f41942fa03aa8b4",
+    "ranking_comparison.csv": "6ebda12a2d5394e89e0901377c9b22f6f1def1b0d52e0e66a562bb010e17146a",
+    "ranking_deciles.csv": "64a86e2cd48e756d80d6c1549527fd6746dec7eddddf30210dff68ff048a8a74"
+  },
+  "elapsed_sec": 839.5
+}

@@ -1,0 +1,36 @@
+{
+  "status": "NON_OUTCOME_VOLUME_READINESS_AUDIT",
+  "elapsed_sec": 83.99,
+  "panel_sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3",
+  "panel_schema": {
+    "has_raw_volume_column": false,
+    "volume_le_zero_rows": 0,
+    "factor_transitions_total": 1446,
+    "factor_transitions_verified": 1383,
+    "factor_transitions_unverified": 63
+  },
+  "listing_and_censoring": {
+    "total_symbols": 3989,
+    "start_2006_q1_left_censored": 917,
+    "start_post_2006": 2948,
+    "start_2020_plus": 1623,
+    "ended_pre_2026_10": 863,
+    "has_independent_exchange_listing_date": false
+  },
+  "readiness_2022_2026_eq": {
+    "eq_rows_total": 2137697,
+    "eq_price20_3cr_hist251": 1033451,
+    "quarantined_unver_ca_250": 509,
+    "has_gt10cal_gap_in_250_bars": 1545,
+    "hv1_adj_unclean_3cr": 5095,
+    "hv1_adj_clean_3cr": 5090,
+    "hv1_adj_pos_dcr40_clean_3cr": 3564,
+    "hv1_adj_clean_10cr": 3098,
+    "hv1_adj_pos_dcr40_clean_10cr": 2073,
+    "hv1_raw_implied_clean_3cr": 5454,
+    "hv1_adj_and_raw_overlap_3cr": 5090,
+    "ht1_turnover_250_clean_3cr": 6152,
+    "hv1_adj_and_ht1_overlap_3cr": 4541,
+    "highest_in_available_history_clean_3cr": 1279
+  }
+}

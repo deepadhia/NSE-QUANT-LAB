@@ -1,0 +1,4 @@
+arm,status,final_nav,cagr,max_dd,trades,wr%,pf,doublers,top1,years,elapsed_s,out_dir
+PROD_TREND_MOM_15,OK (last_close),228240.0,14.76,-36.48,223,38.1,1.79,8,HEGAM(37%),"{2014: 64.2, 2015: -12.4, 2016: 8.6, 2017: 95.9, 2018: -17.7, 2019: -9.3}",82.2,results/research/pure_tech_2014_2019\PROD_TREND_MOM_15_last_close
+TECH_T2_ATR4_10,OK (last_close),215867.0,13.69,-32.51,102,28.4,1.49,6,HEGAM(37%),"{2014: 70.6, 2015: -10.0, 2016: -12.7, 2017: 93.9, 2018: -21.4, 2019: 5.7}",144.3,results/research/pure_tech_2014_2019\TECH_T2_ATR4_10_last_close
+TECH_T4_ATR4_10,OK (last_close),226433.0,14.6,-42.74,95,34.7,1.69,6,HEGAM(29%),"{2014: 76.8, 2015: 4.8, 2016: -13.6, 2017: 105.2, 2018: -23.1, 2019: -10.3}",121.7,results/research/pure_tech_2014_2019\TECH_T4_ATR4_10_last_close

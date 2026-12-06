@@ -1,0 +1,6 @@
+window,arch,capital,slots,price_cap,policy,strict_note,final_nav,cagr,max_dd,trades,wr%,pf,doublers,avg_cash%,elapsed_s,cagr_last_close,dd_last_close,nav_last_close,tag,status
+2007_2019,PROD_TM_10,100000.0,10.0,None,strict,OK,787255.0,17.21,-45.54,304.0,41.4,2.01,12.0,28.8,188.4,,,,,
+2007_2019,RESIDUAL_MOM,100000.0,10.0,None,write_off,MISSING_HELD_BAR: BANKRAJAS on 2010-08-24,299416.0,8.81,-45.44,307.0,39.7,1.43,9.0,29.6,181.2,12.65,-45.44,469983.0,,
+2007_2019,CLENOW_R2,100000.0,10.0,None,write_off,MISSING_HELD_BAR: BANKRAJAS on 2010-08-24,314654.0,9.22,-43.56,334.0,37.1,1.36,11.0,31.6,176.2,10.99,-43.56,387554.0,,
+2007_2019,ACCEL_52WH,100000.0,10.0,None,write_off,MISSING_HELD_BAR: RANBAXY on 2015-04-06,151585.0,3.25,-50.41,330.0,36.4,1.16,7.0,31.1,151.8,5.55,-45.3,201725.0,,
+,,,,,,,,,,,,,,,,,,,2007_2019_QULLA_EP_cap100k_S10_nocap,BLOCKED(write_off): 'float' object has no attribute 'loc'

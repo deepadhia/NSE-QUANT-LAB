@@ -1,0 +1,4 @@
+run,initial_capital,scope,bear_days,bull_days,mean_bear_cash_pct_on_bear_days,mean_bull_vacant_cash_pct_on_bull_days,mean_bull_residual_cash_pct_on_bull_days,weekly_bull_vacant_checks,weekly_filled_trades_n,skipped_unaffordable_n,skipped_gap_n,skipped_circuit_n,skipped_cash_submin_n,conditional_total_net_pnl,conditional_mean_ret_pct,conditional_win_pct,conditional_ex_top1_pnl,conditional_ex_top3_pnl,total_dp_charges_paid
+2022_2026_CAP_100K,100000.0,CONDITIONAL_OPPORTUNITY_DIAGNOSTIC_NOT_COUNTERFACTUAL_BACKTEST,326,871,49.97,7.9,1.0,55,78,6,13,0,1,113917.36,15.73,38.46,29846.7,-1892.93,1047.25
+2022_2026_CAP_50K,50000.0,CONDITIONAL_OPPORTUNITY_DIAGNOSTIC_NOT_COUNTERFACTUAL_BACKTEST,326,871,49.55,8.2,1.61,53,77,13,15,0,0,70926.6,19.48,38.96,23093.19,5663.22,1047.25
+2007_2021_CAP_100K,100000.0,CONDITIONAL_OPPORTUNITY_DIAGNOSTIC_NOT_COUNTERFACTUAL_BACKTEST,1131,2585,74.07,10.09,2.39,151,253,4,39,0,0,739461.3,11.22,38.34,629701.19,424204.43,3584.25

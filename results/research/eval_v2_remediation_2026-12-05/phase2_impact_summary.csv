@@ -1,0 +1,11 @@
+check_id,scope,metric,original_value,remediated_value,classification
+1_exec_ok_topk,Track 2 CTRL_STATIC_RS252 weekly (3Cr/10Cr),slots changed by exec_ok pre-filter,"0 silent fails","24/2370 (1.013%) 3Cr; 14/2370 (0.591%) 10Cr","NUMERICALLY CHANGED, DECISION UNCHANGED"
+2_failed_exec_freq,Track 2 & Track 1 intended weekly picks,failed next-day execution rate,"masked before ranking","190/33111 (0.574%) Track2; 123/12676 (0.970%) Track1; Track0 10Cr 0.38%-0.59%","NUMERICALLY CHANGED, DECISION UNCHANGED"
+3_changed_multibagger,Track 2 >=3Cr out_win (1705671 rows),2x/3x/5x trail5 pre-entry label flips,"20 spurious hits (0 on Track1/2 picks)","0 spurious hits (8 @20d2x, 2 @20d3x, 6 @60d2x, 4 @252d2x, 0 @504d)","NUMERICALLY CHANGED, DECISION UNCHANGED"
+4_tm_pre_target_capture,Track 2 10Cr 252d TM Pool / Top15,episode capture (broad vs pre-target),"Pool 526/530 (4 missed); Top15 154/530 (376 missed)","Pre-target Pool 182 (346 missed); Pre-target Top15 33 (495 missed); legacy preserved","MATERIAL CHANGE, CONCLUSION REQUIRES RE-EVALUATION"
+5_exit_slippage_abs,Track 2 >=3Cr mature outcomes,mean return shift (20d/60d/252d/504d),"entry slip only","-0.2017/-0.2073/-0.2391/-0.3035 pp (Track1 matched diff <=0.017 pp)","NUMERICALLY CHANGED, DECISION UNCHANGED"
+6_missing_path_status,Track 2 >=3Cr out_win (1705671 rows),MATURE -> MATURE_ENDPOINT_INCOMPLETE_PATH,"unseparated gap count","0/1568322..0/715750 (clean liquid bars; mechanism validated by tests)","UNAFFECTED"
+7_overlay_coverage,Track 2/1/0 A_TM & A_MIN K=5/10/15,missing outcomes & exec fails preserved,"silently skipped","10/600 (1.67%) missing outcomes on 2021-12-31 (0 in Rs 10-20) + 2/600 NON_EQ_ENTRY","NUMERICALLY CHANGED, DECISION UNCHANGED"
+track0_overall,Track 0 A00..A05,CLOSED NO GO decision,"0/all excess wins vs controls","Unchanged (A01-A03 252d 25.6-29.0% < A00 36.7%)","NUMERICALLY CHANGED, DECISION UNCHANGED"
+track1_overall,Track 1 R01..R03 + overlays,CLOSED NO GO decision,"0 matched q<0.10; 60d R01 +0.591%/+0.328%","0 matched q<0.10; 60d R01 +0.589%/+0.327%","NUMERICALLY CHANGED, DECISION UNCHANGED"
+track2_overall,Track 2 V00..V04 + BRK_250,CLOSED NO GO decision,"0/480 BH q<0.10 (min q=0.174); BRK_250 3Cr q=0.044","0 BH q<0.10 (min q=0.174); BRK_250 3Cr q=0.044; Discovery #3 revised","NUMERICALLY CHANGED, DECISION UNCHANGED"

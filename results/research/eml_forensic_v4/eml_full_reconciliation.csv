@@ -1,0 +1,8 @@
+run,days,nav_identity_max_diff,total_tax_assessed,end_tax_payable,tax_cash_recon_diff,pos_unexplained_cash_max,tax_debits_sum_diff,share_count_mismatch_days,negative_shares,corporate_actions_applied,PASS
+19_22_EML_ATR4_cap100k_nocap_strict,912,0.0,3603.14,0.0,0.0071,0.0,0.0071,0,False,6,True
+23_26_EML_ATR4_cap100k_nocap_write_off,949,0.0,604.61,0.0,0.0041,0.0,0.0041,0,False,7,True
+19_26_EML_ATR4_cap100k_nocap_write_off,1861,0.0,47192.12,0.0,0.0089,0.0,0.0089,0,False,13,True
+19_26_EML_ATR4_cap60k_nocap_write_off,1861,0.0,21185.38,0.0,0.0044,0.0,0.0044,0,False,13,True
+19_26_TRUE_PURE_RS_NONFIN_cap100k_nocap_write_off,1861,0.0,33084.26,0.0,0.0058,0.0,0.0058,0,False,14,True
+19_26_PROD_TM_10_cap100k_nocap_write_off,1861,0.0,16511.52,0.0,0.0007,0.0,0.0007,0,False,16,True
+19_26_PROD_TM_10_cap100k_under1000_write_off,1861,0.0,20437.45,0.0,0.0074,0.0,0.0074,0,False,9,True

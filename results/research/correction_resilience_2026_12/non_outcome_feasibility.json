@@ -1,0 +1,165 @@
+{
+  "status": "NON_OUTCOME_FEASIBILITY_ONLY",
+  "elapsed_sec": 304.79,
+  "panel_sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3",
+  "features_sha256": "e227a7ba4cabe66ffdeb215a8b033850893859c7e3ea6362c5554a5d1921b58e",
+  "episodes_2022_2026": [
+    {
+      "ep_id": 2,
+      "start": "2022-01-03",
+      "end": "2022-01-12",
+      "sessions": 8,
+      "dn_days": 1,
+      "min_dd_pct": -4.29,
+      "turn_ema21_days": 8
+    },
+    {
+      "ep_id": 3,
+      "start": "2022-01-24",
+      "end": "2022-09-12",
+      "sessions": 157,
+      "dn_days": 75,
+      "min_dd_pct": -18.48,
+      "turn_ema21_days": 78
+    },
+    {
+      "ep_id": 4,
+      "start": "2022-09-26",
+      "end": "2022-11-01",
+      "sessions": 25,
+      "dn_days": 11,
+      "min_dd_pct": -8.08,
+      "turn_ema21_days": 12
+    },
+    {
+      "ep_id": 5,
+      "start": "2023-01-27",
+      "end": "2023-05-26",
+      "sessions": 80,
+      "dn_days": 39,
+      "min_dd_pct": -11.2,
+      "turn_ema21_days": 40
+    },
+    {
+      "ep_id": 6,
+      "start": "2024-10-25",
+      "end": "2025-10-10",
+      "sessions": 239,
+      "dn_days": 115,
+      "min_dd_pct": -18.84,
+      "turn_ema21_days": 123
+    },
+    {
+      "ep_id": 7,
+      "start": "2026-03-04",
+      "end": "2026-08-03",
+      "sessions": 102,
+      "dn_days": 46,
+      "min_dd_pct": -14.82,
+      "turn_ema21_days": 58
+    },
+    {
+      "ep_id": 8,
+      "start": "2026-09-28",
+      "end": "2026-10-30",
+      "sessions": 23,
+      "dn_days": 14,
+      "min_dd_pct": -11.09,
+      "turn_ema21_days": 0
+    }
+  ],
+  "tier_stats": {
+    "3cr": {
+      "eligible_rows": 1032559,
+      "eligible_symbols": 1606,
+      "corr_ready_rows": 454753,
+      "corr_ready_symbols": 1494,
+      "raw_counts": {
+        "R01_CORR_RESIL_ALL": 17006,
+        "R02_CORR_RESIL_DOWN": 42433,
+        "R03_CAUSAL_RECOV_TURN": 116582
+      },
+      "dedup40_counts": {
+        "R03_CAUSAL_RECOV_TURN": 7629,
+        "R02_CORR_RESIL_DOWN": 2898,
+        "R01_CORR_RESIL_ALL": 1634
+      },
+      "dedup40_unique_syms": {
+        "R01_CORR_RESIL_ALL": 841,
+        "R02_CORR_RESIL_DOWN": 983,
+        "R03_CAUSAL_RECOV_TURN": 1371
+      },
+      "r03_not_recovered_pct": 78.46
+    },
+    "10cr": {
+      "eligible_rows": 661753,
+      "eligible_symbols": 1212,
+      "corr_ready_rows": 293204,
+      "corr_ready_symbols": 1103,
+      "raw_counts": {
+        "R01_CORR_RESIL_ALL": 12689,
+        "R02_CORR_RESIL_DOWN": 30625,
+        "R03_CAUSAL_RECOV_TURN": 77885
+      },
+      "dedup40_counts": {
+        "R03_CAUSAL_RECOV_TURN": 5058,
+        "R02_CORR_RESIL_DOWN": 2019,
+        "R01_CORR_RESIL_ALL": 1212
+      },
+      "dedup40_unique_syms": {
+        "R01_CORR_RESIL_ALL": 609,
+        "R02_CORR_RESIL_DOWN": 684,
+        "R03_CAUSAL_RECOV_TURN": 1000
+      },
+      "r03_not_recovered_pct": 75.6
+    }
+  },
+  "non_outcome_spearman_corrs": {
+    "3cr": {
+      "resil_all": {
+        "beta_252": -0.1005,
+        "vol_63": -0.0665,
+        "ret_252": 0.3004,
+        "ret_21": 0.3835,
+        "adt50m": 0.1553
+      },
+      "resil_dn": {
+        "beta_252": -0.529,
+        "vol_63": -0.3689,
+        "ret_252": 0.1814,
+        "ret_21": 0.2056,
+        "adt50m": 0.0493
+      },
+      "obs_recov_from_low": {
+        "beta_252": 0.1975,
+        "vol_63": 0.2957,
+        "ret_252": 0.2588,
+        "ret_21": 0.6187,
+        "adt50m": 0.0073
+      }
+    },
+    "10cr": {
+      "resil_all": {
+        "beta_252": -0.1067,
+        "vol_63": -0.069,
+        "ret_252": 0.2967,
+        "ret_21": 0.3847,
+        "adt50m": 0.124
+      },
+      "resil_dn": {
+        "beta_252": -0.5376,
+        "vol_63": -0.366,
+        "ret_252": 0.1918,
+        "ret_21": 0.2112,
+        "adt50m": 0.051
+      },
+      "obs_recov_from_low": {
+        "beta_252": 0.1834,
+        "vol_63": 0.2861,
+        "ret_252": 0.2648,
+        "ret_21": 0.5978,
+        "adt50m": -0.0589
+      }
+    }
+  }
+}

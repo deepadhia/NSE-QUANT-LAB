@@ -1,0 +1,54 @@
+{
+  "CAP_100K_bounded_write_off": {
+    "passed": true,
+    "reasons": [],
+    "gt_orders_n": 420,
+    "sh_orders_n": 420,
+    "gt_execs_n": 399,
+    "sh_execs_n": 399,
+    "gt_trades_n": 194,
+    "sh_trades_n": 194,
+    "gt_ending_nav": 272535.8098291575,
+    "sh_ending_nav": 272535.8098291575,
+    "max_nav_abs_diff": 0.0
+  },
+  "CAP_100K_bounded_last_close": {
+    "passed": true,
+    "reasons": [],
+    "gt_orders_n": 420,
+    "sh_orders_n": 420,
+    "gt_execs_n": 399,
+    "sh_execs_n": 399,
+    "gt_trades_n": 194,
+    "sh_trades_n": 194,
+    "gt_ending_nav": 286179.4323782755,
+    "sh_ending_nav": 286179.4323782755,
+    "max_nav_abs_diff": 0.0
+  },
+  "CAP_50K_bounded_write_off": {
+    "passed": true,
+    "reasons": [],
+    "gt_orders_n": 418,
+    "sh_orders_n": 418,
+    "gt_execs_n": 395,
+    "sh_execs_n": 395,
+    "gt_trades_n": 192,
+    "sh_trades_n": 192,
+    "gt_ending_nav": 149677.00069561735,
+    "sh_ending_nav": 149677.00069561735,
+    "max_nav_abs_diff": 0.0
+  },
+  "CAP_50K_bounded_last_close": {
+    "passed": true,
+    "reasons": [],
+    "gt_orders_n": 418,
+    "sh_orders_n": 418,
+    "gt_execs_n": 395,
+    "sh_execs_n": 395,
+    "gt_trades_n": 192,
+    "sh_trades_n": 192,
+    "gt_ending_nav": 155108.8367986852,
+    "sh_ending_nav": 155108.8367986852,
+    "max_nav_abs_diff": 0.0
+  }
+}

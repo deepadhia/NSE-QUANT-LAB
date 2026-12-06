@@ -1,0 +1,4 @@
+window,arch,capital,slots,price_cap,policy,strict_note,final_nav,cagr,max_dd,trades,wr%,pf,doublers,avg_cash%,elapsed_s,cagr_last_close,dd_last_close,nav_last_close
+2007_2019,QULLA_EP,100000,10,None,strict,OK,333463.0,9.71,-37.43,288,44.4,1.41,9,34.1,205.1,,,
+2007_2019,PURE_52WH,100000,10,None,write_off,MISSING_HELD_BAR: IPCL on 2007-10-05,303757.0,8.93,-39.8,296,41.9,1.55,5,28.4,176.9,10.3,-39.67,357588.0
+2007_2019,MOM_12_1,100000,10,None,strict,OK,623191.0,15.12,-41.44,316,41.5,2.09,8,31.5,173.5,,,

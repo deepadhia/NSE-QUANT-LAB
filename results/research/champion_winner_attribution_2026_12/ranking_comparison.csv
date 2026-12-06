@@ -1,0 +1,5 @@
+selector,sample,dates,intended_picks_n,filled_picks_n,mean_wo_20d_pct,mean_wo_60d_pct,mean_wo_126d_pct,mean_wo_252d_pct,touch_2x_252d_pct,top15_pre_target_2x_episodes,top15_pre_target_2x_recall_pct,top15_pre_target_2x_issuers,spearman_score_vs_vol6m,spearman_score_vs_raw_mom6m,spearman_score_vs_ext_ema100,d10_mean_wo_252d_pct,d1_mean_wo_252d_pct,d10_vs_d1_252d_pp,d10_touch_2x_252d_pct,d1_touch_2x_252d_pct
+R0_CHAMPION_MOM_6M,COMMON_MIN3_BULL_DATES,60,900,881,0.498,3.571,8.963,26.942,17.82,33,6.25,32,0.155,0.78,0.603,24.01,14.07,9.94,16.49,7.9
+R1_UNNORM_BLENDED_6M_12M,COMMON_MIN3_BULL_DATES,60,900,882,0.001,2.313,8.713,29.001,18.69,24,4.55,22,0.422,0.832,0.668,26.26,15.53,10.74,18.07,7.07
+R2_STATIC_RS252_PCT,COMMON_MIN3_BULL_DATES,60,900,881,0.265,3.457,8.612,28.564,19.02,28,5.3,26,0.385,0.557,0.502,26.44,15.5,10.94,18.72,7.72
+R3_LOW_VOL_6M_ONLY,COMMON_MIN3_BULL_DATES,60,900,885,-0.562,-0.109,5.165,13.843,4.04,2,0.38,2,-1.0,-0.378,-0.419,12.71,19.72,-7.0,4.12,18.25

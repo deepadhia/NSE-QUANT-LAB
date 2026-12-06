@@ -1,0 +1,45 @@
+{
+  "study": "champion_stage3_2026_12",
+  "stage": "STAGE_3_FINAL_CHAMPION_CHALLENGER_PORTFOLIO_VALIDATION",
+  "panel_path": "D:\\Personal Projects\\Learning-Lab\\external\\nse_archive\\clean_panel_execution_v2.parquet",
+  "panel_sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3",
+  "prod_files_sha256": {
+    "src/nse_quant_lab/strategies/trend_momentum_pit.py": "34a774635932866ee6465e0dff4ab0cdcac2d0bd62908c8b47a19dcf5cb55a5e",
+    "src/nse_quant_lab/indicators.py": "45e6e3adda35f52f88c5f6d94c0f950d4de97cc4a197c6403ca53fce82e0bd69",
+    "src/nse_quant_lab/engine.py": "ea1693995e8544c604ef7f064eb086d88d30ca446afa97592e6c3035a280f6c2",
+    "src/nse_quant_lab/config.py": "dea9d2359289182cb1561c2d313ca67fd617627620a233cb3805a631308d7358",
+    "src/nse_quant_lab/execution.py": "f1624f43c52650bd1f5237d8129ad99f3bc0fc091d6d0630f323b62e7cede537",
+    "src/nse_quant_lab/cost_model.py": "cfc9e6906604e8038ae375af6f1a61346ef24361278d999687359ee6f1edbca4",
+    "src/nse_quant_lab/fees.py": "dff0735e471d0af02aedb27190ea9d256d0cc8c0df52eead8be4fc03daf005c7",
+    "src/nse_quant_lab/price_basis.py": "5e99e7e5922f17e1e9c12b8bbceb84a7783b01b78d32bd9e9dd24d7fc4d3c49e",
+    "src/nse_quant_lab/tax_india.py": "129d3857cdd81af17ef39a7e37efbb044922a8fc14b31572170f124501eb4eb9",
+    "scripts/manage_strategy.py": "d8dda1ca9c71ff1c13477fd628ca2833a4dcaf015f411c009e1d859405c48a7f"
+  },
+  "stage3_files_sha256": {
+    "FINDINGS.md": "ec9ffe6a3d898e4d9dbc0569bdd40906670aa4ea60b4bee7bbd39c47d81d9c99",
+    "PROTOCOL.md": "b564afb573670d5bcf89f92eed8960711c2fa8617a1670430546802491ee138a",
+    "RESEARCH_COVERAGE_CHECKLIST.md": "bade599a096b179f04f3aac303d17d4fcf61b542be0cebeb0afcf7e48aeb4dcf",
+    "run_e3_qualification.py": "f065ec3f2d06cc491ae89c99934d71251542f70cb84a2775291c2b9a710096ed",
+    "run_stage3_study.py": "8138f7c05e1d4b7e42b9c7e633ac318e6f7c4ae516db00c6edd4faace85ea48e",
+    "stage3_core.py": "4c915890c977f77d3476befb96e9c3c11787a3c7d1690c34daac4ac2c93a291a",
+    "stage3_strategies.py": "57eb67f87356f97a5238fbe286270fe65d487825876439895df63010310f391e",
+    "test_stage3.py": "7de04d806bc81ea03bbb9f30a08a15d2619c7170a323d1d2ba6b72c78ff1e9e1"
+  },
+  "outputs_sha256": {
+    "annual_returns.csv": "bb29a962ac9b4f72870c55f81fed2dc6fd701fb6dfe968ae483446409da2e274",
+    "capital_sensitivity.csv": "17f3ed91c0822888c2e19a106d2624cdbde4b737dde3f3569ed83a64223327b3",
+    "challenger_decision_register.csv": "4eca6d0b646e4f6c493fd13ee53ab4ac83e78e0da6c335548220a04f88b0c6f8",
+    "champion_challenger_summary.csv": "098b98dd09c84e17642c97e953274b25ce1612522766070a7cdeca698612a573",
+    "drawdown_comparison.csv": "da8bd7d4ad350e03f85966d7549591eebb071cd4c5140ffe9275fe699c2e5d22",
+    "e3_qualification.csv": "8bbf90ffc87f033fa8c7b1ef8554418cdd9d5bb004f55f934ce168c4f3d97da0",
+    "e3_qualification_rows.csv.gz": "5a93fb2847beaf8d0c35bdebf20033d84975158fbc843b4611e8ddde34a473f6",
+    "execution_and_cost_sensitivity.csv": "4f92fc7002574cd1d89b1adaf57d37632b33e65a1563d8d0e62282349d71ba31",
+    "incremental_issuer_contributions.csv": "9a620f0b8c148008d1bcef94370bdfe036fc5c9800ce4f152719cf6f38cc54ce",
+    "rolling_performance.csv": "ee0507d373a42648bea9e3739dcf82ade185c7906c454bd8a6c5ff538ac87635",
+    "stage3_daily_nav_compact.csv.gz": "928e364b9c593a34d52be064caf3d4ef2af34ae58d088374286f8ab86e821aa9",
+    "stage3_trade_ledger_compact.csv.gz": "ea58213152d613a2f1f7a702dd1fea768d1db992e62e0a6bd6fa755b7a5f8051",
+    "trade_and_exit_attribution.csv": "1f57165db3a94b4ffd935b20340dfb9017ef7a4b16b9669b802b8ff485fb64c0",
+    "unresolved_data_events.csv": "084985979518b5954c29b834354eff63897cfcd442ca7f52c3c683c4e029c12e"
+  },
+  "elapsed_sec": 1872.4
+}

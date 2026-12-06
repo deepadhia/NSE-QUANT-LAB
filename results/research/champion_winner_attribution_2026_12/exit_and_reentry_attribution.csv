@@ -1,0 +1,9 @@
+cohort,trades_n,unique_symbols,med_hold_days,mean_trade_ret_pct,total_net_pnl,med_post_exit_60d_pct,mean_post_exit_126d_pct,mean_post_exit_252d_pct,post_exit_1_5x_rebound_n,post_exit_1_5x_rebound_pct,post_exit_2x_rebound_n,avoided_126d_neg_n,avoided_126d_neg_pct,reentered_1y_n,reentered_1y_pct,med_days_to_reentry,replay
+ALL_CLOSED_TRADES,194,165,64.0,7.59,50008.29,-0.13,11.26,25.33,71,36.6,40,65,33.51,20,10.31,121.0,CAP_100K_bounded_write_off
+GT_2X_ISSUER_TRADES,139,115,73.0,12.57,71723.89,-0.66,16.02,36.21,61,43.88,38,42,30.22,16,11.51,118.5,CAP_100K_bounded_write_off
+GT_2X_EXITED_LT_100PCT,130,109,68.0,-0.31,-22205.68,-0.43,16.51,39.78,58,44.62,38,37,28.46,16,12.31,105.0,CAP_100K_bounded_write_off
+NON_2X_ISSUER_TRADES,55,50,51.0,-5.0,-21715.6,1.3,-1.2,-4.8,10,18.18,2,23,41.82,4,7.27,121.0,CAP_100K_bounded_write_off
+ALL_CLOSED_TRADES,192,165,63.5,8.52,29243.17,0.61,12.99,24.79,68,35.42,40,62,32.29,19,9.9,121.0,CAP_50K_bounded_write_off
+GT_2X_ISSUER_TRADES,131,109,78.0,14.74,40654.71,1.51,19.06,37.65,57,43.51,37,37,28.24,15,11.45,118.5,CAP_50K_bounded_write_off
+GT_2X_EXITED_LT_100PCT,122,103,70.0,1.18,-4931.94,2.25,19.8,41.65,54,44.26,37,32,26.23,15,12.3,105.0,CAP_50K_bounded_write_off
+NON_2X_ISSUER_TRADES,61,56,52.0,-4.83,-11411.54,-0.07,-0.63,-3.17,11,18.03,3,25,40.98,4,6.56,121.0,CAP_50K_bounded_write_off

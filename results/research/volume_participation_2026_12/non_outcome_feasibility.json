@@ -1,0 +1,564 @@
+{
+  "status": "NON_OUTCOME_FEASIBILITY_AND_BALANCE",
+  "elapsed_sec": 454.37,
+  "hashes": {
+    "panel_sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3",
+    "features_sha256": "4a118d4024ed0061c470b2153c81e6ab4b69fea6db241bf451bc3217eba14253",
+    "eligibility_sha256": "bd9cf3286010def002154dfc55df93a7da0b84831ec40bbaf001b0f538f684ea",
+    "protocol_sha256": "6069253159c0c25ff3d0f256e6f170ca1080890a1ccc6987cba76967c4385092"
+  },
+  "tiers": {
+    "3Cr": {
+      "arms": {
+        "V00_RVOL2": {
+          "raw_n": 91896,
+          "dedup40_n": 18998,
+          "unique_syms": 1539,
+          "panel_max_vol_overlap_n": 376,
+          "by_year": {
+            "2022": 3036,
+            "2023": 3660,
+            "2024": 4441,
+            "2025": 4093,
+            "2026": 3768
+          },
+          "by_regime": {
+            "BULL": 14127,
+            "BEAR_OR_CORR": 4871
+          }
+        },
+        "V01_HV1": {
+          "raw_n": 5088,
+          "dedup40_n": 3831,
+          "unique_syms": 1254,
+          "panel_max_vol_overlap_n": 1398,
+          "by_year": {
+            "2022": 445,
+            "2023": 852,
+            "2024": 916,
+            "2025": 784,
+            "2026": 834
+          },
+          "by_regime": {
+            "BULL": 2986,
+            "BEAR_OR_CORR": 845
+          }
+        },
+        "V02_HT1": {
+          "raw_n": 6149,
+          "dedup40_n": 4321,
+          "unique_syms": 1294,
+          "panel_max_vol_overlap_n": 1220,
+          "by_year": {
+            "2022": 499,
+            "2023": 1012,
+            "2024": 1170,
+            "2025": 773,
+            "2026": 867
+          },
+          "by_regime": {
+            "BULL": 3504,
+            "BEAR_OR_CORR": 817
+          }
+        },
+        "V03_HV1_POS_DCR40": {
+          "raw_n": 3562,
+          "dedup40_n": 2794,
+          "unique_syms": 1158,
+          "panel_max_vol_overlap_n": 1070,
+          "by_year": {
+            "2022": 295,
+            "2023": 639,
+            "2024": 693,
+            "2025": 574,
+            "2026": 593
+          },
+          "by_regime": {
+            "BULL": 2218,
+            "BEAR_OR_CORR": 576
+          }
+        },
+        "V04_PERSIST_10D": {
+          "raw_n": 3117,
+          "dedup40_n": 2507,
+          "unique_syms": 1148,
+          "panel_max_vol_overlap_n": 14,
+          "by_year": {
+            "2022": 273,
+            "2023": 617,
+            "2024": 601,
+            "2025": 490,
+            "2026": 526
+          },
+          "by_regime": {
+            "BULL": 2034,
+            "BEAR_OR_CORR": 473
+          }
+        },
+        "BRK_250": {
+          "raw_n": 45613,
+          "dedup40_n": 6851,
+          "unique_syms": 1379,
+          "panel_max_vol_overlap_n": 276,
+          "by_year": {
+            "2022": 897,
+            "2023": 1938,
+            "2024": 2229,
+            "2025": 718,
+            "2026": 1069
+          },
+          "by_regime": {
+            "BULL": 6016,
+            "BEAR_OR_CORR": 835
+          }
+        }
+      },
+      "matching_non_outcome": {
+        "V01_HV1": {
+          "DATE_CALIPER_Z035": {
+            "total_signals": 3831,
+            "matched_n": 183,
+            "coverage_pct": 4.78,
+            "unique_controls": 280,
+            "ess": 219.74,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.069,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_CALIPER_Z050": {
+            "total_signals": 3831,
+            "matched_n": 550,
+            "coverage_pct": 14.36,
+            "unique_controls": 1370,
+            "ess": 878.04,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.063,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_RVOL2_MATCH": {
+            "total_signals": 3831,
+            "matched_n": 1389,
+            "coverage_pct": 36.26,
+            "unique_controls": 2861,
+            "ess": 1959.38,
+            "max_control_reuse": 4,
+            "max_abs_smd": 0.115,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          },
+          "DATE_RS3_POS_MATCH": {
+            "total_signals": 3831,
+            "matched_n": 3829,
+            "coverage_pct": 99.95,
+            "unique_controls": 400627,
+            "ess": 252825.52,
+            "max_control_reuse": 6,
+            "max_abs_smd": 0.896,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          }
+        },
+        "V02_HT1": {
+          "DATE_CALIPER_Z035": {
+            "total_signals": 4321,
+            "matched_n": 181,
+            "coverage_pct": 4.19,
+            "unique_controls": 264,
+            "ess": 210.39,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.058,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_CALIPER_Z050": {
+            "total_signals": 4321,
+            "matched_n": 593,
+            "coverage_pct": 13.72,
+            "unique_controls": 1398,
+            "ess": 910.65,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.057,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_RVOL2_MATCH": {
+            "total_signals": 4321,
+            "matched_n": 1471,
+            "coverage_pct": 34.04,
+            "unique_controls": 2987,
+            "ess": 2051.62,
+            "max_control_reuse": 4,
+            "max_abs_smd": 0.138,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          },
+          "DATE_RS3_POS_MATCH": {
+            "total_signals": 4321,
+            "matched_n": 4320,
+            "coverage_pct": 99.98,
+            "unique_controls": 417715,
+            "ess": 255517.12,
+            "max_control_reuse": 7,
+            "max_abs_smd": 0.963,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          }
+        },
+        "V03_HV1_POS_DCR40": {
+          "DATE_CALIPER_Z035": {
+            "total_signals": 2794,
+            "matched_n": 64,
+            "coverage_pct": 2.29,
+            "unique_controls": 93,
+            "ess": 73.71,
+            "max_control_reuse": 1,
+            "max_abs_smd": 0.097,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_CALIPER_Z050": {
+            "total_signals": 2794,
+            "matched_n": 227,
+            "coverage_pct": 8.12,
+            "unique_controls": 467,
+            "ess": 313.31,
+            "max_control_reuse": 1,
+            "max_abs_smd": 0.091,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_RVOL2_MATCH": {
+            "total_signals": 2794,
+            "matched_n": 885,
+            "coverage_pct": 31.68,
+            "unique_controls": 1735,
+            "ess": 1214.61,
+            "max_control_reuse": 3,
+            "max_abs_smd": 0.272,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          },
+          "DATE_RS3_POS_MATCH": {
+            "total_signals": 2794,
+            "matched_n": 2794,
+            "coverage_pct": 100.0,
+            "unique_controls": 282261,
+            "ess": 188647.0,
+            "max_control_reuse": 6,
+            "max_abs_smd": 2.223,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          }
+        },
+        "V04_PERSIST_10D": {
+          "DATE_CALIPER_Z035": {
+            "total_signals": 2507,
+            "matched_n": 389,
+            "coverage_pct": 15.52,
+            "unique_controls": 623,
+            "ess": 492.31,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.048,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_CALIPER_Z050": {
+            "total_signals": 2507,
+            "matched_n": 1043,
+            "coverage_pct": 41.6,
+            "unique_controls": 2900,
+            "ess": 1912.72,
+            "max_control_reuse": 3,
+            "max_abs_smd": 0.066,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_RVOL2_MATCH": {
+            "total_signals": 2507,
+            "matched_n": 976,
+            "coverage_pct": 38.93,
+            "unique_controls": 1972,
+            "ess": 1387.23,
+            "max_control_reuse": 3,
+            "max_abs_smd": 0.161,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          },
+          "DATE_RS3_POS_MATCH": {
+            "total_signals": 2507,
+            "matched_n": 2507,
+            "coverage_pct": 100.0,
+            "unique_controls": 328211,
+            "ess": 242905.92,
+            "max_control_reuse": 5,
+            "max_abs_smd": 0.868,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          }
+        }
+      }
+    },
+    "10Cr": {
+      "arms": {
+        "V00_RVOL2": {
+          "raw_n": 54463,
+          "dedup40_n": 12099,
+          "unique_syms": 1112,
+          "panel_max_vol_overlap_n": 230,
+          "by_year": {
+            "2022": 1741,
+            "2023": 2186,
+            "2024": 2959,
+            "2025": 2734,
+            "2026": 2479
+          },
+          "by_regime": {
+            "BULL": 8966,
+            "BEAR_OR_CORR": 3133
+          }
+        },
+        "V01_HV1": {
+          "raw_n": 3098,
+          "dedup40_n": 2365,
+          "unique_syms": 832,
+          "panel_max_vol_overlap_n": 787,
+          "by_year": {
+            "2022": 278,
+            "2023": 481,
+            "2024": 600,
+            "2025": 481,
+            "2026": 525
+          },
+          "by_regime": {
+            "BULL": 1812,
+            "BEAR_OR_CORR": 553
+          }
+        },
+        "V02_HT1": {
+          "raw_n": 3851,
+          "dedup40_n": 2734,
+          "unique_syms": 891,
+          "panel_max_vol_overlap_n": 688,
+          "by_year": {
+            "2022": 305,
+            "2023": 588,
+            "2024": 776,
+            "2025": 497,
+            "2026": 568
+          },
+          "by_regime": {
+            "BULL": 2178,
+            "BEAR_OR_CORR": 556
+          }
+        },
+        "V03_HV1_POS_DCR40": {
+          "raw_n": 2073,
+          "dedup40_n": 1662,
+          "unique_syms": 759,
+          "panel_max_vol_overlap_n": 594,
+          "by_year": {
+            "2022": 171,
+            "2023": 352,
+            "2024": 428,
+            "2025": 346,
+            "2026": 365
+          },
+          "by_regime": {
+            "BULL": 1291,
+            "BEAR_OR_CORR": 371
+          }
+        },
+        "V04_PERSIST_10D": {
+          "raw_n": 1889,
+          "dedup40_n": 1534,
+          "unique_syms": 761,
+          "panel_max_vol_overlap_n": 8,
+          "by_year": {
+            "2022": 181,
+            "2023": 351,
+            "2024": 391,
+            "2025": 295,
+            "2026": 316
+          },
+          "by_regime": {
+            "BULL": 1235,
+            "BEAR_OR_CORR": 299
+          }
+        },
+        "BRK_250": {
+          "raw_n": 33298,
+          "dedup40_n": 4897,
+          "unique_syms": 1022,
+          "panel_max_vol_overlap_n": 139,
+          "by_year": {
+            "2022": 570,
+            "2023": 1275,
+            "2024": 1632,
+            "2025": 593,
+            "2026": 827
+          },
+          "by_regime": {
+            "BULL": 4270,
+            "BEAR_OR_CORR": 627
+          }
+        }
+      },
+      "matching_non_outcome": {
+        "V01_HV1": {
+          "DATE_CALIPER_Z035": {
+            "total_signals": 2365,
+            "matched_n": 99,
+            "coverage_pct": 4.19,
+            "unique_controls": 137,
+            "ess": 110.66,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.126,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          },
+          "DATE_CALIPER_Z050": {
+            "total_signals": 2365,
+            "matched_n": 308,
+            "coverage_pct": 13.02,
+            "unique_controls": 692,
+            "ess": 466.64,
+            "max_control_reuse": 3,
+            "max_abs_smd": 0.041,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_RVOL2_MATCH": {
+            "total_signals": 2365,
+            "matched_n": 786,
+            "coverage_pct": 33.23,
+            "unique_controls": 1492,
+            "ess": 1079.4,
+            "max_control_reuse": 4,
+            "max_abs_smd": 0.093,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_RS3_POS_MATCH": {
+            "total_signals": 2365,
+            "matched_n": 2363,
+            "coverage_pct": 99.92,
+            "unique_controls": 191499,
+            "ess": 128701.43,
+            "max_control_reuse": 6,
+            "max_abs_smd": 0.717,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          }
+        },
+        "V02_HT1": {
+          "DATE_CALIPER_Z035": {
+            "total_signals": 2734,
+            "matched_n": 103,
+            "coverage_pct": 3.77,
+            "unique_controls": 141,
+            "ess": 116.18,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.05,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_CALIPER_Z050": {
+            "total_signals": 2734,
+            "matched_n": 334,
+            "coverage_pct": 12.22,
+            "unique_controls": 728,
+            "ess": 493.42,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.041,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_RVOL2_MATCH": {
+            "total_signals": 2734,
+            "matched_n": 837,
+            "coverage_pct": 30.61,
+            "unique_controls": 1551,
+            "ess": 1124.3,
+            "max_control_reuse": 4,
+            "max_abs_smd": 0.107,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          },
+          "DATE_RS3_POS_MATCH": {
+            "total_signals": 2734,
+            "matched_n": 2734,
+            "coverage_pct": 100.0,
+            "unique_controls": 206653,
+            "ess": 136139.9,
+            "max_control_reuse": 7,
+            "max_abs_smd": 0.8,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          }
+        },
+        "V03_HV1_POS_DCR40": {
+          "DATE_CALIPER_Z035": {
+            "total_signals": 1662,
+            "matched_n": 41,
+            "coverage_pct": 2.47,
+            "unique_controls": 61,
+            "ess": 47.87,
+            "max_control_reuse": 1,
+            "max_abs_smd": 0.131,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          },
+          "DATE_CALIPER_Z050": {
+            "total_signals": 1662,
+            "matched_n": 129,
+            "coverage_pct": 7.76,
+            "unique_controls": 266,
+            "ess": 180.72,
+            "max_control_reuse": 1,
+            "max_abs_smd": 0.097,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_RVOL2_MATCH": {
+            "total_signals": 1662,
+            "matched_n": 487,
+            "coverage_pct": 29.3,
+            "unique_controls": 894,
+            "ess": 656.33,
+            "max_control_reuse": 3,
+            "max_abs_smd": 0.287,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          },
+          "DATE_RS3_POS_MATCH": {
+            "total_signals": 1662,
+            "matched_n": 1662,
+            "coverage_pct": 100.0,
+            "unique_controls": 132740,
+            "ess": 91251.48,
+            "max_control_reuse": 4,
+            "max_abs_smd": 2.12,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          }
+        },
+        "V04_PERSIST_10D": {
+          "DATE_CALIPER_Z035": {
+            "total_signals": 1534,
+            "matched_n": 181,
+            "coverage_pct": 11.8,
+            "unique_controls": 262,
+            "ess": 216.7,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.065,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_CALIPER_Z050": {
+            "total_signals": 1534,
+            "matched_n": 590,
+            "coverage_pct": 38.46,
+            "unique_controls": 1472,
+            "ess": 987.27,
+            "max_control_reuse": 2,
+            "max_abs_smd": 0.06,
+            "balance_status": "BALANCED_ABS_SMD_LT_0.1"
+          },
+          "DATE_RVOL2_MATCH": {
+            "total_signals": 1534,
+            "matched_n": 503,
+            "coverage_pct": 32.79,
+            "unique_controls": 888,
+            "ess": 652.93,
+            "max_control_reuse": 3,
+            "max_abs_smd": 0.161,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          },
+          "DATE_RS3_POS_MATCH": {
+            "total_signals": 1534,
+            "matched_n": 1534,
+            "coverage_pct": 100.0,
+            "unique_controls": 144724,
+            "ess": 107453.23,
+            "max_control_reuse": 4,
+            "max_abs_smd": 0.778,
+            "balance_status": "INCONCLUSIVE_IMBALANCE"
+          }
+        }
+      }
+    }
+  }
+}

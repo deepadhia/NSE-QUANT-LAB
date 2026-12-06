@@ -1,0 +1,4 @@
+strategy,intended_signals_10cr,unique_symbols,bull_regime_share_pct,bear_regime_share_pct,overlap_prior_me_tm_eligible_pct,overlap_prior_me_tm_top15_pct,sym_jaccard_vs_tm_top15_universe,sym_jaccard_vs_tm_elig_universe
+M1_RSI2,17796,1166,80.5,19.5,51.0,3.29,0.211,0.896
+M2_3DOWN,13293,1140,84.1,15.9,61.33,4.11,0.216,0.91
+M3_BBLOW,5817,1066,76.4,23.6,54.48,3.63,0.223,0.885

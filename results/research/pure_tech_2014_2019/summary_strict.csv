@@ -1,0 +1,4 @@
+arm,status,final_nav,cagr,max_dd,trades,wr%,pf,doublers,top1,years,elapsed_s,out_dir
+PROD_TREND_MOM_15,OK (strict),228240.0,14.76,-36.48,223.0,38.1,1.79,8.0,HEGAM(37%),"{2014: 64.2, 2015: -12.4, 2016: 8.6, 2017: 95.9, 2018: -17.7, 2019: -9.3}",113.4,results/research/pure_tech_2014_2019\PROD_TREND_MOM_15_strict
+TECH_T2_ATR4_10,BLOCKED: MISSING_HELD_BAR: MAKE on 2015-05-26; no executable liquidation inferred,,,,,,,,,,32.1,
+TECH_T4_ATR4_10,BLOCKED: MISSING_HELD_BAR: MAKE on 2015-05-26; no executable liquidation inferred,,,,,,,,,,28.1,

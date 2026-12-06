@@ -1,0 +1,17 @@
+{
+  "as_of_panel_end": "2026-10-30",
+  "signal_window": [
+    "2022-01-01",
+    "2026-10-30"
+  ],
+  "warmup_start": "2020-06-01",
+  "panel_path": "external\\nse_archive\\clean_panel_execution_v2.parquet",
+  "panel_sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3",
+  "external_swing_py_sha256": "8b8637429191de1c12d51e92e61399a22cd06b94e2e2e0fa01139219ed64bdfe",
+  "external_features_py_sha256": "517d3dabddb04104f875097b61c7949e9ea4bdfeeba585709239abe54b53bbcf",
+  "protocol_sha256": "611aa0445913263ef6effce8bb8f7032a5942fab49b20ed4bc531e3281162899",
+  "cleanroom_sha256": "7dbca1015ca654d9f4b41d112e8d871c36379f3dadc467f925028838b188d7ee",
+  "any_passes_2022_26_screening": false,
+  "run_pre2022_historical_check": false,
+  "elapsed_seconds": 420.73
+}

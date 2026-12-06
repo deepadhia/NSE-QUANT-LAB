@@ -1,0 +1,65 @@
+section,metric,count_or_value,pct_or_secondary,detail
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,P1_IN_HORIZON_2X_REALIZED_OR_MTM,10,1.89,"unique_iss=8, beyond_h_n=7, med_in_h_pk=3.71"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,P1A_IN_HORIZON_2X_PEAK_ONLY,4,0.76,"unique_iss=4, beyond_h_n=0, med_in_h_pk=2.19"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,P2_EXITED_EARLY_OR_IN_HORIZON_NON_2X,29,5.49,"unique_iss=26, beyond_h_n=14, med_in_h_pk=1.48"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,P3_STOPPED_OUT_LOSS_OR_FLAT,29,5.49,"unique_iss=27, beyond_h_n=4, med_in_h_pk=1.06"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,P0_FILLED_AT_TARGET_OPEN,3,0.57,"unique_iss=3, beyond_h_n=2, med_in_h_pk=1.23"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B1_EXEC_GAP_OR_CIRCUIT_SKIP,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B2_EXEC_UNAFFORDABLE_PRICE,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B3_PORTFOLIO_SLOTS_FULL,32,6.06,"unique_iss=30, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B4_CASH_EXHAUSTED_OR_SUBMIN,7,1.33,"unique_iss=7, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B5A_TOP15_NEW_CROWDED_OUT,47,8.9,"unique_iss=46, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B5B_NEVER_TOP15_ANY,364,68.94,"unique_iss=311, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B6_TECHNICAL_FILTER_FAIL,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B7_UNIVERSE_LIQ_PRICE_HIST_FAIL,3,0.57,"unique_iss=3, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B8_REGIME_BEAR_BLOCKED,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B9_CADENCE_NO_SCHEDULED_DATE,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_100K,B10_UNRESOLVED_ATTRIBUTION,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4C_EXIT_OBSERVABILITY_CAP_100K_ALL_EXITS,H20D,189,5.0,"pos_1_5x=3, obs_non_event_1_5x=186, pos_2_0x=0, censored_or_ended=5, open_reentries=1, total_reentered=30"
+4C_EXIT_OBSERVABILITY_CAP_100K_ALL_EXITS,H60D,186,8.0,"pos_1_5x=16, obs_non_event_1_5x=170, pos_2_0x=1, censored_or_ended=8, open_reentries=1, total_reentered=30"
+4C_EXIT_OBSERVABILITY_CAP_100K_ALL_EXITS,H126D,177,17.0,"pos_1_5x=37, obs_non_event_1_5x=140, pos_2_0x=8, censored_or_ended=17, open_reentries=1, total_reentered=30"
+4C_EXIT_OBSERVABILITY_CAP_100K_ALL_EXITS,H252D,147,47.0,"pos_1_5x=64, obs_non_event_1_5x=83, pos_2_0x=36, censored_or_ended=47, open_reentries=1, total_reentered=30"
+4C_EXIT_OBSERVABILITY_CAP_100K_GT_2X_ISSUER_HINDSIGHT_ONLY,H20D,135,4.0,"pos_1_5x=2, obs_non_event_1_5x=133, pos_2_0x=0, censored_or_ended=4, open_reentries=1, total_reentered=25"
+4C_EXIT_OBSERVABILITY_CAP_100K_GT_2X_ISSUER_HINDSIGHT_ONLY,H60D,133,6.0,"pos_1_5x=12, obs_non_event_1_5x=121, pos_2_0x=1, censored_or_ended=6, open_reentries=1, total_reentered=25"
+4C_EXIT_OBSERVABILITY_CAP_100K_GT_2X_ISSUER_HINDSIGHT_ONLY,H126D,128,11.0,"pos_1_5x=33, obs_non_event_1_5x=95, pos_2_0x=7, censored_or_ended=11, open_reentries=1, total_reentered=25"
+4C_EXIT_OBSERVABILITY_CAP_100K_GT_2X_ISSUER_HINDSIGHT_ONLY,H252D,108,31.0,"pos_1_5x=54, obs_non_event_1_5x=54, pos_2_0x=34, censored_or_ended=31, open_reentries=1, total_reentered=25"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,P1_IN_HORIZON_2X_REALIZED_OR_MTM,10,1.89,"unique_iss=8, beyond_h_n=7, med_in_h_pk=3.71"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,P1A_IN_HORIZON_2X_PEAK_ONLY,5,0.95,"unique_iss=5, beyond_h_n=0, med_in_h_pk=2.2"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,P2_EXITED_EARLY_OR_IN_HORIZON_NON_2X,31,5.87,"unique_iss=27, beyond_h_n=15, med_in_h_pk=1.46"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,P3_STOPPED_OUT_LOSS_OR_FLAT,24,4.55,"unique_iss=22, beyond_h_n=4, med_in_h_pk=1.05"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,P0_FILLED_AT_TARGET_OPEN,1,0.19,"unique_iss=1, beyond_h_n=1, med_in_h_pk=1.36"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B1_EXEC_GAP_OR_CIRCUIT_SKIP,1,0.19,"unique_iss=1, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B2_EXEC_UNAFFORDABLE_PRICE,6,1.14,"unique_iss=6, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B3_PORTFOLIO_SLOTS_FULL,27,5.11,"unique_iss=26, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B4_CASH_EXHAUSTED_OR_SUBMIN,7,1.33,"unique_iss=7, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B5A_TOP15_NEW_CROWDED_OUT,49,9.28,"unique_iss=48, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B5B_NEVER_TOP15_ANY,364,68.94,"unique_iss=311, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B6_TECHNICAL_FILTER_FAIL,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B7_UNIVERSE_LIQ_PRICE_HIST_FAIL,3,0.57,"unique_iss=3, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B8_REGIME_BEAR_BLOCKED,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B9_CADENCE_NO_SCHEDULED_DATE,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4A_4B_CORRECTED_BLOCKERS_CAP_50K,B10_UNRESOLVED_ATTRIBUTION,0,0.0,"unique_iss=0, beyond_h_n=0, med_in_h_pk=NA"
+4C_EXIT_OBSERVABILITY_CAP_50K__ALL_EXITS,H20D,187,5.0,"pos_1_5x=3, obs_non_event_1_5x=184, pos_2_0x=0, censored_or_ended=5, open_reentries=1, total_reentered=28"
+4C_EXIT_OBSERVABILITY_CAP_50K__ALL_EXITS,H60D,184,8.0,"pos_1_5x=16, obs_non_event_1_5x=168, pos_2_0x=1, censored_or_ended=8, open_reentries=1, total_reentered=28"
+4C_EXIT_OBSERVABILITY_CAP_50K__ALL_EXITS,H126D,175,17.0,"pos_1_5x=38, obs_non_event_1_5x=137, pos_2_0x=9, censored_or_ended=17, open_reentries=1, total_reentered=28"
+4C_EXIT_OBSERVABILITY_CAP_50K__ALL_EXITS,H252D,146,46.0,"pos_1_5x=61, obs_non_event_1_5x=85, pos_2_0x=36, censored_or_ended=46, open_reentries=1, total_reentered=28"
+4C_EXIT_OBSERVABILITY_CAP_50K__GT_2X_ISSUER_HINDSIGHT_ONLY,H20D,127,4.0,"pos_1_5x=2, obs_non_event_1_5x=125, pos_2_0x=0, censored_or_ended=4, open_reentries=1, total_reentered=23"
+4C_EXIT_OBSERVABILITY_CAP_50K__GT_2X_ISSUER_HINDSIGHT_ONLY,H60D,125,6.0,"pos_1_5x=12, obs_non_event_1_5x=113, pos_2_0x=1, censored_or_ended=6, open_reentries=1, total_reentered=23"
+4C_EXIT_OBSERVABILITY_CAP_50K__GT_2X_ISSUER_HINDSIGHT_ONLY,H126D,121,10.0,"pos_1_5x=33, obs_non_event_1_5x=88, pos_2_0x=8, censored_or_ended=10, open_reentries=1, total_reentered=23"
+4C_EXIT_OBSERVABILITY_CAP_50K__GT_2X_ISSUER_HINDSIGHT_ONLY,H252D,100,31.0,"pos_1_5x=50, obs_non_event_1_5x=50, pos_2_0x=33, censored_or_ended=31, open_reentries=1, total_reentered=23"
+4D_DAILY_VS_CADENCE_ELIGIBILITY,daily_liq_elig,528,100.0,"Episodes with >=1 daily liq/px/hist pass pre-target; bear_tech_eps=266, med_wait_daily_to_bull_sched_sess=13.0"
+4D_DAILY_VS_CADENCE_ELIGIBILITY,daily_tech_elig,526,99.62,"Episodes with >=1 daily 1.03xEMA+ST pass pre-target; bear_tech_eps=266, med_wait_daily_to_bull_sched_sess=13.0"
+4D_DAILY_VS_CADENCE_ELIGIBILITY,sched_any_elig,524,99.24,"Episodes eligible on >=1 scheduled decision date (any regime); bear_tech_eps=266, med_wait_daily_to_bull_sched_sess=13.0"
+4D_DAILY_VS_CADENCE_ELIGIBILITY,sched_bull_elig,524,99.24,"Episodes eligible on >=1 Bull scheduled decision date; bear_tech_eps=266, med_wait_daily_to_bull_sched_sess=13.0"
+4D_DAILY_VS_CADENCE_ELIGIBILITY,daily_first_elig_before_sched,495,93.75,"Episodes qualifying on daily close strictly earlier than 1st Bull scheduled date; bear_tech_eps=266, med_wait_daily_to_bull_sched_sess=13.0"
+4E_PROVENANCE_PROD_HASH,src/nse_quant_lab/strategies/trend_momentum_pit.py,1,0.0,sha256=34a774635932866ee6465e0dff4ab0cdcac2d0bd62908c8b47a19dcf5cb55a5e
+4E_PROVENANCE_PROD_HASH,src/nse_quant_lab/indicators.py,1,0.0,sha256=45e6e3adda35f52f88c5f6d94c0f950d4de97cc4a197c6403ca53fce82e0bd69
+4E_PROVENANCE_PROD_HASH,src/nse_quant_lab/engine.py,1,0.0,sha256=ea1693995e8544c604ef7f064eb086d88d30ca446afa97592e6c3035a280f6c2
+4E_PROVENANCE_PROD_HASH,src/nse_quant_lab/config.py,1,0.0,sha256=dea9d2359289182cb1561c2d313ca67fd617627620a233cb3805a631308d7358
+4E_PROVENANCE_PROD_HASH,src/nse_quant_lab/execution.py,1,0.0,sha256=f1624f43c52650bd1f5237d8129ad99f3bc0fc091d6d0630f323b62e7cede537
+4E_PROVENANCE_PROD_HASH,src/nse_quant_lab/cost_model.py,1,0.0,sha256=cfc9e6906604e8038ae375af6f1a61346ef24361278d999687359ee6f1edbca4
+4E_PROVENANCE_PROD_HASH,src/nse_quant_lab/fees.py,1,0.0,sha256=dff0735e471d0af02aedb27190ea9d256d0cc8c0df52eead8be4fc03daf005c7
+4E_PROVENANCE_PROD_HASH,src/nse_quant_lab/price_basis.py,1,0.0,sha256=5e99e7e5922f17e1e9c12b8bbceb84a7783b01b78d32bd9e9dd24d7fc4d3c49e
+4E_PROVENANCE_PROD_HASH,src/nse_quant_lab/tax_india.py,1,0.0,sha256=129d3857cdd81af17ef39a7e37efbb044922a8fc14b31572170f124501eb4eb9
+4E_PROVENANCE_PROD_HASH,scripts/manage_strategy.py,1,0.0,sha256=d8dda1ca9c71ff1c13477fd628ca2833a4dcaf015f411c009e1d859405c48a7f
+4E_PROVENANCE_CHECKLIST_DELTA,S1_RESEARCH_COVERAGE_CHECKLIST_MD,1,0.0,pre_run=5b2c03ef484c80b556691c5524047d9273b3d3f753137c7f7a5955272a2fb87e -> final_verified=d6a31d4359a15760bee2e567c34c29aa9863e67dfd0f3a0a9b9f5c07974d1aaa
