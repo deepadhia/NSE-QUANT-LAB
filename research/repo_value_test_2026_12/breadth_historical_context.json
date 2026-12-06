@@ -1,0 +1,28 @@
+{
+  "window": "2016-01-01 .. 2026-12-04",
+  "sessions_n": 2707,
+  "as_of_2026_12_04": {
+    "n_liq10": 674,
+    "p50_liq10": 53.3,
+    "p200_liq10": 55.5,
+    "nh52_liq10_intraday": 37,
+    "nl52_liq10_intraday": 10,
+    "p50_all_eq": 47.5,
+    "nh52_all_intraday": 38,
+    "nl52_all_intraday": 20,
+    "crsldx_bull": true
+  },
+  "regime_breadth_divergence_2016_2026": {
+    "bull_sessions_pct": 74.1,
+    "bull_mean_p200": 69.8,
+    "bear_mean_p200": 35.3,
+    "pct_bull_with_p200_below_40": 2.0,
+    "pct_bear_with_p200_above_50": 12.1
+  },
+  "sectordesk_126d_cross_check": {
+    "aligned_sessions": 270,
+    "corr_sd_p50_vs_ll_p50_all": 0.984,
+    "corr_sd_p50_vs_ll_p50_liq10": 0.993,
+    "mean_abs_diff_sd_vs_all": 4.93
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "golden_rows": 715,
+  "seed": 20261120,
+  "strata_counts": {
+    "random_stratified": 281,
+    "trade_trigger_window": 267,
+    "null_revenue": 30,
+    "stated_zero_revenue": 30,
+    "always:APARINDS": 29,
+    "recovered_shell_class_flat_format": 29,
+    "revision": 25,
+    "ended_symbol": 24
+  },
+  "result_counts": {
+    "OK": 715
+  },
+  "mismatch_kinds": {},
+  "release_vs_filename": {
+    "compared": 454,
+    "within_10_min": 122,
+    "within_1_day": 334,
+    "over_1_day": 120
+  },
+  "mismatches_by_stratum": {},
+  "exchange_results_page_comparison": "NOT PERFORMED (needs network access to NSE/BSE) - UNVERIFIED",
+  "csv": "research\\golden_set_2026-11-20.csv"
+}

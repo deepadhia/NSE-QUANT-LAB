@@ -1,0 +1,43 @@
+{
+  "status": "DESCRIPTIVE_BASIS_CHECKED_FIRST_WINNING_ENTRY_CHOSEN_WITH_HINDSIGHT",
+  "panel_sha256": "24af836b906c48c925d14db6984d21bf294760f69e3870e01327ed197c0f32af",
+  "pit_store_sha256": "e381cacd0a57234ce3a94423e4d0bd45e654bc4241c07024b87004198bdd50de",
+  "first_winning_stocks": 611,
+  "time_to_double_bars_median": 366.0,
+  "time_to_double_le_126": 54,
+  "time_to_double_le_252": 183,
+  "peak_3x_or_more": 135,
+  "peak_5x_or_more": 29,
+  "still_2x_at_504_bars": 335,
+  "below_entry_at_504_bars": 6,
+  "path_type_counts": {
+    "ESTABLISHED_ADVANCE": 281,
+    "REBOUND": 280,
+    "MIXED": 50
+  },
+  "first_entry_year_counts": {
+    "2018": 40,
+    "2019": 131,
+    "2020": 149,
+    "2021": 75,
+    "2022": 94,
+    "2023": 82,
+    "2024": 40
+  },
+  "filing_status_counts_first_winners": {
+    "KNOWN_WITH_PRIOR_YEAR": 327,
+    "KNOWN_NO_PRIOR_YEAR": 225,
+    "PRIOR_YEAR_BASIS_MISMATCH": 59
+  },
+  "filing_status_counts_all_entries": {
+    "KNOWN_WITH_PRIOR_YEAR": 26665,
+    "KNOWN_NO_PRIOR_YEAR": 5743,
+    "PRIOR_YEAR_BASIS_MISMATCH": 2248
+  },
+  "median_pre_entry_filing_age_days": 43.0,
+  "winner_fundamental_metric_coverage": {
+    "revenue_growth_pct": 327,
+    "opm_change_bps": 327,
+    "pat_growth_pct": 276
+  }
+}

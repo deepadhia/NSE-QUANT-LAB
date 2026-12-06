@@ -1,0 +1,13 @@
+run,symbol,entry_date,event_date,event_age_bars_at_fill,event_kind,event_subject
+high_rs_adr_breakout_2026-11-25/100000_10slots_nocap,JSLL,2025-09-05,2025-06-12,59,,
+high_rs_adr_breakout_2026-11-25/100000_10slots_under1000,JSLL,2025-09-18,2025-06-12,68,,
+high_rs_adr_breakout_2026-11-25/100000_15slots_nocap,JSLL,2025-09-05,2025-06-12,59,,
+high_rs_adr_breakout_2026-11-25/100000_15slots_under1000,JSLL,2025-09-18,2025-06-12,68,,
+high_rs_adr_breakout_2026-11-25/50000_10slots_nocap,JSLL,2025-09-05,2025-06-12,59,,
+high_rs_adr_breakout_2026-11-25/50000_10slots_under1000,JSLL,2025-09-18,2025-06-12,68,,
+high_rs_adr_breakout_2026-11-25/50000_15slots_nocap,JSLL,2025-09-05,2025-06-12,59,,
+high_rs_adr_breakout_2026-11-25/50000_15slots_under1000,JSLL,2025-09-18,2025-06-12,68,,
+high_rs_adr_breakout_followup_2026-11-25/100000_6slots_nocap,JSLL,2025-09-05,2025-06-12,59,,
+high_rs_adr_breakout_followup_2026-11-25/100000_8slots_nocap,JSLL,2025-09-05,2025-06-12,59,,
+high_rs_adr_breakout_followup_2026-11-25/50000_6slots_nocap,JSLL,2025-09-05,2025-06-12,59,,
+high_rs_adr_breakout_followup_2026-11-25/50000_8slots_nocap,JSLL,2025-09-05,2025-06-12,59,,

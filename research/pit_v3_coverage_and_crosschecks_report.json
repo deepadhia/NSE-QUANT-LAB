@@ -1,0 +1,165 @@
+{
+  "dataset": "D:\\Personal Projects\\Learning-Lab\\data\\pit\\v3\\bitemporal_financials_v3.parquet",
+  "total_records": 46239,
+  "unique_symbols": 2128,
+  "strict_eligible_total": 41506,
+  "strict_eligible_overall_pct": 89.76,
+  "negative_revenue": {
+    "total_count": 30,
+    "quarantined_count": 30,
+    "quarantine_conformance_pct": 100.0
+  },
+  "period_durations": {
+    "discrete_quarters_count": 46202,
+    "discrete_quarters_pct": 99.92,
+    "annual_instances_count": 19
+  },
+  "coverage_by_year": {
+    "2018": {
+      "total_records": 9,
+      "strict_eligible_records": 0,
+      "strict_eligible_pct": 0.0,
+      "quarantined_records": 0,
+      "active_symbols": 3
+    },
+    "2019": {
+      "total_records": 1633,
+      "strict_eligible_records": 1349,
+      "strict_eligible_pct": 82.61,
+      "quarantined_records": 249,
+      "active_symbols": 1459
+    },
+    "2020": {
+      "total_records": 6469,
+      "strict_eligible_records": 5361,
+      "strict_eligible_pct": 82.87,
+      "quarantined_records": 998,
+      "active_symbols": 1573
+    },
+    "2021": {
+      "total_records": 6969,
+      "strict_eligible_records": 5672,
+      "strict_eligible_pct": 81.39,
+      "quarantined_records": 1139,
+      "active_symbols": 1683
+    },
+    "2022": {
+      "total_records": 7259,
+      "strict_eligible_records": 6564,
+      "strict_eligible_pct": 90.43,
+      "quarantined_records": 632,
+      "active_symbols": 1759
+    },
+    "2023": {
+      "total_records": 7591,
+      "strict_eligible_records": 7288,
+      "strict_eligible_pct": 96.01,
+      "quarantined_records": 216,
+      "active_symbols": 1871
+    },
+    "2024": {
+      "total_records": 8343,
+      "strict_eligible_records": 7896,
+      "strict_eligible_pct": 94.64,
+      "quarantined_records": 199,
+      "active_symbols": 1941
+    },
+    "2025": {
+      "total_records": 5534,
+      "strict_eligible_records": 5266,
+      "strict_eligible_pct": 95.16,
+      "quarantined_records": 160,
+      "active_symbols": 1739
+    },
+    "2026": {
+      "total_records": 2432,
+      "strict_eligible_records": 2110,
+      "strict_eligible_pct": 86.76,
+      "quarantined_records": 68,
+      "active_symbols": 864
+    }
+  },
+  "coverage_by_sector": {
+    "Non-Financial (Industrial/Commercial)": {
+      "total_records": 43280,
+      "unique_symbols": 1977,
+      "strict_eligible_records": 39598,
+      "strict_eligible_pct": 91.49
+    },
+    "Financial Services (Banks/NBFCs/Insurance)": {
+      "total_records": 2959,
+      "unique_symbols": 151,
+      "strict_eligible_records": 1908,
+      "strict_eligible_pct": 64.48
+    }
+  },
+  "metric_null_rates": {
+    "revenue_from_ops": {
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    "ebitda": {
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    "pbt": {
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    "pat": {
+      "null_count": 0,
+      "null_pct": 0.0
+    },
+    "eps": {
+      "null_count": 3371,
+      "null_pct": 7.29
+    },
+    "cfo": {
+      "null_count": 26384,
+      "null_pct": 57.06
+    },
+    "gross_margin_pct": {
+      "null_count": 46239,
+      "null_pct": 100.0
+    },
+    "promoter_pledge_pct": {
+      "null_count": 46239,
+      "null_pct": 100.0
+    },
+    "promoter_net_sold_pct": {
+      "null_count": 46239,
+      "null_pct": 100.0
+    }
+  },
+  "quarantine_reasons": {
+    "Non-positive revenue from operations (0.00)": 3631,
+    "Non-positive revenue from operations (-19798000.00)": 1,
+    "Non-positive revenue from operations (-809700000.00)": 1,
+    "Non-positive revenue from operations (-12734000.00)": 1,
+    "Non-positive revenue from operations (-15520000.00)": 1,
+    "Non-positive revenue from operations (-254400000.00)": 1,
+    "Non-positive revenue from operations (-1431600000.00)": 1,
+    "Non-positive revenue from operations (-43661000.00)": 1,
+    "Non-positive revenue from operations (-6000.00)": 1,
+    "Non-positive revenue from operations (-300000.00)": 1,
+    "Non-positive revenue from operations (-2200000.00)": 2,
+    "Non-positive revenue from operations (-76500000.00)": 2,
+    "Non-positive revenue from operations (-41857600.00)": 1,
+    "Non-positive revenue from operations (-806000.00)": 1,
+    "Non-positive revenue from operations (-1315000.00)": 1,
+    "Non-positive revenue from operations (-4751000.00)": 1,
+    "Non-positive revenue from operations (-46181000.00)": 1,
+    "Non-positive revenue from operations (-10157000.00)": 1,
+    "Non-positive revenue from operations (-342800.00)": 1,
+    "Non-positive revenue from operations (-1000.00)": 1,
+    "Non-positive revenue from operations (-244000.00)": 1,
+    "Non-positive revenue from operations (-14200000.00)": 1,
+    "Non-positive revenue from operations (-676000.00)": 1,
+    "Non-positive revenue from operations (-6600000.00)": 1,
+    "Non-positive revenue from operations (-26980000.00)": 1,
+    "Non-positive revenue from operations (-54300000.00)": 1,
+    "Non-positive revenue from operations (-149558000.00)": 1,
+    "Non-positive revenue from operations (-577990000.00)": 1,
+    "Non-positive revenue from operations (-31000.00)": 1
+  }
+}

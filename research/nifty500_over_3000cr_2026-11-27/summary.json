@@ -1,0 +1,30 @@
+{
+  "status": "DESCRIPTIVE_PIT_MARKET_CAP_PROXY_NOT_EXCHANGE_CERTIFIED",
+  "cutoff": "mcap_cr > 3000 and pit == true at entry",
+  "entry_period": [
+    "2024-01",
+    "2025-09"
+  ],
+  "source_rows_sha256": "5084243365f8cfc9596252371d14539bad76bb674873a4894a3ddfe0a094ee03",
+  "membership_sha256": "79a46c7cdd171ca47bc516a8f1aa1c4fc9e84b48ada428e9191ccf8017cbe0ee",
+  "all_nse_doubler_symbols": 848,
+  "eligible_entry_rows": 16769,
+  "eligible_entry_symbols": 982,
+  "eligible_doubled_rows": 848,
+  "eligible_doubler_symbols": 213,
+  "first_eligible_doubling_entry_in_nifty500_symbols": 74,
+  "first_eligible_doubling_entry_outside_nifty500_symbols": 139,
+  "any_eligible_doubling_entry_in_nifty500_symbols": 78,
+  "group_rates": {
+    "outside_nifty500": {
+      "entry_rows": 7241,
+      "doubled_rows": 574,
+      "doubled_row_rate": 0.07927081894765917
+    },
+    "in_nifty500": {
+      "entry_rows": 9528,
+      "doubled_rows": 274,
+      "doubled_row_rate": 0.028757346767422334
+    }
+  }
+}

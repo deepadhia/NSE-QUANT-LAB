@@ -1,0 +1,206 @@
+{
+  "sym": "LAURUSLABS",
+  "name": "Laurus Labs Limited",
+  "built": 1796561900,
+  "macro": "Healthcare",
+  "sector": "Healthcare",
+  "industry": "Pharmaceuticals & Biotechnology",
+  "basic": "Pharmaceuticals",
+  "index": "Nifty Midcap 50",
+  "what": "Makes medicines (tablets, injections, raw drug ingredients) and sells them in India and abroad, mostly in the US and Europe.",
+  "summary": [
+    "Laurus Labs Limited: Makes medicines (tablets, injections, raw drug ingredients) and sells them in India and abroad, mostly in the US and Europe.",
+    "It is a very large company: the market values the whole business at about \u20b9140,049 crore.",
+    "In the last 12 months it brought in \u20b97,862 crore and kept \u20b91,332 crore as profit, about \u20b916.9 of profit on every \u20b9100 of sales.",
+    "Compared with the same quarters a year earlier, income is up 21%, profit is up 83%.",
+    "At today's price you pay about 105\u00d7 one year's profit \u2014 about the same as its sector (~105\u00d7)."
+  ],
+  "wiki": {
+    "text": "Laurus Labs is an Indian multinational pharmaceutical and biotechnology company headquartered in Hyderabad. Its focus areas include active pharmaceutical ingredients (APIs), generic formulations, custom synthesis (CDMO), biotechnology, veterinary APIs and agrochemicals. The company was founded in 2005 by Satyanarayana Chava.",
+    "url": "https://en.wikipedia.org/wiki/Laurus_Labs",
+    "title": "Laurus Labs"
+  },
+  "mcap_cr": 140049,
+  "pe": 105.1,
+  "sector_pe": 105.12,
+  "delivery": 49.27,
+  "high52": 2599.9,
+  "low52": 917.95,
+  "ltp": 2592,
+  "results": [
+    {
+      "q": "31 Mar 2025",
+      "kind": "Consolidated",
+      "income": 1778.87,
+      "pbt": 312.34,
+      "profit": 232.77,
+      "eps": 4.34,
+      "date": "2025-03-31",
+      "label": "Mar 25"
+    },
+    {
+      "q": "30 Jun 2025",
+      "kind": "Consolidated",
+      "income": 1580.0,
+      "pbt": 224.22,
+      "profit": 161.68,
+      "eps": 3.02,
+      "date": "2025-06-30",
+      "label": "Jun 25"
+    },
+    {
+      "q": "30 Sep 2025",
+      "kind": "Consolidated",
+      "income": 1680.43,
+      "pbt": 269.73,
+      "profit": 194.49,
+      "eps": 3.61,
+      "date": "2025-09-30",
+      "label": "Sep 25"
+    },
+    {
+      "q": "31 Dec 2025",
+      "kind": "Consolidated",
+      "income": 1784.05,
+      "pbt": 326.56,
+      "profit": 251.88,
+      "eps": 4.67,
+      "date": "2025-12-31",
+      "label": "Dec 25"
+    },
+    {
+      "q": "31 Mar 2026",
+      "kind": "Consolidated",
+      "income": 1823.37,
+      "pbt": 361.37,
+      "profit": 282.09,
+      "eps": 5.17,
+      "date": "2026-03-31",
+      "label": "Mar 26"
+    },
+    {
+      "q": "30 Jun 2026",
+      "kind": "Consolidated",
+      "income": 2035.49,
+      "pbt": 481.36,
+      "profit": 362.07,
+      "eps": 6.81,
+      "date": "2026-06-30",
+      "label": "Jun 26"
+    },
+    {
+      "q": "30 Sep 2026",
+      "kind": "Consolidated",
+      "income": 2219.38,
+      "pbt": 591.82,
+      "profit": 436.19,
+      "eps": 8.17,
+      "date": "2026-09-30",
+      "label": "Sep 26"
+    }
+  ],
+  "ttm": {
+    "income": 7862.29,
+    "profit": 1332.23,
+    "margin": 16.9,
+    "g_inc": 20.6,
+    "g_pat": 83.4,
+    "q_yoy": 124.3,
+    "norm": 12,
+    "pairs": 3,
+    "profit_q": 7,
+    "n_q": 7
+  },
+  "balance": {
+    "de": 0.0,
+    "icr": 0.0,
+    "as_of": "31-DEC-2024",
+    "interest": 48.02,
+    "dep": 88.66
+  },
+  "financial": false,
+  "peers": [],
+  "sector_strength": {
+    "sector": "Healthcare",
+    "sector_3m": null,
+    "nifty_3m": null,
+    "rel": null,
+    "n": 0
+  },
+  "economy": [
+    {
+      "factor": "inr",
+      "name": "Rupee vs dollar",
+      "effect": 1,
+      "why": "exports are paid in dollars",
+      "reading": {
+        "now": 92.98,
+        "chg3m": -1.9
+      },
+      "push": -1
+    },
+    {
+      "factor": "reg",
+      "name": "Regulation & approvals",
+      "effect": -1,
+      "why": "US FDA inspections can stop a plant",
+      "reading": null,
+      "push": null
+    },
+    {
+      "factor": "us",
+      "name": "US economy & tech budgets",
+      "effect": 0,
+      "why": "US generic drug prices",
+      "reading": {
+        "now": 7297.07,
+        "chg3m": -5.5
+      },
+      "push": null
+    }
+  ],
+  "tech": {},
+  "scores": {
+    "Business": 9.8,
+    "Growth": 9.6,
+    "Profitability": 7.1,
+    "Financial health": 10.0,
+    "Valuation": 7.5,
+    "Industry & economy": 3.5
+  },
+  "weights": {
+    "Business": 15,
+    "Growth": 20,
+    "Profitability": 15,
+    "Financial health": 15,
+    "Valuation": 15,
+    "Industry & economy": 10,
+    "Momentum": 10
+  },
+  "total": 83,
+  "grade": "Strong",
+  "swot": {
+    "Strengths": [
+      "Profit is growing fast: up 83% on the same quarters a year earlier.",
+      "Sales are growing: up 21% on a year earlier.",
+      "Keeps a healthy share of sales as profit (16.9%, typical for its kind is ~12%).",
+      "Made a profit in every one of the last 7 quarters.",
+      "Very little debt in its last detailed filing (31-DEC-2024, own business only)."
+    ],
+    "Weaknesses": [
+      "No obvious weak spot in the numbers."
+    ],
+    "Opportunities": [
+      "No clear tailwind right now."
+    ],
+    "Threats": [
+      "Rupee vs dollar is moving against it (exports are paid in dollars).",
+      "Depends on government or regulator decisions (US FDA inspections can stop a plant)."
+    ]
+  },
+  "sources": [
+    "NSE quarterly filings & quote page",
+    "Wikipedia",
+    "Yahoo (crude, dollar-rupee, copper, S&P 500)"
+  ]
+}

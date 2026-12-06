@@ -1,0 +1,6 @@
+sym,ml_build_sec,tm_lt_build_sec,ml_total_score,ml_grade,ml_wiki_title,ml_summary_lines,ml_bal_as_of,ml_bal_de,ml_pairs,tm_lt_financial_flag,tm_lt_annual_n,tm_lt_quarterly_n,tm_lt_pe_now,tm_lt_err
+RELIANCE,3.64,1.85,76,Strong,Reliance Industries,5,31-DEC-2024,0.0,3,False,4,6,,
+HDFCBANK,2.41,1.87,67,Good,HDFC Life,5,31-DEC-2024,,3,False,4,4,,
+HAL,3.28,1.66,78,Strong,Hindustan Aeronautics Limited,5,31-DEC-2024,0.0,3,False,4,6,,
+TRENT,1.91,1.67,78,Strong,Trent Limited,5,31-DEC-2024,0.0,3,False,4,6,,
+LAURUSLABS,2.87,1.76,83,Strong,Laurus Labs,5,31-DEC-2024,0.0,3,False,4,6,,

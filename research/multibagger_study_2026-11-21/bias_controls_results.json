@@ -1,0 +1,115 @@
+{
+ "C1": {
+  "2019-02..2020-12": {
+   "liquidity_universe_stopped_share": 0.07136095536299425,
+   "band_rows_stopped_share": 0.038161674189577346,
+   "R0_picks_stopped_share": 0.08962264150943396,
+   "liquidity_rows": 13733,
+   "band_rows": 4874
+  },
+  "2021-02..2025-09": {
+   "liquidity_universe_stopped_share": 0.02956667464687575,
+   "band_rows_stopped_share": 0.02432684100256072,
+   "R0_picks_stopped_share": 0.024824355971896955,
+   "liquidity_rows": 33416,
+   "band_rows": 25774
+  },
+  "bound": {
+   "assumed_missing_share": 0.009686268885010752,
+   "selection_rate_of_missing": 0.060498220640569395,
+   "excess_without_bound": 0.13914354936617612,
+   "excess_with_synthetic_dead_names": 0.138951156418536
+  }
+ },
+ "C2": {
+  "rules": 19150,
+  "r0_excess": 0.13914354936617612,
+  "share_of_random_rules_at_or_above_R0": 0.008041775456919061,
+  "random_median": -0.004428975509831444,
+  "random_p90": 0.08354087059499374,
+  "random_p99": 0.13560100596841318,
+  "share_random_positive": 0.4744647519582245
+ },
+ "C3": {
+  "Rs 500-2,000 cr": {
+   "rows": 17561,
+   "selected": 644,
+   "n": 644,
+   "excess": 0.06572492614006972,
+   "lo95": 0.007568422424350523,
+   "hi95": 0.1323024199468672,
+   "insufficient": false,
+   "per_window": {
+    "HOLDOUT": {
+     "n": 308,
+     "excess": -0.006613241540376419,
+     "lo95": -0.0899364161775847,
+     "hi95": 0.08623817101698035,
+     "insufficient": false
+    },
+    "LATE": {
+     "n": 265,
+     "excess": 0.1363225732188401,
+     "lo95": 0.0613800367349382,
+     "hi95": 0.23599379003587684,
+     "insufficient": false
+    },
+    "EARLY": {
+     "n": 71,
+     "excess": 0.11603167500912975,
+     "lo95": -0.104355761765207,
+     "hi95": 0.27019490479053326,
+     "insufficient": false
+    }
+   }
+  },
+  "below Rs 500 cr": {
+   "rows": 11734,
+   "selected": 266,
+   "n": 266,
+   "excess": 0.11916778576976617,
+   "lo95": 0.00588957168150638,
+   "hi95": 0.23353719066282166,
+   "insufficient": false,
+   "per_window": {
+    "HOLDOUT": {
+     "n": 107,
+     "excess": 0.2005363520534643,
+     "lo95": -0.001926364790220552,
+     "hi95": 0.39175548234303736,
+     "insufficient": false
+    },
+    "LATE": {
+     "n": 130,
+     "excess": 0.11417211904921239,
+     "lo95": -0.024388488519209328,
+     "hi95": 0.2867136251865005,
+     "insufficient": false
+    },
+    "EARLY": {
+     "n": 29,
+     "insufficient": true
+    }
+   }
+  }
+ },
+ "C4": {
+  "rows": 3521,
+  "selected": 81,
+  "six_month": {
+   "n": 81,
+   "excess": 0.059577160672897894,
+   "lo95": -0.030141636577695103,
+   "hi95": 0.13668698488517766,
+   "insufficient": false
+  },
+  "twelve_month_2025_10_entries": {
+   "insufficient": true
+  }
+ },
+ "C5": {
+  "share_filing_within_3_days": 0.06664156626506024,
+  "share_within_1_day": 0.04216867469879518,
+  "picks": 2656
+ }
+}

@@ -1,0 +1,168 @@
+{
+  "run": "19_22_EML_ATR4_strict",
+  "hard": {
+    "cash_ledger_max_abs_diff_over_all_dates": {
+      "value": 3603.1328639108415,
+      "ok": false,
+      "dates_checked": 912
+    },
+    "nav_equals_cash_plus_holdings_max_abs_diff": {
+      "value": 5.820766091346741e-11,
+      "ok": true
+    },
+    "open_position_count_mismatch_days": {
+      "value": 544,
+      "ok": false
+    },
+    "no_negative_share_balance": {
+      "ok": false
+    },
+    "per_trade_net_pnl_max_abs_diff": {
+      "value": 7.275957614183426e-12,
+      "ok": true,
+      "worst": "NAVA"
+    },
+    "total_trades": {
+      "recomputed": 72.0,
+      "reported": 72.0,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "total_fees": {
+      "recomputed": 3583.7476000000006,
+      "reported": 3583.747899999999,
+      "abs_diff": 0.0002999999983330781,
+      "ok": true
+    },
+    "total_slippage": {
+      "recomputed": 4784.524920912136,
+      "reported": 4784.524920912136,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "ending_nav": {
+      "recomputed": 260331.84461517705,
+      "reported": 260331.84461517702,
+      "abs_diff": 2.9103830456733704e-11,
+      "ok": true
+    },
+    "net_pnl": {
+      "recomputed": 160331.84461517705,
+      "reported": 160331.84461517702,
+      "abs_diff": 2.9103830456733704e-11,
+      "ok": true
+    }
+  },
+  "soft": {
+    "cagr_calendar_pct": {
+      "recomputed": 29.846873892323032,
+      "reported": 29.846873892323032,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "max_drawdown_pct": {
+      "recomputed": -27.896680005090925,
+      "reported": -27.89668000509093,
+      "abs_diff": 3.552713678800501e-15,
+      "matches_1e-6": true
+    },
+    "win_rate_pct": {
+      "recomputed": 34.72222222222222,
+      "reported": 34.72222222222222,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "profit_factor": {
+      "recomputed": 1.6376172412481933,
+      "reported": 1.6376172412481937,
+      "abs_diff": 4.440892098500626e-16,
+      "matches_1e-6": true
+    },
+    "sharpe_ratio": {
+      "recomputed": 1.072619169828728,
+      "reported": 1.072619169828726,
+      "abs_diff": 1.9984014443252818e-15,
+      "matches_1e-6": true
+    }
+  },
+  "info": {
+    "first_cash_mismatch_date": "2021-03-31",
+    "realised_net_pnl_trades": 61903.99725618618,
+    "unrealised_and_open_position_pnl": 98427.84735899087,
+    "holdings_value_at_end": 172471.90000000002,
+    "top_trade": {
+      "symbol": "LAURUSLABS",
+      "net_pnl": 27212.975889139198,
+      "share_of_realised_pnl": 0.4395996558432219
+    },
+    "realised_without_top_trade": 34691.02136704698,
+    "profit_factor_without_top_trade": 1.357320921435783,
+    "exit_reason_net_pnl": {
+      "FUNDAMENTAL_THESIS_BREAK_-275BPS": {
+        "count": 1,
+        "sum": 11724.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-361BPS": {
+        "count": 1,
+        "sum": 8384.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-3653BPS": {
+        "count": 1,
+        "sum": -2133.0
+      },
+      "INITIAL_ATR4_STOP_12PCT": {
+        "count": 4,
+        "sum": -5129.0
+      },
+      "INITIAL_ATR4_STOP_14PCT": {
+        "count": 2,
+        "sum": -5530.0
+      },
+      "INITIAL_ATR4_STOP_15PCT": {
+        "count": 1,
+        "sum": -1995.0
+      },
+      "INITIAL_ATR4_STOP_16PCT": {
+        "count": 2,
+        "sum": -6845.0
+      },
+      "INITIAL_ATR4_STOP_18PCT": {
+        "count": 1,
+        "sum": -4764.0
+      },
+      "INITIAL_ATR4_STOP_19PCT": {
+        "count": 3,
+        "sum": -11344.0
+      },
+      "INITIAL_ATR4_STOP_20PCT": {
+        "count": 9,
+        "sum": -37929.0
+      },
+      "STRUCTURAL_EMA200": {
+        "count": 9,
+        "sum": -4701.0
+      },
+      "TRAILING_PEAK_STOP_25PCT": {
+        "count": 36,
+        "sum": 116149.0
+      },
+      "TRAILING_PEAK_STOP_25PCT_UNLOCKED": {
+        "count": 2,
+        "sum": 6015.0
+      }
+    },
+    "bootstrap_trade_return": {
+      "mean_pct": 12.974232832658133,
+      "p05_pct": 2.1818787703338236,
+      "p95_pct": 25.122694214688007,
+      "prob_mean_le_0": 0.0196
+    },
+    "tax_deducted_in_this_run": true
+  },
+  "status": "FAILED",
+  "failed_hard_checks": [
+    "cash_ledger",
+    "open_positions",
+    "negative_shares"
+  ]
+}

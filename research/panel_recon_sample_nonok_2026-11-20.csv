@@ -1,0 +1,2 @@
+symbol,date,series,open,high,low,close,volume,turnover,raw_open,raw_high,raw_low,raw_close,price_adjustment_factor,split_ratio,bonus_ratio,share_action_verified,result,x_close,x_prevclose,x_volume,x_value,p_raw_close,p_volume,p_turnover
+GATECH,2020-05-19,EQ,0.3,0.35,0.3,0.35,119600.0,37880.0,0.3,0.35,0.3,0.35,1.0,1.0,1.0,False,NOT_IN_RAW,,,,,,,

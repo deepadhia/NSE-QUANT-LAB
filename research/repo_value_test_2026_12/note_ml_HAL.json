@@ -1,0 +1,189 @@
+{
+  "sym": "HAL",
+  "name": "Hindustan Aeronautics Limited",
+  "built": 1796561891,
+  "macro": "Industrials",
+  "sector": "Capital Goods",
+  "industry": "Aerospace & Defense",
+  "basic": "Aerospace & Defense",
+  "index": "Nifty Next 50",
+  "what": "Builds aircraft, missiles, radars, ships and electronics for the armed forces, mostly paid by the government.",
+  "summary": [
+    "Hindustan Aeronautics Limited: Builds aircraft, missiles, radars, ships and electronics for the armed forces, mostly paid by the government.",
+    "It is a very large company: the market values the whole business at about \u20b9364,616 crore.",
+    "In the last 12 months it brought in \u20b938,723 crore and kept \u20b99,588 crore as profit, about \u20b924.8 of profit on every \u20b9100 of sales.",
+    "Compared with the same quarters a year earlier, income is up 10%, profit is up 10%.",
+    "At today's price you pay about 38\u00d7 one year's profit \u2014 about the same as its sector (~38\u00d7)."
+  ],
+  "wiki": {
+    "text": "Hindustan Aeronautics Limited (HAL) is an Indian public sector aerospace and defence company. Headquartered in Bengaluru, it is involved in the designing, manufacturing and overhaul of combat aircraft, helicopters, unmanned aerial vehicles, jet and turbine engines, avionics, and other hardware. HAL operates 11 dedicated research and development centres and 21 manufacturing divisions distributed across four production units.",
+    "url": "https://en.wikipedia.org/wiki/Hindustan_Aeronautics_Limited",
+    "title": "Hindustan Aeronautics Limited"
+  },
+  "mcap_cr": 364616,
+  "pe": 38.0,
+  "sector_pe": 38.03,
+  "delivery": 45.79,
+  "high52": 5508.5,
+  "low52": 3479.1,
+  "ltp": 5452,
+  "results": [
+    {
+      "q": "31 Mar 2025",
+      "kind": "Consolidated",
+      "income": 14351.38,
+      "pbt": 5201.5,
+      "profit": 3976.63,
+      "eps": 59.46,
+      "date": "2025-03-31",
+      "label": "Mar 25"
+    },
+    {
+      "q": "30 Jun 2025",
+      "kind": "Consolidated",
+      "income": 5566.1,
+      "pbt": 1844.03,
+      "profit": 1383.77,
+      "eps": 20.69,
+      "date": "2025-06-30",
+      "label": "Jun 25"
+    },
+    {
+      "q": "30 Sep 2025",
+      "kind": "Consolidated",
+      "income": 7516.28,
+      "pbt": 2219.64,
+      "profit": 1669.05,
+      "eps": 24.96,
+      "date": "2025-09-30",
+      "label": "Sep 25"
+    },
+    {
+      "q": "31 Dec 2025",
+      "kind": "Consolidated",
+      "income": 8612.6,
+      "pbt": 2474.03,
+      "profit": 1866.66,
+      "eps": 27.91,
+      "date": "2025-12-31",
+      "label": "Dec 25"
+    },
+    {
+      "q": "31 Mar 2026",
+      "kind": "Consolidated",
+      "income": 15092.97,
+      "pbt": 5570.61,
+      "profit": 4196.04,
+      "eps": 62.74,
+      "date": "2026-03-31",
+      "label": "Mar 26"
+    },
+    {
+      "q": "30 Jun 2026",
+      "kind": "Consolidated",
+      "income": 6415.41,
+      "pbt": 2122.72,
+      "profit": 1589.66,
+      "eps": 23.77,
+      "date": "2026-06-30",
+      "label": "Jun 26"
+    },
+    {
+      "q": "30 Sep 2026",
+      "kind": "Consolidated",
+      "income": 8601.55,
+      "pbt": 2469.53,
+      "profit": 1935.64,
+      "eps": 28.94,
+      "date": "2026-09-30",
+      "label": "Sep 26"
+    }
+  ],
+  "ttm": {
+    "income": 38722.53,
+    "profit": 9588.0,
+    "margin": 24.8,
+    "g_inc": 9.8,
+    "g_pat": 9.8,
+    "q_yoy": 16.0,
+    "norm": 8,
+    "pairs": 3,
+    "profit_q": 7,
+    "n_q": 7
+  },
+  "balance": {
+    "de": 0.0,
+    "icr": 0.0,
+    "as_of": "31-DEC-2024",
+    "interest": 0.07,
+    "dep": 276.93
+  },
+  "financial": false,
+  "peers": [],
+  "sector_strength": {
+    "sector": "Capital Goods",
+    "sector_3m": null,
+    "nifty_3m": null,
+    "rel": null,
+    "n": 0
+  },
+  "economy": [
+    {
+      "factor": "capex",
+      "name": "Government & project spending",
+      "effect": 1,
+      "why": "defence budget & orders",
+      "reading": null,
+      "push": null
+    },
+    {
+      "factor": "reg",
+      "name": "Regulation & approvals",
+      "effect": 0,
+      "why": "government ordering",
+      "reading": null,
+      "push": null
+    }
+  ],
+  "tech": {},
+  "scores": {
+    "Business": 10.0,
+    "Growth": 5.4,
+    "Profitability": 10,
+    "Financial health": 10.0,
+    "Valuation": 6,
+    "Industry & economy": 5.0
+  },
+  "weights": {
+    "Business": 15,
+    "Growth": 20,
+    "Profitability": 15,
+    "Financial health": 15,
+    "Valuation": 15,
+    "Industry & economy": 10,
+    "Momentum": 10
+  },
+  "total": 78,
+  "grade": "Strong",
+  "swot": {
+    "Strengths": [
+      "Keeps a healthy share of sales as profit (24.8%, typical for its kind is ~8%).",
+      "Made a profit in every one of the last 7 quarters.",
+      "Very little debt in its last detailed filing (31-DEC-2024, own business only)."
+    ],
+    "Weaknesses": [
+      "No obvious weak spot in the numbers."
+    ],
+    "Opportunities": [
+      "No clear tailwind right now."
+    ],
+    "Threats": [
+      "Depends on government or regulator decisions (government ordering)."
+    ]
+  },
+  "sources": [
+    "NSE quarterly filings & quote page",
+    "Wikipedia",
+    "Yahoo (crude, dollar-rupee, copper, S&P 500)"
+  ]
+}

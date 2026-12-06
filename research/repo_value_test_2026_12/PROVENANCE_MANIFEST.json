@@ -1,0 +1,41 @@
+{
+  "as_of": "2026-12-04",
+  "evaluated_at_utc": "2026-12-06T12:59:22.845102+00:00",
+  "repos": {
+    "market_lab": {
+      "url": "https://github.com/heysanjeevv/market-lab",
+      "path": "external/market-lab",
+      "branch": "main",
+      "commit_sha": "ba3f771802010285f248ab634fc5044daf1974ac",
+      "commit_date": "2026-11-03 12:16:34 +0530"
+    },
+    "sectordesk": {
+      "url": "https://github.com/sectordesk/Market-Dashboard",
+      "path": "external/Market-Dashboard",
+      "branch": "main",
+      "commit_sha": "676f62d2afde2251a6fbfca856d28d646507dae0",
+      "commit_date": "2026-12-05 13:33:20 +0000"
+    },
+    "tuned_in_markets": {
+      "url": "https://github.com/atomicpillar/tuned-in-markets",
+      "path": "external/tuned-in-markets",
+      "branch": "main",
+      "commit_sha": "7133b98806604e65b12050f6065253837a5c717f",
+      "commit_date": "2026-12-03 16:36:28 +0000"
+    }
+  },
+  "learning_lab_artifacts": {
+    "src/nse_quant_lab/strategies/trend_momentum_pit.py": {
+      "bytes": 17036,
+      "sha256": "34a774635932866ee6465e0dff4ab0cdcac2d0bd62908c8b47a19dcf5cb55a5e"
+    },
+    "external/nse_archive/clean_panel.parquet": {
+      "bytes": 203289556,
+      "sha256": "e3c126546d863039c4ce8bc8ac53075278155fff37f2a5658b761ab79ca3c58b"
+    },
+    "external/nse_archive/clean_panel_execution_v2.parquet": {
+      "bytes": 283612946,
+      "sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3"
+    }
+  }
+}

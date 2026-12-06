@@ -1,0 +1,196 @@
+{
+  "sym": "HDFCBANK",
+  "name": "HDFC Bank Limited",
+  "built": 1796561873,
+  "macro": "Financial Services",
+  "sector": "Financial Services",
+  "industry": "Banks",
+  "basic": "Private Sector Bank",
+  "index": "Nifty 50",
+  "what": "Takes deposits from people and lends them out (home, car, business, credit-card loans); earns the gap between the two rates.",
+  "summary": [
+    "HDFC Bank Limited: Takes deposits from people and lends them out (home, car, business, credit-card loans); earns the gap between the two rates.",
+    "It is a very large company: the market values the whole business at about \u20b91,330,653 crore.",
+    "In the last 12 months it brought in \u20b9506,316 crore and kept \u20b982,125 crore as profit, about \u20b916.2 of profit on every \u20b9100 of sales.",
+    "Compared with the same quarters a year earlier, income is up 2%, profit is up 11%.",
+    "At today's price you pay about 17\u00d7 one year's profit \u2014 about the same as its sector (~16\u00d7)."
+  ],
+  "wiki": {
+    "text": "HDFC Life Insurance Company Limited, doing business as HDFC Life, is an Indian life insurance company, headquartered in Mumbai. The company offers individual and group insurance services and was incorporated in 2000.",
+    "url": "https://en.wikipedia.org/wiki/HDFC_Life",
+    "title": "HDFC Life"
+  },
+  "mcap_cr": 1330653,
+  "pe": 16.6,
+  "sector_pe": 16.37,
+  "delivery": 49.71,
+  "high52": 1008,
+  "low52": 669.2,
+  "ltp": 862.1,
+  "results": [
+    {
+      "q": "31 Mar 2025",
+      "kind": "Consolidated",
+      "income": 120268.76,
+      "pbt": 25123.7,
+      "profit": 18834.88,
+      "eps": 24.62,
+      "date": "2025-03-31",
+      "label": "Mar 25"
+    },
+    {
+      "q": "30 Jun 2025",
+      "kind": "Consolidated",
+      "income": 133054.97,
+      "pbt": 20849.83,
+      "profit": 17090.43,
+      "eps": 21.23,
+      "date": "2025-06-30",
+      "label": "Jun 25"
+    },
+    {
+      "q": "30 Sep 2025",
+      "kind": "Consolidated",
+      "income": 118560.63,
+      "pbt": 25905.79,
+      "profit": 19610.67,
+      "eps": 12.78,
+      "date": "2025-09-30",
+      "label": "Sep 25"
+    },
+    {
+      "q": "31 Dec 2025",
+      "kind": "Consolidated",
+      "income": 126927.27,
+      "pbt": 26961.1,
+      "profit": 20691.04,
+      "eps": 12.88,
+      "date": "2025-12-31",
+      "label": "Dec 25"
+    },
+    {
+      "q": "31 Mar 2026",
+      "kind": "Consolidated",
+      "income": 116919.94,
+      "pbt": 26948.17,
+      "profit": 20350.76,
+      "eps": 13.22,
+      "date": "2026-03-31",
+      "label": "Mar 26"
+    },
+    {
+      "q": "30 Jun 2026",
+      "kind": "Consolidated",
+      "income": 133110.36,
+      "pbt": 27193.16,
+      "profit": 20382.69,
+      "eps": 12.5,
+      "date": "2026-06-30",
+      "label": "Jun 26"
+    },
+    {
+      "q": "30 Sep 2026",
+      "kind": "Consolidated",
+      "income": 129358.69,
+      "pbt": 27825.48,
+      "profit": 20700.03,
+      "eps": 13.43,
+      "date": "2026-09-30",
+      "label": "Sep 26"
+    }
+  ],
+  "ttm": {
+    "income": 506316.26,
+    "profit": 82124.51999999999,
+    "margin": 16.2,
+    "g_inc": 2.0,
+    "g_pat": 10.6,
+    "q_yoy": 5.6,
+    "norm": 15,
+    "pairs": 3,
+    "profit_q": 7,
+    "n_q": 7
+  },
+  "balance": {
+    "de": null,
+    "icr": null,
+    "as_of": "31-DEC-2024",
+    "interest": 0.0,
+    "dep": 0.0
+  },
+  "financial": true,
+  "peers": [],
+  "sector_strength": {
+    "sector": "Financial Services",
+    "sector_3m": null,
+    "nifty_3m": null,
+    "rel": null,
+    "n": 0
+  },
+  "economy": [
+    {
+      "factor": "credit",
+      "name": "Loan growth",
+      "effect": 1,
+      "why": "loan growth drives profit",
+      "reading": null,
+      "push": null
+    },
+    {
+      "factor": "rates",
+      "name": "Interest rates",
+      "effect": 0,
+      "why": "rate cuts squeeze margins short-term but lift loans",
+      "reading": null,
+      "push": null
+    },
+    {
+      "factor": "reg",
+      "name": "Regulation & approvals",
+      "effect": -1,
+      "why": "RBI rules",
+      "reading": null,
+      "push": null
+    }
+  ],
+  "tech": {},
+  "scores": {
+    "Business": 10.0,
+    "Growth": 4.3,
+    "Profitability": 5.4,
+    "Financial health": 10.0,
+    "Valuation": 6,
+    "Industry & economy": 5.0
+  },
+  "weights": {
+    "Business": 15,
+    "Growth": 20,
+    "Profitability": 15,
+    "Financial health": 15,
+    "Valuation": 15,
+    "Industry & economy": 10,
+    "Momentum": 10
+  },
+  "total": 67,
+  "grade": "Good",
+  "swot": {
+    "Strengths": [
+      "Keeps a healthy share of sales as profit (16.2%, typical for its kind is ~15%).",
+      "Made a profit in every one of the last 7 quarters."
+    ],
+    "Weaknesses": [
+      "No obvious weak spot in the numbers."
+    ],
+    "Opportunities": [
+      "No clear tailwind right now."
+    ],
+    "Threats": [
+      "Depends on government or regulator decisions (RBI rules)."
+    ]
+  },
+  "sources": [
+    "NSE quarterly filings & quote page",
+    "Wikipedia",
+    "Yahoo (crude, dollar-rupee, copper, S&P 500)"
+  ]
+}

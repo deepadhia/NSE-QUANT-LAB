@@ -1,0 +1,65 @@
+{
+  "input": "D:\\Personal Projects\\Learning-Lab\\data\\pit\\bitemporal_financials.parquet",
+  "output": "D:\\Personal Projects\\Learning-Lab\\data\\pit\\v2\\bitemporal_financials_legacy_patched_v2.parquet",
+  "changes": {
+    "timestamp_source_ESTIMATED_45D": 12510,
+    "auditor_clean_true_to_unknown": 43111,
+    "is_audited_true_to_unknown": 43049,
+    "timestamp_source_LEGACY_UNVERIFIED": 30601,
+    "future_based_quarantine_cleared": 45
+  },
+  "rows_before": 43111,
+  "rows_after": 43111,
+  "quarantined_before": 2412,
+  "quarantined_after": 2367,
+  "preflight_after": {
+    "records": 43111,
+    "symbols": 2128,
+    "unparseable_period_ending": 0,
+    "unparseable_timestamp_known": 0,
+    "released_before_period_end": 0,
+    "timestamp_source_counts": {
+      "LEGACY_UNVERIFIED": 30601,
+      "ESTIMATED_45D": 12510
+    },
+    "unproven_timestamp_records": 43111,
+    "matches_period_plus_45d_pattern": 14239,
+    "exact_duplicate_rows": 0,
+    "periods_with_multiple_versions": 1148,
+    "basis_counts": {
+      "CONSOLIDATED": 43033,
+      "STANDALONE": 78
+    },
+    "source_counts": {
+      "NSE_XBRL_XML": 41959,
+      "INFLECTION_HUNTER_DUCKDB": 1148,
+      "NSE_RESULTS_COMPARISION": 4
+    },
+    "is_audited_counts": {
+      "UNKNOWN": 43049,
+      "False": 62
+    },
+    "auditor_clean_true_records": 0,
+    "metric_null_rates": {
+      "revenue_from_ops": 0.0,
+      "ebitda": 0.0,
+      "pbt": 0.0,
+      "pat": 0.0,
+      "eps": 0.0,
+      "cfo": 0.5598,
+      "gross_margin_pct": 0.0719,
+      "promoter_pledge_pct": 1.0,
+      "promoter_net_sold_pct": 1.0
+    },
+    "quarantined": 2367,
+    "quarantine_reasons": {
+      "Scale outlier: ratio # to prior #Q median (#)": 1275,
+      "Non-positive revenue from operations (#)": 1061,
+      "Non-positive revenue from operations (-#)": 31
+    },
+    "critical": [],
+    "warnings": [
+      "UNPROVEN_TIMESTAMPS: 43111 records excluded from strict runs"
+    ]
+  }
+}

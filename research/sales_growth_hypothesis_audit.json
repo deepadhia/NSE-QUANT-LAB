@@ -1,0 +1,140 @@
+{
+  "summary_sales_growth_bins": [
+    {
+      "Rev Growth Bin": "< 0% (Decline)",
+      "Count": 6346,
+      "Median 6M Ret (%)": 2.44,
+      "Mean 6M Ret (%)": 10.16,
+      "Median 12M Ret (%)": 4.32,
+      "Win Rate 6M (>0%)": "53.5%",
+      "Multi-Bagger Rate (>=100% Run-up)": "18.3%",
+      "Severe Drawdown Rate (<=-40%)": "19.1%"
+    },
+    {
+      "Rev Growth Bin": "0% to 15% (Sluggish)",
+      "Count": 6635,
+      "Median 6M Ret (%)": 3.32,
+      "Mean 6M Ret (%)": 10.57,
+      "Median 12M Ret (%)": 6.18,
+      "Win Rate 6M (>0%)": "55.5%",
+      "Multi-Bagger Rate (>=100% Run-up)": "14.9%",
+      "Severe Drawdown Rate (<=-40%)": "13.9%"
+    },
+    {
+      "Rev Growth Bin": "15% to 25% (Moderate)",
+      "Count": 3279,
+      "Median 6M Ret (%)": 5.99,
+      "Mean 6M Ret (%)": 13.14,
+      "Median 12M Ret (%)": 11.48,
+      "Win Rate 6M (>0%)": "57.8%",
+      "Multi-Bagger Rate (>=100% Run-up)": "17.9%",
+      "Severe Drawdown Rate (<=-40%)": "12.7%"
+    },
+    {
+      "Rev Growth Bin": "25% to 50% (High Growth)",
+      "Count": 3721,
+      "Median 6M Ret (%)": 4.72,
+      "Mean 6M Ret (%)": 13.94,
+      "Median 12M Ret (%)": 9.93,
+      "Win Rate 6M (>0%)": "56.7%",
+      "Multi-Bagger Rate (>=100% Run-up)": "21.1%",
+      "Severe Drawdown Rate (<=-40%)": "15.4%"
+    },
+    {
+      "Rev Growth Bin": "50% to 100% (Rapid)",
+      "Count": 2099,
+      "Median 6M Ret (%)": 5.09,
+      "Mean 6M Ret (%)": 16.02,
+      "Median 12M Ret (%)": 13.19,
+      "Win Rate 6M (>0%)": "56.1%",
+      "Multi-Bagger Rate (>=100% Run-up)": "23.3%",
+      "Severe Drawdown Rate (<=-40%)": "15.8%"
+    },
+    {
+      "Rev Growth Bin": "> 100% (Hyper-Growth)",
+      "Count": 1394,
+      "Median 6M Ret (%)": 7.98,
+      "Mean 6M Ret (%)": 20.35,
+      "Median 12M Ret (%)": 11.89,
+      "Win Rate 6M (>0%)": "59.5%",
+      "Multi-Bagger Rate (>=100% Run-up)": "25.9%",
+      "Severe Drawdown Rate (<=-40%)": "16.7%"
+    }
+  ],
+  "summary_sales_margin_expansion": [
+    {
+      "Growth Regime": "A: High Sales + OPM Expanding (>=+200bps)",
+      "Count": 3457,
+      "Median 6M Ret (%)": 8.96,
+      "Mean 6M Ret (%)": 20.76,
+      "Median 12M Ret (%)": 13.74,
+      "Win Rate 6M": "60.5%",
+      "Multi-Bagger Rate": "24.9%",
+      "Severe Drawdown Rate": "15.5%"
+    },
+    {
+      "Growth Regime": "B: High Sales + OPM Flat/Mild (0 to +200bps)",
+      "Count": 1064,
+      "Median 6M Ret (%)": 5.66,
+      "Mean 6M Ret (%)": 14.53,
+      "Median 12M Ret (%)": 13.5,
+      "Win Rate 6M": "57.1%",
+      "Multi-Bagger Rate": "23.1%",
+      "Severe Drawdown Rate": "15.3%"
+    },
+    {
+      "Growth Regime": "C: High Sales + OPM Collapsing (< 0bps)",
+      "Count": 2693,
+      "Median 6M Ret (%)": 1.88,
+      "Mean 6M Ret (%)": 9.91,
+      "Median 12M Ret (%)": 7.42,
+      "Win Rate 6M": "52.7%",
+      "Multi-Bagger Rate": "19.6%",
+      "Severe Drawdown Rate": "16.3%"
+    }
+  ],
+  "summary_core_ebitda": [
+    {
+      "Core Profitability": "Core EBITDA Positive",
+      "Count": 6439,
+      "Median 6M Ret (%)": 5.27,
+      "Mean 6M Ret (%)": 15.49,
+      "Median 12M Ret (%)": 10.88,
+      "Win Rate 6M": "56.7%",
+      "Multi-Bagger Rate": "22.2%",
+      "Severe Drawdown Rate": "15.5%"
+    },
+    {
+      "Core Profitability": "Core EBITDA Negative (Loss-making / Fake)",
+      "Count": 775,
+      "Median 6M Ret (%)": 6.22,
+      "Mean 6M Ret (%)": 18.25,
+      "Median 12M Ret (%)": 12.45,
+      "Win Rate 6M": "60.0%",
+      "Multi-Bagger Rate": "26.2%",
+      "Severe Drawdown Rate": "18.1%"
+    }
+  ],
+  "summary_ema200_filter": [
+    {
+      "Macro Trend State": "Above 200 EMA (Uptrend Confirmation)",
+      "Count": 2842,
+      "Median 6M Ret (%)": 10.68,
+      "Mean 6M Ret (%)": 22.19,
+      "Median 12M Ret (%)": 15.26,
+      "Win Rate 6M": "62.1%",
+      "Multi-Bagger Rate": "25.8%",
+      "Severe Drawdown Rate": "14.3%"
+    },
+    {
+      "Macro Trend State": "Below 200 EMA (Downtrend / Falling Knife)",
+      "Count": 541,
+      "Median 6M Ret (%)": 2.55,
+      "Mean 6M Ret (%)": 12.7,
+      "Median 12M Ret (%)": 10.93,
+      "Win Rate 6M": "53.7%",
+      "Multi-Bagger Rate": "20.0%",
+      "Severe Drawdown Rate": "18.9%"
+    }
+  ]
+}

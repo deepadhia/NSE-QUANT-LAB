@@ -1,0 +1,67 @@
+{
+  "status": "DESCRIPTIVE_PRICE_ONLY_NOT_PIT_MARKET_CAP",
+  "panel_sha256": "24af836b906c48c925d14db6984d21bf294760f69e3870e01327ed197c0f32af",
+  "entry_window": [
+    "2014-10",
+    "2024-09"
+  ],
+  "price_panel_symbols": 3989,
+  "candidate_rows_after_price_history_turnover_gates": 139678,
+  "status_counts": {
+    "COMPLETE": 135662,
+    "CENSORED_NO_TOUCH": 3092,
+    "CENSORED_TOUCHED": 632,
+    "UNVERIFIED_ACTION": 287,
+    "NO_NEXT_OPEN": 5
+  },
+  "complete_entry_rows": 135662,
+  "complete_entry_symbols": 2121,
+  "winning_rows": 44724,
+  "winning_symbols": 1729,
+  "win_rate": 0.3296722737391458,
+  "conservative_censored_no_touch_failure_rate": 0.32539853356865106,
+  "outcome_elapsed_days_median": 745.0,
+  "outcome_elapsed_days_over_900": 460,
+  "feature_medians_by_hit2": {
+    "r63": {
+      "false": 0.03436302006928171,
+      "true": 0.05100305806273242
+    },
+    "r126": {
+      "false": 0.08487211155479113,
+      "true": 0.09292805208845689
+    },
+    "r252": {
+      "false": 0.21241026855030176,
+      "true": 0.16073368159718637
+    },
+    "hi52": {
+      "false": 0.8292488986953328,
+      "true": 0.8023284656021084
+    },
+    "lo52": {
+      "false": 1.4315433992773539,
+      "true": 1.4968808888448737
+    },
+    "p_ema200": {
+      "false": 1.0506109036700901,
+      "true": 1.0480068323740848
+    },
+    "vol63": {
+      "false": 0.3976838383874318,
+      "true": 0.44658861861050114
+    },
+    "t50": {
+      "false": 48762525.39,
+      "true": 26712301.1425
+    },
+    "turnover_ratio": {
+      "false": 0.9173092553744264,
+      "true": 0.9041196936116211
+    },
+    "volume_ratio": {
+      "false": 0.9075553642949314,
+      "true": 0.8992252652249375
+    }
+  }
+}

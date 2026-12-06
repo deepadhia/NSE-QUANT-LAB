@@ -1,0 +1,180 @@
+{
+  "run": "23_26_EML_ATR4_LAG15D_strict",
+  "hard": {
+    "cash_ledger_max_abs_diff_over_all_dates": {
+      "value": 5805.642354614516,
+      "ok": false,
+      "dates_checked": 949
+    },
+    "nav_equals_cash_plus_holdings_max_abs_diff": {
+      "value": 1.1641532182693481e-10,
+      "ok": true
+    },
+    "open_position_count_mismatch_days": {
+      "value": 673,
+      "ok": false
+    },
+    "no_negative_share_balance": {
+      "ok": false
+    },
+    "per_trade_net_pnl_max_abs_diff": {
+      "value": 7.275957614183426e-12,
+      "ok": true,
+      "worst": "INOXWIND"
+    },
+    "total_trades": {
+      "recomputed": 74.0,
+      "reported": 74.0,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "total_fees": {
+      "recomputed": 4620.0756,
+      "reported": 4620.0765,
+      "abs_diff": 0.0009000000000014552,
+      "ok": true
+    },
+    "total_slippage": {
+      "recomputed": 6469.881973170504,
+      "reported": 6469.881973170504,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "ending_nav": {
+      "recomputed": 395553.15007221495,
+      "reported": 395553.15007221495,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "net_pnl": {
+      "recomputed": 295553.15007221495,
+      "reported": 295553.15007221495,
+      "abs_diff": 0.0,
+      "ok": true
+    }
+  },
+  "soft": {
+    "cagr_calendar_pct": {
+      "recomputed": 43.265317619686236,
+      "reported": 43.265317619686236,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "max_drawdown_pct": {
+      "recomputed": -26.738903925250803,
+      "reported": -26.738903925250803,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "win_rate_pct": {
+      "recomputed": 36.486486486486484,
+      "reported": 36.486486486486484,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "profit_factor": {
+      "recomputed": 2.06495192772526,
+      "reported": 2.06495192772526,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "sharpe_ratio": {
+      "recomputed": 1.399086070170348,
+      "reported": 1.3990860701703454,
+      "abs_diff": 2.6645352591003757e-15,
+      "matches_1e-6": true
+    }
+  },
+  "info": {
+    "first_cash_mismatch_date": "2026-03-30",
+    "realised_net_pnl_trades": 156239.24141884854,
+    "unrealised_and_open_position_pnl": 139313.9086533664,
+    "holdings_value_at_end": 338289.25,
+    "top_trade": {
+      "symbol": "KALYANKJIL",
+      "net_pnl": 35274.87228456331,
+      "share_of_realised_pnl": 0.22577472832191942
+    },
+    "realised_without_top_trade": 120964.36913428523,
+    "profit_factor_without_top_trade": 1.824512695567185,
+    "exit_reason_net_pnl": {
+      "FUNDAMENTAL_THESIS_BREAK_-1289BPS": {
+        "count": 1,
+        "sum": -390.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-1641BPS": {
+        "count": 1,
+        "sum": -2966.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-256BPS": {
+        "count": 1,
+        "sum": 34903.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-389BPS": {
+        "count": 1,
+        "sum": -593.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-458BPS": {
+        "count": 1,
+        "sum": 15008.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-782BPS": {
+        "count": 1,
+        "sum": -323.0
+      },
+      "INITIAL_ATR4_STOP_12PCT": {
+        "count": 1,
+        "sum": -1124.0
+      },
+      "INITIAL_ATR4_STOP_14PCT": {
+        "count": 1,
+        "sum": -1061.0
+      },
+      "INITIAL_ATR4_STOP_15PCT": {
+        "count": 2,
+        "sum": -7876.0
+      },
+      "INITIAL_ATR4_STOP_16PCT": {
+        "count": 1,
+        "sum": -6636.0
+      },
+      "INITIAL_ATR4_STOP_18PCT": {
+        "count": 1,
+        "sum": -2013.0
+      },
+      "INITIAL_ATR4_STOP_19PCT": {
+        "count": 1,
+        "sum": -4605.0
+      },
+      "INITIAL_ATR4_STOP_20PCT": {
+        "count": 21,
+        "sum": -100270.0
+      },
+      "STRUCTURAL_EMA200": {
+        "count": 7,
+        "sum": -3711.0
+      },
+      "TRAILING_PEAK_STOP_25PCT": {
+        "count": 32,
+        "sum": 240203.0
+      },
+      "TRAILING_PEAK_STOP_25PCT_UNLOCKED": {
+        "count": 1,
+        "sum": -2307.0
+      }
+    },
+    "bootstrap_trade_return": {
+      "mean_pct": 23.013483153205282,
+      "p05_pct": 8.048656169950942,
+      "p95_pct": 39.54901075626662,
+      "prob_mean_le_0": 0.00225
+    },
+    "tax_deducted_in_this_run": true
+  },
+  "status": "FAILED",
+  "failed_hard_checks": [
+    "cash_ledger",
+    "open_positions",
+    "negative_shares"
+  ]
+}

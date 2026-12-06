@@ -1,0 +1,768 @@
+{
+ "HOLDOUT": {
+  "rows": 6568,
+  "band_mean_12m": 0.5253591979897404,
+  "band_touch50": 0.5232947624847747,
+  "T_n": 3672,
+  "T_vs_band": {
+   "n": 3672,
+   "symbols": 554,
+   "excess": 0.0859183374407807,
+   "lo95": 0.029831934374122793,
+   "hi95": 0.14182432348166674,
+   "insufficient": false
+  },
+  "C1 value+trend": {
+   "vs_band_12m": {
+    "n": 1336,
+    "symbols": 250,
+    "excess": 0.15613177766852493,
+    "lo95": 0.0792965742467903,
+    "hi95": 0.23862741446281954,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1336,
+    "symbols": 250,
+    "excess": 0.0888166007867343,
+    "lo95": 0.04893069726756387,
+    "hi95": 0.13136163871165757,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1336,
+    "symbols": 250,
+    "excess": 0.06507767064015922,
+    "lo95": -0.015662219071770126,
+    "hi95": 0.14544117268774487,
+    "insufficient": false
+   },
+   "touch50_sel": 0.6511976047904192,
+   "selected": 1336
+  },
+  "C2 growth+trend": {
+   "vs_band_12m": {
+    "n": 1224,
+    "symbols": 285,
+    "excess": 0.13710165157017257,
+    "lo95": 0.04714371503104002,
+    "hi95": 0.23092797129703996,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1224,
+    "symbols": 285,
+    "excess": 0.08259494811304591,
+    "lo95": 0.042738893214273856,
+    "hi95": 0.12905463780737988,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1224,
+    "symbols": 285,
+    "excess": 0.04941263698100501,
+    "lo95": -0.03976695769569766,
+    "hi95": 0.14210773925707854,
+    "insufficient": false
+   },
+   "touch50_sel": 0.630718954248366,
+   "selected": 1224
+  },
+  "C3 margin inflection+trend": {
+   "vs_band_12m": {
+    "n": 920,
+    "symbols": 247,
+    "excess": 0.1746153734697934,
+    "lo95": 0.07710425656198044,
+    "hi95": 0.2719602838421951,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 920,
+    "symbols": 247,
+    "excess": 0.0875175070176117,
+    "lo95": 0.03556877818701092,
+    "hi95": 0.1431027469656883,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 920,
+    "symbols": 247,
+    "excess": 0.08906842843270135,
+    "lo95": -0.005936107453769213,
+    "hi95": 0.19013771558002548,
+    "insufficient": false
+   },
+   "touch50_sel": 0.6663043478260869,
+   "selected": 920
+  },
+  "C4 GARP+trend": {
+   "vs_band_12m": {
+    "n": 753,
+    "symbols": 178,
+    "excess": 0.1891164346650809,
+    "lo95": 0.08481855468967561,
+    "hi95": 0.2971174463414095,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 753,
+    "symbols": 178,
+    "excess": 0.09744592691925251,
+    "lo95": 0.044674113597017735,
+    "hi95": 0.14949777771966857,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 753,
+    "symbols": 178,
+    "excess": 0.0962611099160415,
+    "lo95": -0.0052344888289685585,
+    "hi95": 0.2043962195043807,
+    "insufficient": false
+   },
+   "touch50_sel": 0.6600265604249668,
+   "selected": 753
+  },
+  "C5 earnings+breakout": {
+   "vs_band_12m": {
+    "n": 427,
+    "symbols": 223,
+    "excess": 0.1266227606080482,
+    "lo95": 0.03220263117057418,
+    "hi95": 0.2241750157762635,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 427,
+    "symbols": 223,
+    "excess": 0.0693800926489192,
+    "lo95": 0.02094766787564351,
+    "hi95": 0.11630432977698618,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 427,
+    "symbols": 223,
+    "excess": 0.043070879572661515,
+    "lo95": -0.044904069028718255,
+    "hi95": 0.13676493999921543,
+    "insufficient": false
+   },
+   "touch50_sel": 0.6604215456674473,
+   "selected": 427
+  },
+  "C6 cheap+small+trend": {
+   "vs_band_12m": {
+    "n": 1146,
+    "symbols": 218,
+    "excess": 0.16317108665743396,
+    "lo95": 0.07018450151029013,
+    "hi95": 0.2577714441427787,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1146,
+    "symbols": 218,
+    "excess": 0.09607938716300625,
+    "lo95": 0.05192202507837299,
+    "hi95": 0.1398188753722946,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1146,
+    "symbols": 218,
+    "excess": 0.07400180571686546,
+    "lo95": -0.021940935211441717,
+    "hi95": 0.16217790021492798,
+    "insufficient": false
+   },
+   "touch50_sel": 0.6413612565445026,
+   "selected": 1146
+  }
+ },
+ "LATE": {
+  "rows": 13326,
+  "band_mean_12m": 0.04042581772783927,
+  "band_touch50": 0.26984841662914605,
+  "T_n": 7205,
+  "T_vs_band": {
+   "n": 7205,
+   "symbols": 729,
+   "excess": 0.026644462321498696,
+   "lo95": -0.001171842132211304,
+   "hi95": 0.054815488394404796,
+   "insufficient": false
+  },
+  "C1 value+trend": {
+   "vs_band_12m": {
+    "n": 1460,
+    "symbols": 251,
+    "excess": 0.009355030615639135,
+    "lo95": -0.03791213150194015,
+    "hi95": 0.05820410203419242,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1460,
+    "symbols": 251,
+    "excess": 0.020156018890630782,
+    "lo95": -0.009626994637789021,
+    "hi95": 0.05075805613535503,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1460,
+    "symbols": 251,
+    "excess": -0.021257412342214184,
+    "lo95": -0.07115504322878988,
+    "hi95": 0.026447536192292228,
+    "insufficient": false
+   },
+   "touch50_sel": 0.37397260273972605,
+   "selected": 1460
+  },
+  "C2 growth+trend": {
+   "vs_band_12m": {
+    "n": 1490,
+    "symbols": 349,
+    "excess": 0.08630388216226147,
+    "lo95": 0.03399797105805955,
+    "hi95": 0.1408655380322134,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1490,
+    "symbols": 349,
+    "excess": 0.05370236516571416,
+    "lo95": 0.02430644667079018,
+    "hi95": 0.08200931863739501,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1490,
+    "symbols": 349,
+    "excess": 0.059978364579709884,
+    "lo95": 0.007766656120483134,
+    "hi95": 0.109983260810807,
+    "insufficient": false
+   },
+   "touch50_sel": 0.40134228187919463,
+   "selected": 1490
+  },
+  "C3 margin inflection+trend": {
+   "vs_band_12m": {
+    "n": 1404,
+    "symbols": 365,
+    "excess": 0.07702852331943465,
+    "lo95": 0.026273631018980587,
+    "hi95": 0.1284759103173978,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1404,
+    "symbols": 365,
+    "excess": 0.054097711091657896,
+    "lo95": 0.024929083624169093,
+    "hi95": 0.0854669042117634,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1404,
+    "symbols": 365,
+    "excess": 0.05054188206517319,
+    "lo95": -0.0014897556133533934,
+    "hi95": 0.10510031914634048,
+    "insufficient": false
+   },
+   "touch50_sel": 0.40384615384615385,
+   "selected": 1404
+  },
+  "C4 GARP+trend": {
+   "vs_band_12m": {
+    "n": 838,
+    "symbols": 191,
+    "excess": 0.00997119334114939,
+    "lo95": -0.05227454598770508,
+    "hi95": 0.07153928255944905,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 838,
+    "symbols": 191,
+    "excess": 0.025263178874453115,
+    "lo95": -0.015912160522386837,
+    "hi95": 0.06467229859975818,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 838,
+    "symbols": 191,
+    "excess": -0.020142229247180628,
+    "lo95": -0.08321287545696694,
+    "hi95": 0.04568992979617117,
+    "insufficient": false
+   },
+   "touch50_sel": 0.373508353221957,
+   "selected": 838
+  },
+  "C5 earnings+breakout": {
+   "vs_band_12m": {
+    "n": 564,
+    "symbols": 296,
+    "excess": 0.06693977401460349,
+    "lo95": 0.0075552220155057255,
+    "hi95": 0.12648184579882768,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 564,
+    "symbols": 296,
+    "excess": 0.03681857835964999,
+    "lo95": -0.0008627267855886627,
+    "hi95": 0.07449289431074609,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 564,
+    "symbols": 296,
+    "excess": 0.04120561811414169,
+    "lo95": -0.01748686860265175,
+    "hi95": 0.1025133813603582,
+    "insufficient": false
+   },
+   "touch50_sel": 0.38120567375886527,
+   "selected": 564
+  },
+  "C6 cheap+small+trend": {
+   "vs_band_12m": {
+    "n": 1134,
+    "symbols": 204,
+    "excess": 0.005254794575349485,
+    "lo95": -0.048256659659916275,
+    "hi95": 0.0617885205027644,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1134,
+    "symbols": 204,
+    "excess": 0.017337025085026304,
+    "lo95": -0.01820842998821927,
+    "hi95": 0.051657520634338074,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1134,
+    "symbols": 204,
+    "excess": -0.025762118187508863,
+    "lo95": -0.08023356299311847,
+    "hi95": 0.030477102045591273,
+    "insufficient": false
+   },
+   "touch50_sel": 0.38095238095238093,
+   "selected": 1134
+  }
+ },
+ "EARLY": {
+  "rows": 4793,
+  "band_mean_12m": 0.5454903337970157,
+  "band_touch50": 0.5322345086584602,
+  "T_n": 2199,
+  "T_vs_band": {
+   "n": 2199,
+   "symbols": 356,
+   "excess": 0.02977311244784439,
+   "lo95": -0.0387381460276856,
+   "hi95": 0.10306438815944628,
+   "insufficient": false
+  },
+  "C1 value+trend": {
+   "vs_band_12m": {
+    "n": 809,
+    "symbols": 171,
+    "excess": 0.08814633554525235,
+    "lo95": -0.025438562995603396,
+    "hi95": 0.2157596297299288,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 809,
+    "symbols": 171,
+    "excess": 0.030763324449972842,
+    "lo95": -0.01562432235466806,
+    "hi95": 0.08231181790728889,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 809,
+    "symbols": 171,
+    "excess": 0.05354203865992841,
+    "lo95": -0.06373237919536578,
+    "hi95": 0.18104080523150146,
+    "insufficient": false
+   },
+   "touch50_sel": 0.5315203955500618,
+   "selected": 809
+  },
+  "C2 growth+trend": {
+   "vs_band_12m": {
+    "n": 363,
+    "symbols": 112,
+    "excess": 0.14482717556524116,
+    "lo95": -0.03332506726517131,
+    "hi95": 0.32937874804638323,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 363,
+    "symbols": 112,
+    "excess": 0.11851081812450363,
+    "lo95": 0.025403353192433177,
+    "hi95": 0.2199647046088903,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 363,
+    "symbols": 112,
+    "excess": 0.09593418906389195,
+    "lo95": -0.08282730526143085,
+    "hi95": 0.27859721212559024,
+    "insufficient": false
+   },
+   "touch50_sel": 0.49586776859504134,
+   "selected": 363
+  },
+  "C3 margin inflection+trend": {
+   "vs_band_12m": {
+    "n": 466,
+    "symbols": 137,
+    "excess": 0.13801586350520445,
+    "lo95": -0.032045401863005474,
+    "hi95": 0.3018523250497782,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 466,
+    "symbols": 137,
+    "excess": 0.1436050216740448,
+    "lo95": 0.053747748455426576,
+    "hi95": 0.22590672156799482,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 466,
+    "symbols": 137,
+    "excess": 0.09422115036663618,
+    "lo95": -0.0698073394297169,
+    "hi95": 0.25695305073416125,
+    "insufficient": false
+   },
+   "touch50_sel": 0.575107296137339,
+   "selected": 466
+  },
+  "C4 GARP+trend": {
+   "vs_band_12m": {
+    "n": 448,
+    "symbols": 114,
+    "excess": 0.043908366965566624,
+    "lo95": -0.1374388394947135,
+    "hi95": 0.2292988402412618,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 448,
+    "symbols": 114,
+    "excess": 0.039071368695007234,
+    "lo95": -0.030249471791357875,
+    "hi95": 0.10610813536267992,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 448,
+    "symbols": 114,
+    "excess": 0.0031544175112608874,
+    "lo95": -0.1689306606627557,
+    "hi95": 0.1801464877638962,
+    "insufficient": false
+   },
+   "touch50_sel": 0.48660714285714285,
+   "selected": 448
+  },
+  "C5 earnings+breakout": {
+   "vs_band_12m": {
+    "n": 155,
+    "symbols": 95,
+    "excess": 0.19234186336694103,
+    "lo95": -0.0036986293452841716,
+    "hi95": 0.3971621864030882,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 155,
+    "symbols": 95,
+    "excess": 0.14953430556358632,
+    "lo95": 0.05146914681458918,
+    "hi95": 0.24634026098290568,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 155,
+    "symbols": 95,
+    "excess": 0.1459778397030311,
+    "lo95": -0.04445431696381312,
+    "hi95": 0.3534955353421979,
+    "insufficient": false
+   },
+   "touch50_sel": 0.4838709677419355,
+   "selected": 155
+  },
+  "C6 cheap+small+trend": {
+   "vs_band_12m": {
+    "n": 744,
+    "symbols": 145,
+    "excess": 0.12970560249847407,
+    "lo95": 0.0076677516772698006,
+    "hi95": 0.2694730576362063,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 744,
+    "symbols": 145,
+    "excess": 0.03497720231217843,
+    "lo95": -0.013015209253877889,
+    "hi95": 0.08681686461202746,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 744,
+    "symbols": 145,
+    "excess": 0.09945389056091664,
+    "lo95": -0.026115183605530504,
+    "hi95": 0.23652582819862164,
+    "insufficient": false
+   },
+   "touch50_sel": 0.5685483870967742,
+   "selected": 744
+  }
+ },
+ "DISCOVERY": {
+  "rows": 5851,
+  "band_mean_12m": 0.11236054224750607,
+  "band_touch50": 0.31122884976927023,
+  "T_n": 3822,
+  "T_vs_band": {
+   "n": 3822,
+   "symbols": 452,
+   "excess": 0.01772344510338467,
+   "lo95": -0.021160371501154594,
+   "hi95": 0.05675736159446073,
+   "insufficient": false
+  },
+  "C1 value+trend": {
+   "vs_band_12m": {
+    "n": 1414,
+    "symbols": 228,
+    "excess": -0.012588935733029123,
+    "lo95": -0.06554590056370468,
+    "hi95": 0.04099326129187197,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1414,
+    "symbols": 228,
+    "excess": 0.007249764452076837,
+    "lo95": -0.026763524867517603,
+    "hi95": 0.04049910274814547,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1414,
+    "symbols": 228,
+    "excess": -0.03088058432633836,
+    "lo95": -0.0868864566675451,
+    "hi95": 0.026589655954187604,
+    "insufficient": false
+   },
+   "touch50_sel": 0.36633663366336633,
+   "selected": 1414
+  },
+  "C2 growth+trend": {
+   "vs_band_12m": {
+    "n": 1503,
+    "symbols": 324,
+    "excess": 0.02723489857547489,
+    "lo95": -0.019036920805145956,
+    "hi95": 0.07412480214581195,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1503,
+    "symbols": 324,
+    "excess": 0.042265390437759634,
+    "lo95": 0.012039730792497809,
+    "hi95": 0.07201269166007382,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1503,
+    "symbols": 324,
+    "excess": 0.01003475311748886,
+    "lo95": -0.035860971241322134,
+    "hi95": 0.05698414381282291,
+    "insufficient": false
+   },
+   "touch50_sel": 0.36793080505655357,
+   "selected": 1503
+  },
+  "C3 margin inflection+trend": {
+   "vs_band_12m": {
+    "n": 1264,
+    "symbols": 291,
+    "excess": 0.05029715505728967,
+    "lo95": -0.0051730305905629825,
+    "hi95": 0.10476211103824147,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1264,
+    "symbols": 291,
+    "excess": 0.04971105345045259,
+    "lo95": 0.016245998803356396,
+    "hi95": 0.08478509627151236,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1264,
+    "symbols": 291,
+    "excess": 0.032392818882653274,
+    "lo95": -0.02342984729402257,
+    "hi95": 0.08651435176081329,
+    "insufficient": false
+   },
+   "touch50_sel": 0.40189873417721517,
+   "selected": 1264
+  },
+  "C4 GARP+trend": {
+   "vs_band_12m": {
+    "n": 923,
+    "symbols": 188,
+    "excess": -0.012470380471157255,
+    "lo95": -0.07556197684507357,
+    "hi95": 0.05228405812637978,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 923,
+    "symbols": 188,
+    "excess": 0.01257288908185227,
+    "lo95": -0.02508421095243716,
+    "hi95": 0.05253886607233395,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 923,
+    "symbols": 188,
+    "excess": -0.03016598454383002,
+    "lo95": -0.09508163212405304,
+    "hi95": 0.03001921004536037,
+    "insufficient": false
+   },
+   "touch50_sel": 0.37269772481040087,
+   "selected": 923
+  },
+  "C5 earnings+breakout": {
+   "vs_band_12m": {
+    "n": 395,
+    "symbols": 225,
+    "excess": -0.013650744350797002,
+    "lo95": -0.06859895769750765,
+    "hi95": 0.04096030107498129,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 395,
+    "symbols": 225,
+    "excess": 0.018760286121629766,
+    "lo95": -0.016182111941176015,
+    "hi95": 0.056298034166567416,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 395,
+    "symbols": 225,
+    "excess": -0.029585067205981277,
+    "lo95": -0.08575309557822072,
+    "hi95": 0.028409118728234234,
+    "insufficient": false
+   },
+   "touch50_sel": 0.3848101265822785,
+   "selected": 395
+  },
+  "C6 cheap+small+trend": {
+   "vs_band_12m": {
+    "n": 1243,
+    "symbols": 200,
+    "excess": 0.019356977079035605,
+    "lo95": -0.0440175510924167,
+    "hi95": 0.09020562372160675,
+    "insufficient": false
+   },
+   "vs_band_6m": {
+    "n": 1243,
+    "symbols": 200,
+    "excess": 0.020222177478769636,
+    "lo95": -0.018476548738060976,
+    "hi95": 0.06202295751250557,
+    "insufficient": false
+   },
+   "vs_T_12m": {
+    "n": 1243,
+    "symbols": 200,
+    "excess": 0.0015468779480460187,
+    "lo95": -0.06352272816817142,
+    "hi95": 0.06711567903832735,
+    "insufficient": false
+   },
+   "touch50_sel": 0.3934030571198713,
+   "selected": 1243
+  }
+ },
+ "verdict": {
+  "C1 value+trend": {
+   "rule1_holdout_and_early_ci_gt0": false,
+   "rule2_late_positive": true,
+   "rule3_beats_trend_in_all": false,
+   "PASS": false
+  },
+  "C2 growth+trend": {
+   "rule1_holdout_and_early_ci_gt0": false,
+   "rule2_late_positive": true,
+   "rule3_beats_trend_in_all": true,
+   "PASS": false
+  },
+  "C3 margin inflection+trend": {
+   "rule1_holdout_and_early_ci_gt0": false,
+   "rule2_late_positive": true,
+   "rule3_beats_trend_in_all": true,
+   "PASS": false
+  },
+  "C4 GARP+trend": {
+   "rule1_holdout_and_early_ci_gt0": false,
+   "rule2_late_positive": true,
+   "rule3_beats_trend_in_all": false,
+   "PASS": false
+  },
+  "C5 earnings+breakout": {
+   "rule1_holdout_and_early_ci_gt0": false,
+   "rule2_late_positive": true,
+   "rule3_beats_trend_in_all": true,
+   "PASS": false
+  },
+  "C6 cheap+small+trend": {
+   "rule1_holdout_and_early_ci_gt0": true,
+   "rule2_late_positive": true,
+   "rule3_beats_trend_in_all": false,
+   "PASS": false
+  }
+ }
+}

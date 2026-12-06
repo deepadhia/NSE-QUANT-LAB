@@ -1,0 +1,17 @@
+signal,horizon,n_rebal_dates,top3_mean_pct,bot3_mean_pct,ew_all_sectors_pct,n500_bench_pct,top3_minus_bot3_pp,top3_minus_n500_pp,mean_spearman_ic,bull_spread_pp,bear_spread_pp,top3_20d_chain_mdd_pct,top3_1m_retention_rate,status_note
+ML_Trail_1M_Return,20d,49,1.72,1.15,1.43,1.12,0.57,0.61,0.037,1.16,-1.04,-17.65,33.3,
+ML_Trail_1M_Return,60d,47,3.73,3.52,3.62,2.78,0.21,0.96,0.035,0.48,-0.65,,,
+ML_Trail_1M_Return,126d,44,8.98,6.21,8.31,6.29,2.77,2.68,0.07,4.7,-3.8,,,
+Baseline_Trail_3M_Return,20d,49,1.54,1.58,1.43,1.12,-0.04,0.43,0.025,0.82,-2.41,-14.66,63.2,
+Baseline_Trail_3M_Return,60d,47,4.29,3.07,3.62,2.78,1.22,1.51,0.063,2.68,-3.56,,,
+Baseline_Trail_3M_Return,126d,44,8.81,6.44,8.31,6.29,2.37,2.52,0.042,5.58,-8.52,,,
+Baseline_Trail_6M_Return,20d,49,1.55,1.18,1.43,1.12,0.37,0.43,0.03,1.46,-2.64,-15.7,76.4,
+Baseline_Trail_6M_Return,60d,47,4.24,2.6,3.62,2.78,1.63,1.46,0.034,3.42,-4.22,,,
+Baseline_Trail_6M_Return,126d,44,9.84,6.29,8.31,6.29,3.55,3.55,0.051,6.69,-7.1,,,
+Baseline_RS_3M_vs_N500,20d,49,1.54,1.58,1.43,1.12,-0.04,0.43,0.025,0.82,-2.41,-14.66,63.2,
+Baseline_RS_3M_vs_N500,60d,47,4.29,3.07,3.62,2.78,1.22,1.51,0.063,2.68,-3.56,,,
+Baseline_RS_3M_vs_N500,126d,44,8.81,6.44,8.31,6.29,2.37,2.52,0.042,5.58,-8.52,,,
+Emerging_RS_Change_1M_vs_3M,20d,49,1.64,1.0,1.43,1.12,0.64,0.53,0.057,0.9,-0.07,-13.25,20.8,
+Emerging_RS_Change_1M_vs_3M,60d,47,3.15,3.75,3.62,2.78,-0.61,0.37,-0.027,-1.24,1.46,,,
+Emerging_RS_Change_1M_vs_3M,126d,44,8.17,7.74,8.31,6.29,0.44,1.88,0.03,0.55,0.05,,,
+CUSTOM_SUBSECTOR_UNBIASED_PIT (MarketLab/SectorDesk/TunedInMarkets),ALL,0,,,,,,,,,,,,DATA-BLOCKED: zero historical NSE 4-level/custom sector constituent history exists in any of the 3 repos

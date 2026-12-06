@@ -1,0 +1,18 @@
+{
+  "symbol": "JSLL",
+  "effective_date": "2025-06-12",
+  "source_url": "https://nsearchives.nseindia.com/content/circulars/CML68231.pdf",
+  "source_document": "NSE/CML/68231",
+  "share_ratio": 5.0,
+  "event_kind": "split",
+  "input_panel": "D:\\Personal Projects\\Learning-Lab\\external\\nse_archive\\clean_panel_execution_v3_sharonbio.parquet",
+  "input_sha256": "12213a7d9ade3101493ef4cf1ecba317e90a5523f5ca328b2dbc15810934524e",
+  "output_panel": "D:\\Personal Projects\\Learning-Lab\\external\\nse_archive\\clean_panel_execution_v4_jsll.parquet",
+  "output_sha256": "24af836b906c48c925d14db6984d21bf294760f69e3870e01327ed197c0f32af",
+  "changed_columns": [
+    "split_ratio",
+    "bonus_ratio",
+    "share_action_verified"
+  ],
+  "changed_rows": 1
+}

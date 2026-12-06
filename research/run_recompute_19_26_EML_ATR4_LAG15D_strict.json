@@ -1,0 +1,200 @@
+{
+  "run": "19_26_EML_ATR4_LAG15D_strict",
+  "hard": {
+    "cash_ledger_max_abs_diff_over_all_dates": {
+      "value": 55878.42790715667,
+      "ok": false,
+      "dates_checked": 1861
+    },
+    "nav_equals_cash_plus_holdings_max_abs_diff": {
+      "value": 2.3283064365386963e-10,
+      "ok": true
+    },
+    "open_position_count_mismatch_days": {
+      "value": 1493,
+      "ok": false
+    },
+    "no_negative_share_balance": {
+      "ok": false
+    },
+    "per_trade_net_pnl_max_abs_diff": {
+      "value": 1.4551915228366852e-11,
+      "ok": true,
+      "worst": "BAJAJCON"
+    },
+    "total_trades": {
+      "recomputed": 137.0,
+      "reported": 137.0,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "total_fees": {
+      "recomputed": 12784.1721,
+      "reported": 12784.1703,
+      "abs_diff": 0.0018000000000029104,
+      "ok": true
+    },
+    "total_slippage": {
+      "recomputed": 21576.535387482443,
+      "reported": 21576.535387482443,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "ending_nav": {
+      "recomputed": 1039830.8646053612,
+      "reported": 1039830.8646053611,
+      "abs_diff": 1.1641532182693481e-10,
+      "ok": true
+    },
+    "net_pnl": {
+      "recomputed": 939830.8646053612,
+      "reported": 939830.8646053611,
+      "abs_diff": 1.1641532182693481e-10,
+      "ok": true
+    }
+  },
+  "soft": {
+    "cagr_calendar_pct": {
+      "recomputed": 36.66683026461843,
+      "reported": 36.66683026461843,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "max_drawdown_pct": {
+      "recomputed": -28.05303830471093,
+      "reported": -28.05303830471093,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "win_rate_pct": {
+      "recomputed": 37.95620437956204,
+      "reported": 37.95620437956204,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "profit_factor": {
+      "recomputed": 2.4981644479025262,
+      "reported": 2.4981644479025253,
+      "abs_diff": 8.881784197001252e-16,
+      "matches_1e-6": true
+    },
+    "sharpe_ratio": {
+      "recomputed": 1.2848357617821615,
+      "reported": 1.284835761782161,
+      "abs_diff": 4.440892098500626e-16,
+      "matches_1e-6": true
+    }
+  },
+  "info": {
+    "first_cash_mismatch_date": "2021-03-31",
+    "realised_net_pnl_trades": 616388.4425299617,
+    "unrealised_and_open_position_pnl": 323442.42207539955,
+    "holdings_value_at_end": 899579.55,
+    "top_trade": {
+      "symbol": "CGPOWER",
+      "net_pnl": 243916.1059302859,
+      "share_of_realised_pnl": 0.3957181690966399
+    },
+    "realised_without_top_trade": 372472.3365996758,
+    "profit_factor_without_top_trade": 1.9053135555728595,
+    "exit_reason_net_pnl": {
+      "FUNDAMENTAL_THESIS_BREAK_-1289BPS": {
+        "count": 1,
+        "sum": -1568.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-256BPS": {
+        "count": 1,
+        "sum": 49977.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-275BPS": {
+        "count": 1,
+        "sum": 11712.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-321BPS": {
+        "count": 1,
+        "sum": 243916.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-361BPS": {
+        "count": 1,
+        "sum": 8598.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-3653BPS": {
+        "count": 1,
+        "sum": -105.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-389BPS": {
+        "count": 1,
+        "sum": -1046.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-458BPS": {
+        "count": 1,
+        "sum": 38635.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-530BPS": {
+        "count": 1,
+        "sum": -261.0
+      },
+      "FUNDAMENTAL_THESIS_BREAK_-782BPS": {
+        "count": 1,
+        "sum": -885.0
+      },
+      "INITIAL_ATR4_STOP_12PCT": {
+        "count": 4,
+        "sum": -5397.0
+      },
+      "INITIAL_ATR4_STOP_13PCT": {
+        "count": 1,
+        "sum": -1448.0
+      },
+      "INITIAL_ATR4_STOP_14PCT": {
+        "count": 1,
+        "sum": -3034.0
+      },
+      "INITIAL_ATR4_STOP_15PCT": {
+        "count": 2,
+        "sum": -20966.0
+      },
+      "INITIAL_ATR4_STOP_16PCT": {
+        "count": 4,
+        "sum": -24521.0
+      },
+      "INITIAL_ATR4_STOP_18PCT": {
+        "count": 1,
+        "sum": -4764.0
+      },
+      "INITIAL_ATR4_STOP_19PCT": {
+        "count": 2,
+        "sum": -7114.0
+      },
+      "INITIAL_ATR4_STOP_20PCT": {
+        "count": 27,
+        "sum": -271294.0
+      },
+      "STRUCTURAL_EMA200": {
+        "count": 15,
+        "sum": -13414.0
+      },
+      "TRAILING_PEAK_STOP_25PCT": {
+        "count": 67,
+        "sum": 621447.0
+      },
+      "TRAILING_PEAK_STOP_25PCT_UNLOCKED": {
+        "count": 3,
+        "sum": -2079.0
+      }
+    },
+    "bootstrap_trade_return": {
+      "mean_pct": 32.92386148125267,
+      "p05_pct": 14.426228778386191,
+      "p95_pct": 56.172976784236326,
+      "prob_mean_le_0": 5e-05
+    },
+    "tax_deducted_in_this_run": true
+  },
+  "status": "FAILED",
+  "failed_hard_checks": [
+    "cash_ledger",
+    "open_positions",
+    "negative_shares"
+  ]
+}

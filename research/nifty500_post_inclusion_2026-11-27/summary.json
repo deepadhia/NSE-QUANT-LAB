@@ -1,0 +1,63 @@
+{
+  "status": "DESCRIPTIVE_RESEARCH_NOT_CERTIFIED_PIT",
+  "generated_utc": "2026-11-27T18:01:41.851399+00:00",
+  "protocol": "research/NIFTY500_POST_INCLUSION_PROTOCOL_2026-11-27.md",
+  "membership_sha256": "79a46c7cdd171ca47bc516a8f1aa1c4fc9e84b48ada428e9191ccf8017cbe0ee",
+  "panel_sha256": "24af836b906c48c925d14db6984d21bf294760f69e3870e01327ed197c0f32af",
+  "panel_end": "2026-10-30T00:00:00",
+  "additions": {
+    "intervals_total": 632,
+    "matched_intervals": 598,
+    "clean_intervals": 598,
+    "clean_unique_symbols": 521,
+    "mature_clean_intervals": 467,
+    "mature_clean_unique_symbols": 409,
+    "unverified_action_intervals": 0,
+    "early_price_end_intervals": 0,
+    "three_year_censored_clean": 131,
+    "unmatched_by_status": {
+      "MISSING_PRICE": 31,
+      "NO_POST_ENTRY_CLOSE": 2,
+      "LATE_PRICE_START": 1
+    },
+    "ever_hit_2x_intervals": 226,
+    "ever_hit_2x_symbols": 220,
+    "first3y_hit_2x_mature_intervals": 167,
+    "first3y_hit_2x_mature_symbols": 162,
+    "ever_hit_3x_intervals": 131,
+    "ever_hit_3x_symbols": 130,
+    "first3y_hit_3x_mature_intervals": 72,
+    "first3y_hit_3x_mature_symbols": 71,
+    "ever_hit_5x_intervals": 75,
+    "ever_hit_5x_symbols": 75,
+    "first3y_hit_5x_mature_intervals": 27,
+    "first3y_hit_5x_mature_symbols": 27
+  },
+  "incumbents_2021_10_13": {
+    "intervals_total": 499,
+    "matched_intervals": 491,
+    "clean_intervals": 491,
+    "clean_unique_symbols": 491,
+    "mature_clean_intervals": 491,
+    "mature_clean_unique_symbols": 491,
+    "unverified_action_intervals": 0,
+    "early_price_end_intervals": 0,
+    "three_year_censored_clean": 0,
+    "unmatched_by_status": {
+      "MISSING_PRICE": 5,
+      "LATE_PRICE_START": 3
+    },
+    "ever_hit_2x_intervals": 215,
+    "ever_hit_2x_symbols": 215,
+    "first3y_hit_2x_mature_intervals": 184,
+    "first3y_hit_2x_mature_symbols": 184,
+    "ever_hit_3x_intervals": 108,
+    "ever_hit_3x_symbols": 108,
+    "first3y_hit_3x_mature_intervals": 84,
+    "first3y_hit_3x_mature_symbols": 84,
+    "ever_hit_5x_intervals": 40,
+    "ever_hit_5x_symbols": 40,
+    "first3y_hit_5x_mature_intervals": 26,
+    "first3y_hit_5x_mature_symbols": 26
+  }
+}

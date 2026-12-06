@@ -1,0 +1,14 @@
+# What the study could not see: the universe gap (audit run 2026-11-22; test predeclared BEFORE it was run)
+
+## Audit result (descriptive, run first; scripts/audit_doubler_coverage.py)
+Of all 848 NSE stocks that doubled (close >= 2x next open within 252 bars) from some month-end entry 2024-01..2025-09 (3,797 of 45,805 entry rows, 8.3%), only 22% of the doubled rows (161 of the 848 stocks on their first doubling entry) were ever in the test rows. The rest: market cap < Rs 2,000 cr 35% of doubled rows (297 stocks), history < 260 bars (recent IPOs) 14% (161 stocks, doubling rate 11.2% vs 7.1% in the test rows), illiquid or price < Rs 10 14%, no proven-filing market cap 8%, financial 4%, market cap > Rs 20,000 cr 3%.
+So every conclusion so far describes the Rs 2-20k cr, seasoned, filing-covered corner of the market, the corner with the LOWEST doubling rate except for large caps.
+
+## Test (frozen): do price-only signals work where the study never looked?
+Universe: every non-financial stock with a 50-bar average turnover >= Rs 20 lakh and price >= Rs 10 (the study's liquidity floor, no market-cap or filing requirement), month-end entries 2019-02..2025-09, next-open fill, 252-bar outcome, stopped names 50% haircut. Groups: G_IPO history < 260 bars (needs >= 60 bars); G_MICRO seasoned and PIT market cap < Rs 2,000 cr; G_MID seasoned and PIT market cap >= Rs 2,000 cr; G_UNK seasoned and no PIT market cap.
+Price-only features, computed with data up to the month end: hi52 = close / max(close over min(252, history) bars); r3 = 63-bar return; turn_ratio = 20-bar / 120-bar turnover (needs 120 bars). Three rules fixed now, no tuning: NEAR (hi52 >= 0.95); MOM (top decile of r3 within the group-month); BREAKOUT (hi52 >= 0.95 and turn_ratio >= 1.5).
+Metrics per group, rule and era (EARLY 2019-02..2020-12, MID 2021-01..2023-09, RECENT 2024-01..2025-09): doubling lift (precision of selected / group-month base rate), 12-month paired excess vs the same-group same-month average (capped +300%), month-block 95% CI; also the excess after an extra 1.3pp round-trip cost stress (illiquid names).
+## Decision rule
+A (group, rule) is a lead only if the excess CI is above zero in at least two of three eras AND the stressed excess is positive in the pooled sample. Anything else is reported as no edge. 12 combinations tried (4 groups x 3 rules), disclosed; no combination is chosen post hoc: all are reported. A lead is only a candidate for the forward log, not a result.
+## Open
+No fundamentals in this test (IPO names have none); sector/theme concentration of winners not tested (no PIT industry map for all names; the 2 industry tables cover ~500 current constituents, which are survivors); micro/IPO impact costs beyond the stress; IPO grey-market, subscription and anchor data not available.

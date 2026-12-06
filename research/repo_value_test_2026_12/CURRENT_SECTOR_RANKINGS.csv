@@ -1,0 +1,87 @@
+repo,sector_or_group,source_type,n_members,ret_1w,ret_1m,ret_3m,ret_6m,rs_3m_vs_n500,rs_1m_vs_n500,rs_accel_1m_minus_3m_ann,pct_above_sma50,pct_above_sma200,pct_near_52w_hi,disp_iqr_3m,top2_pos_contrib_pct,leaders,m1_1w_ago,rank_1m,rank,score,near_52w,ret_1d,ret_1y,under_high,up_down,verdict,support,reason,rank_3m
+MarketLab_20Sectors,PSU Bank,YAHOO_INDEX,11.0,1.11,16.45,12.83,17.23,9.19,10.75,12.17,90.9,81.8,27.3,14.8,39.0,"PNB,MAHABANK,BANKBARODA",16.8,1.0,,,,,,,,,,,
+MarketLab_20Sectors,Bank,YAHOO_INDEX,0.0,1.71,15.45,11.69,18.33,8.05,9.75,11.55,,,,,,,16.8,2.0,,,,,,,,,,,
+MarketLab_20Sectors,Realty,YAHOO_INDEX,11.0,-0.43,13.48,7.13,25.21,3.5,7.79,11.11,90.9,81.8,27.3,18.2,46.4,"DLF,PHOENIXLTD,PRESTIGE",19.12,3.0,,,,,,,,,,,
+MarketLab_20Sectors,Fin Services,YAHOO_INDEX,98.0,1.4,13.31,10.5,15.14,6.86,7.61,9.81,58.2,45.9,16.3,20.9,14.2,"ANGELONE,BSE,PNB",16.6,4.0,,,,,,,,,,,
+MarketLab_20Sectors,Pharma,YAHOO_INDEX,29.0,2.99,9.63,11.38,23.89,7.74,3.94,5.84,79.3,75.9,41.4,21.4,28.4,"DIVISLAB,LAURUSLABS,WOCKPHARMA",10.3,5.0,,,,,,,,,,,
+MarketLab_20Sectors,FMCG,YAHOO_INDEX,28.0,-0.0,7.96,5.93,2.26,2.29,2.27,5.99,75.0,42.9,17.9,20.4,46.0,"CUPID,ABDL,HONASA",14.13,6.0,,,,,,,,,,,
+MarketLab_20Sectors,Tourism,EW_MEDIAN_FALLBACK,8.0,0.33,7.0,13.8,16.03,10.17,1.3,2.39,87.5,87.5,12.5,21.1,46.8,"ITCHOTELS,INDHOTEL,EIHOTEL",,7.0,,,,,,,,,,,
+MarketLab_20Sectors,Auto,YAHOO_INDEX,40.0,-0.87,6.69,-1.88,7.13,-5.52,0.99,7.32,67.5,55.0,22.5,18.5,28.7,"SANSERA,FORCEMOT,SONACOMS",11.28,8.0,,,,,,,,,,,
+MarketLab_20Sectors,Defence,EW_MEDIAN_FALLBACK,9.0,3.03,5.67,-2.72,2.6,-6.35,-0.03,6.57,77.8,55.6,11.1,14.5,84.5,"HAL,ZENTEC,BEL",,9.0,,,,,,,,,,,
+MarketLab_20Sectors,Healthcare,EW_MEDIAN_FALLBACK,44.0,2.17,5.56,3.93,12.33,0.29,-0.14,4.25,84.1,81.8,43.2,18.4,20.5,"DIVISLAB,LAURUSLABS,ACUTAAS",,10.0,,,,,,,,,,,
+MarketLab_20Sectors,Media,EW_MEDIAN_FALLBACK,4.0,0.62,4.12,11.68,15.03,8.05,-1.58,0.23,50.0,50.0,25.0,57.0,100.0,"SUNTV,PVRINOX,PFOCUS",,11.0,,,,,,,,,,,
+MarketLab_20Sectors,Cons Durables,EW_MEDIAN_FALLBACK,16.0,-0.37,4.07,-3.42,-1.62,-7.05,-1.63,5.21,68.8,50.0,6.2,12.4,73.5,"BLUESTARCO,KALYANKJIL,LGEINDIA",,12.0,,,,,,,,,,,
+MarketLab_20Sectors,Chemicals,EW_MEDIAN_FALLBACK,26.0,2.01,3.25,-4.4,-3.8,-8.03,-2.45,4.72,57.7,42.3,19.2,22.0,39.7,"NAVINFLUOR,AETHER,PRIVISCL",,13.0,,,,,,,,,,,
+MarketLab_20Sectors,Railways,EW_MEDIAN_FALLBACK,13.0,-2.52,2.22,-9.03,-13.89,-12.66,-3.47,5.23,46.2,23.1,15.4,16.6,62.9,"BEML,HBLENGINE,RKFORGE",,14.0,,,,,,,,,,,
+MarketLab_20Sectors,Infra,YAHOO_INDEX,13.0,-1.14,2.15,2.33,2.22,-1.3,-3.54,1.38,38.5,30.8,0.0,13.1,77.4,"ENGINERSIN,CEMPRO,LT",9.24,15.0,,,,,,,,,,,
+MarketLab_20Sectors,Energy,YAHOO_INDEX,34.0,0.25,2.03,-2.06,-7.88,-5.69,-3.66,2.72,38.2,32.4,5.9,11.4,46.1,"PETRONET,AEGISLOG,GAIL",4.74,16.0,,,,,,,,,,,
+MarketLab_20Sectors,IT,YAHOO_INDEX,24.0,0.51,1.14,4.53,12.05,0.9,-4.55,-0.37,66.7,62.5,8.3,20.6,33.5,"BBOX,LTTS,ZENSARTECH",1.77,17.0,,,,,,,,,,,
+MarketLab_20Sectors,Cement,EW_MEDIAN_FALLBACK,11.0,-3.47,0.59,-5.87,-2.5,-9.5,-5.11,2.55,45.5,36.4,0.0,11.5,64.4,"NUVOCO,JKCEMENT,ULTRACEMCO",,18.0,,,,,,,,,,,
+MarketLab_20Sectors,Metal,YAHOO_INDEX,18.0,-0.65,-2.84,-10.53,-12.81,-14.16,-8.54,0.67,11.1,5.6,5.6,11.2,,"JSWSTEEL,JAINREC,JSL",0.6,19.0,,,,,,,,,,,
+MarketLab_20Sectors,Cap Markets,EW_MEDIAN_FALLBACK,0.0,,,,,,,,,,,,,,,20.0,,,,,,,,,,,
+SectorDesk_AllIndices,Private Bank ▲9 (was 10),,,+3.0%,+15.2%,,,,,,,,,,,,,,1.0,88.0,8/10,+1.4%,+10.9%,0.6%,8/2,,,,
+SectorDesk_AllIndices,Bank ▲12 (was 14),,,+1.7%,+14.7%,,,,,,,,,,,,,,2.0,84.0,11/14,+1.3%,+8.2%,1.6%,13/1,,,,
+SectorDesk_AllIndices,Capital Markets ▲4 (was 7),,,+1.7%,+12.6%,,,,,,,,,,,,,,3.0,82.0,12/17,+0.9%,+30.8%,0.4%,12/5,,,,
+SectorDesk_AllIndices,Pharma ▼2 (was 2),,,+3.0%,+9.2%,,,,,,,,,,,,,,4.0,80.0,18/20,-0.2%,+30.0%,0.7%,8/12,,,,
+SectorDesk_AllIndices,PSU Bank ▲20 (was 25),,,+1.1%,+15.6%,,,,,,,,,,,,,,5.0,80.0,7/12,+1.9%,+16.2%,3.8%,12/0,,,,
+SectorDesk_AllIndices,MidSmall Healthcare ▼3 (was 3),,,+2.9%,+8.1%,,,,,,,,,,,,,,6.0,76.0,24/30,+0.0%,+29.1%,0.3%,9/21,,,,
+SectorDesk_AllIndices,Healthcare ▼6 (was 1),,,+2.7%,+9.2%,,,,,,,,,,,,,,7.0,74.0,18/20,-0.4%,+22.8%,0.8%,6/14,,,,
+SectorDesk_AllIndices,MidSmall Financial Services ▲5 (was 13),,,-0.3%,+9.2%,,,,,,,,,,,,,,8.0,71.0,17/30,+0.6%,+10.0%,2.8%,20/10,,,,
+SectorDesk_AllIndices,Financial Services ▲3 (was 12),,,+1.4%,+12.3%,,,,,,,,,,,,,,9.0,68.0,10/20,+0.4%,+4.1%,1.5%,9/11,,,,
+SectorDesk_AllIndices,India Internet ▼2 (was 8),,,+2.0%,+8.0%,,,,,,,,,,,,,,10.0,67.0,12/23,-0.2%,+1.2%,3.1%,10/13,,,,
+SectorDesk_AllIndices,Consumer Services ▲8 (was 19)own group,,,+1.7%,+6.2%,,,,,,,,,,,,,,11.0,60.0,16/43,-0.3%,-5.8%,6.1%,20/23,,,,
+SectorDesk_AllIndices,India Defence ▼8 (was 4),,,+4.6%,+5.5%,,,,,,,,,,,,,,12.0,58.0,12/22,-0.8%,+23.2%,3.9%,2/20,,,,
+SectorDesk_AllIndices,Textiles ▼7 (was 6)own group,,,+5.3%,+13.3%,,,,,,,,,,,,,,13.0,57.0,6/12,-0.9%,+21.5%,0.9%,3/9,,,,
+SectorDesk_AllIndices,Media ▲1 (was 15),,,+1.1%,-1.1%,,,,,,,,,,,,,,14.0,54.0,5/10,+0.1%,+17.4%,6.0%,6/4,,,,
+SectorDesk_AllIndices,Reits &amp; Realty ▲11 (was 26),,,-0.5%,+4.7%,,,,,,,,,,,,,,15.0,53.0,5/9,+0.3%,+0.0%,3.3%,9/6,,,,
+SectorDesk_AllIndices,India Tourism ▲2 (was 18),,,+0.9%,+6.0%,,,,,,,,,,,,,,16.0,53.0,5/11,-0.1%,-3.3%,2.6%,6/5,,,,
+SectorDesk_AllIndices,FMCG ▲16 (was 33),,,-0.0%,+6.4%,,,,,,,,,,,,,,17.0,53.0,5/15,+0.8%,-10.9%,11.4%,11/4,,,,
+SectorDesk_AllIndices,IT ▲23 (was 41),,,+0.5%,+2.7%,,,,,,,,,,,,,,18.0,53.0,3/10,+1.9%,-14.2%,18.3%,8/2,,,,
+SectorDesk_AllIndices,Capital Goods ▼10 (was 9)own group,,,+2.6%,+4.2%,,,,,,,,,,,,,,19.0,53.0,30/122,-0.5%,+23.7%,6.4%,32/90,,,,
+SectorDesk_AllIndices,Real Estate ▲7 (was 27),,,-0.4%,+10.3%,,,,,,,,,,,,,,20.0,48.0,5/10,+0.1%,+7.3%,4.9%,4/6,,,,
+SectorDesk_AllIndices,Transportation &amp; Logistics ▲3 (was 24),,,-0.2%,+5.5%,,,,,,,,,,,,,,21.0,44.0,13/30,-0.3%,+1.2%,3.0%,7/23,,,,
+SectorDesk_AllIndices,Oil &amp; Gas ▲10 (was 32),,,-1.0%,+1.2%,,,,,,,,,,,,,,22.0,43.0,6/15,+0.5%,-4.8%,9.1%,8/7,,,,
+SectorDesk_AllIndices,MidSmall IT &amp; Telecom ▲7 (was 30),,,+0.2%,-1.2%,,,,,,,,,,,,,,23.0,41.0,5/20,+0.4%,-4.0%,4.2%,10/10,,,,
+SectorDesk_AllIndices,Chemicals ▼8 (was 16),,,+1.1%,+4.8%,,,,,,,,,,,,,,24.0,39.0,5/20,-0.6%,+2.5%,6.0%,7/12,,,,
+SectorDesk_AllIndices,Waves New,,,-0.4%,-1.1%,,,,,,,,,,,,,,25.0,39.0,7/43,+0.3%,-5.4%,12.8%,22/21,,,,
+SectorDesk_AllIndices,Infrastructure ▼3 (was 23),,,-1.1%,+1.1%,,,,,,,,,,,,,,26.0,34.0,13/30,-0.4%,-0.8%,3.8%,7/23,,,,
+SectorDesk_AllIndices,Energy ▼5 (was 22),,,+0.3%,-0.1%,,,,,,,,,,,,,,27.0,34.0,9/40,-0.6%,+5.8%,11.5%,11/29,,,,
+SectorDesk_AllIndices,Auto ▲1 (was 29),,,-0.9%,+5.5%,,,,,,,,,,,,,,28.0,30.0,7/15,-0.6%,+0.8%,6.4%,2/13,,,,
+SectorDesk_AllIndices,Consumer Durables ▼8 (was 21),,,-1.4%,+3.3%,,,,,,,,,,,,,,29.0,28.0,7/14,-1.2%,+2.8%,7.9%,2/12,,,,
+SectorDesk_AllIndices,Telecom ▼2 (was 28)own group,,,+0.9%,-4.3%,,,,,,,,,,,,,,30.0,28.0,1/12,-0.5%,+15.5%,12.6%,5/7,,,,
+SectorDesk_AllIndices,India Infrastructure &amp; Logistics ▼14 (was 17),,,+0.2%,+1.1%,,,,,,,,,,,,,,31.0,28.0,–,-0.6%,+4.5%,6.0%,23/76,,,,
+SectorDesk_AllIndices,India Railways PSU ▲8 (was 40),,,-2.0%,-0.4%,,,,,,,,,,,,,,32.0,23.0,3/17,+0.1%,-23.4%,37.0%,6/11,,,,
+SectorDesk_AllIndices,Cement ▲1 (was 34),,,-4.0%,+0.1%,,,,,,,,,,,,,,33.0,21.0,6/12,-1.8%,+0.0%,22.9%,1/11,,,,
+SectorDesk_AllIndices,Metal ▲2 (was 36),,,-0.6%,-5.5%,,,,,,,,,,,,,,34.0,18.0,1/15,-0.2%,+14.9%,15.3%,4/11,,,,
+SectorDesk_AllIndices,Power Newown group,,,-0.7%,-0.8%,,,,,,,,,,,,,,35.0,17.0,1/23,-0.5%,-4.9%,20.1%,7/16,,,,
+SectorDesk_AllIndices,Construction ▲2 (was 38)own group,,,-1.6%,+2.5%,,,,,,,,,,,,,,36.0,14.0,4/23,-0.9%,-18.6%,19.4%,6/17,,,,
+SectorDesk_TopGroups,Industrial machinery,PUBLISHED_BHAVCOPY_GROUP,6.0,,,,,,,,,,,,,"GREAVESCOT,RAYMOND,GMMPFAUDLR,MACPOWER,JYOTISTRUC",,,1.0,,,,,,,Hot,thin,"10 of its 25 liquid stocks are momentum leaders, most of the group rose together in the last 2 weeks and it is climbing fast. No leader is in a clean setup yet, so wait for one to tighten up. The rest of the group is weak, so stick to the leaders only.",
+SectorDesk_TopGroups,Textiles,PUBLISHED_BHAVCOPY_GROUP,4.0,,,,,,,,,,,,,"FILATEX,WELSPUNLIV,ICIL,SPORTKING",,,2.0,,,,,,,Hot,strong,4 of its 8 liquid stocks are momentum leaders and several of its stocks rose together in the last 2 weeks. 2 of the leaders are in a buyable setup right now.,
+SectorDesk_TopGroups,Pharma,PUBLISHED_BHAVCOPY_GROUP,6.0,,,,,,,,,,,,,"APLLTD,LAURUSLABS,DIVISLAB,KOPRAN,SYMBIOTEC",,,3.0,,,,,,,Hot,some,"12 of its 50 liquid stocks are momentum leaders, several of its stocks rose together in the last 2 weeks and it is climbing fast. 2 of the leaders are in a buyable setup right now.",
+SectorDesk_TopGroups,Defence & aerospace,PUBLISHED_BHAVCOPY_GROUP,3.0,,,,,,,,,,,,,"SIGMAADV,UNIMECH,IDEAFORGE",,,4.0,,,,,,,Hot,strong,"3 of its 5 liquid stocks are momentum leaders, most of the group rose together in the last 2 weeks and it is climbing fast. No leader is in a clean setup yet, so wait for one to tighten up.",
+SectorDesk_TopGroups,Chemicals,PUBLISHED_BHAVCOPY_GROUP,3.0,,,,,,,,,,,,,"NAVINFLUOR,DEEPAKFERT,RPEL",,,5.0,,,,,,,Hot,strong,"3 of its 7 liquid stocks are momentum leaders and several of its stocks rose together in the last 2 weeks. No leader is in a clean setup yet, so wait for one to tighten up.",
+CommonLiquid_1110_LL_Industry,Public Sector Bank,COMMON_EQ_MEDIAN,10.0,0.27,14.37,11.11,12.09,7.48,8.68,10.67,90.0,90.0,30.0,14.2,39.0,"PNB,MAHABANK,BANKBARODA",,,,,,,,,,,,,1.0
+CommonLiquid_1110_LL_Industry,Residential Commercial Projects,COMMON_EQ_MEDIAN,10.0,0.43,11.1,5.54,21.09,1.91,5.41,9.26,90.0,80.0,30.0,17.8,46.4,"DLF,PHOENIXLTD,PRESTIGE",,,,,,,,,,,,,2.0
+CommonLiquid_1110_LL_Industry,Personal Care,COMMON_EQ_MEDIAN,6.0,1.28,7.22,5.27,-3.21,1.63,1.53,5.47,100.0,33.3,16.7,8.9,70.2,"HONASA,EMAMILTD,DABUR",,,,,,,,,,,,,3.0
+CommonLiquid_1110_LL_Industry,Pharmaceuticals,COMMON_EQ_MEDIAN,33.0,2.09,4.85,4.05,12.15,0.42,-0.85,3.5,75.8,78.8,42.4,21.4,24.7,"DIVISLAB,LAURUSLABS,WOCKPHARMA",,,,,,,,,,,,,4.0
+CommonLiquid_1110_LL_Industry,2/3 Wheelers,COMMON_EQ_MEDIAN,6.0,-1.07,0.63,3.15,12.4,-0.48,-5.07,-0.42,66.7,66.7,33.3,13.7,76.5,"ATHERENERG,EICHERMOT,TVSMOTOR",,,,,,,,,,,,,5.0
+CommonLiquid_1110_LL_Industry,Hospital,COMMON_EQ_MEDIAN,9.0,1.68,5.26,2.14,4.59,-1.49,-0.44,4.55,100.0,88.9,22.2,5.1,48.8,"MAXHEALTH,AGARWALEYE,APOLLOHOSP",,,,,,,,,,,,,6.0
+CommonLiquid_1110_LL_Industry,Private Sector Bank,COMMON_EQ_MEDIAN,14.0,-1.13,12.0,1.19,15.12,-2.44,6.3,11.6,64.3,71.4,35.7,18.4,53.4,"KOTAKBANK,HDFCBANK,ICICIBANK",,,,,,,,,,,,,7.0
+CommonLiquid_1110_LL_Industry,Tyres & Rubber Products,COMMON_EQ_MEDIAN,5.0,-0.16,5.04,1.19,3.94,-2.45,-0.66,4.64,100.0,40.0,0.0,4.7,83.0,"CEATLTD,JKTYRE,BALKRISIND",,,,,,,,,,,,,8.0
+CommonLiquid_1110_LL_Industry,Aerospace & Defense,COMMON_EQ_MEDIAN,6.0,4.34,6.5,0.64,3.89,-2.99,0.81,6.29,100.0,66.7,16.7,13.2,84.5,"HAL,ZENTEC,BEL",,,,,,,,,,,,,9.0
+CommonLiquid_1110_LL_Industry,Auto Components & Equipments,COMMON_EQ_MEDIAN,17.0,0.01,2.88,-0.08,5.4,-3.71,-2.82,2.91,64.7,52.9,35.3,22.4,42.5,"SONACOMS,ASAHIINDIA,BOSCHLTD",,,,,,,,,,,,,10.0
+CommonLiquid_1110_LL_Industry,Telecom - Cellular & Fixed line services,COMMON_EQ_MEDIAN,5.0,-0.91,-4.86,-1.28,-11.33,-4.91,-10.56,-4.43,40.0,40.0,0.0,17.6,100.0,"BHARTIARTL,TATACOMM,BHARTIHEXA",,,,,,,,,,,,,11.0
+CommonLiquid_1110_LL_Industry,Computers - Software & Consulting,COMMON_EQ_MEDIAN,17.0,-1.65,0.1,-2.45,-9.66,-6.08,-5.59,0.92,47.1,47.1,5.9,23.4,43.6,"ZENSARTECH,WIPRO,TCS",,,,,,,,,,,,,12.0
+CommonLiquid_1110_LL_Industry,Passenger Cars & Utility Vehicles,COMMON_EQ_MEDIAN,6.0,-1.83,3.14,-2.59,1.69,-6.22,-2.56,4.0,50.0,50.0,0.0,21.4,87.5,"FORCEMOT,M&M,MARUTI",,,,,,,,,,,,,13.0
+CommonLiquid_1110_LL_Industry,Refineries & Marketing,COMMON_EQ_MEDIAN,6.0,-2.76,-1.22,-2.86,2.99,-6.49,-6.91,-0.26,50.0,66.7,0.0,12.9,83.6,"HINDPETRO,IOC,RELIANCE",,,,,,,,,,,,,14.0
+CommonLiquid_1110_LL_Industry,Heavy Electrical Equipment,COMMON_EQ_MEDIAN,14.0,2.71,-1.49,-3.06,-12.35,-6.69,-7.19,-0.47,42.9,35.7,0.0,14.2,80.5,"ENRIN,ELECON,BHEL",,,,,,,,,,,,,15.0
+CommonLiquid_1110_LL_Industry,IT Enabled Services,COMMON_EQ_MEDIAN,7.0,0.6,4.91,-3.43,8.97,-7.06,-0.79,6.05,85.7,85.7,14.3,23.3,86.9,"LTTS,CYIENT,AFFLE",,,,,,,,,,,,,16.0
+CommonLiquid_1110_LL_Industry,Household Appliances,COMMON_EQ_MEDIAN,6.0,1.13,4.17,-3.97,-3.59,-7.6,-1.52,5.5,66.7,16.7,0.0,13.4,96.2,"BLUESTARCO,VOLTAS,WHIRLPOOL",,,,,,,,,,,,,17.0
+CommonLiquid_1110_LL_Industry,Iron & Steel,COMMON_EQ_MEDIAN,7.0,-2.05,-4.44,-6.71,-13.92,-10.34,-10.14,-2.2,14.3,14.3,14.3,10.3,,"JSWSTEEL,JSL,JINDALSTEL",,,,,,,,,,,,,18.0
+CommonLiquid_1110_LL_Industry,Cement & Cement Products,COMMON_EQ_MEDIAN,8.0,-4.35,0.52,-6.73,-5.73,-10.36,-5.18,2.76,37.5,25.0,0.0,10.6,82.9,"JKCEMENT,ULTRACEMCO,SHREECEM",,,,,,,,,,,,,19.0
+CommonLiquid_1110_LL_Industry,Financial Institution,COMMON_EQ_MEDIAN,6.0,-2.33,1.03,-6.86,-20.65,-10.49,-4.66,3.32,33.3,16.7,0.0,8.9,100.0,"IREDA,IRFC,RECLTD",,,,,,,,,,,,,20.0
+CommonLiquid_1110_LL_Industry,Investment Company,COMMON_EQ_MEDIAN,5.0,0.96,0.49,-7.21,-3.89,-10.84,-5.2,2.9,40.0,20.0,20.0,10.6,100.0,"ABCAPITAL,TATAINVEST,CHOLAHLDNG",,,,,,,,,,,,,21.0
+CommonLiquid_1110_LL_Industry,Specialty Chemicals,COMMON_EQ_MEDIAN,9.0,2.32,3.06,-7.94,-3.06,-11.57,-2.64,5.71,55.6,44.4,22.2,12.0,99.5,"NAVINFLUOR,FLUOROCHEM,SRF",,,,,,,,,,,,,22.0
+CommonLiquid_1110_LL_Industry,Power Generation,COMMON_EQ_MEDIAN,11.0,-0.38,-3.94,-8.1,-17.3,-11.73,-9.64,-1.24,27.3,18.2,0.0,13.1,100.0,"NHPC,ACMESOLAR,NTPC",,,,,,,,,,,,,23.0
+CommonLiquid_1110_LL_Industry,Civil Construction,COMMON_EQ_MEDIAN,10.0,-2.26,-0.36,-9.39,-18.08,-13.03,-6.06,2.77,40.0,30.0,0.0,11.1,98.3,"ENGINERSIN,LT,TECHNOE",,,,,,,,,,,,,24.0
+CommonLiquid_1110_LL_Industry,Housing Finance Company,COMMON_EQ_MEDIAN,8.0,-1.49,-2.49,-9.5,-7.08,-13.13,-8.19,0.68,37.5,25.0,12.5,18.2,100.0,"LICHSGFIN,PNBHOUSING,CANFINHOME",,,,,,,,,,,,,25.0

@@ -1,0 +1,161 @@
+{
+  "records": 46137,
+  "symbols": 2110,
+  "unparseable_period_ending": 0,
+  "unparseable_timestamp_known": 0,
+  "released_before_period_end": 0,
+  "timestamp_source_counts": {
+    "FILING_PUBLISHED_AT": 41360,
+    "FILENAME_INFERRED": 4545,
+    "ESTIMATED_45D": 232
+  },
+  "unproven_timestamp_records": 4777,
+  "matches_period_plus_45d_pattern": 2214,
+  "exact_duplicate_rows": 0,
+  "periods_with_multiple_versions": 3988,
+  "basis_counts": {
+    "CONSOLIDATED": 34322,
+    "STANDALONE": 11756,
+    "UNKNOWN": 59
+  },
+  "source_counts": {
+    "NSE_XBRL_XML": 46137
+  },
+  "is_audited_counts": {
+    "False": 34684,
+    "True": 11394,
+    "UNKNOWN": 59
+  },
+  "auditor_clean_true_records": 0,
+  "metric_null_rates": {
+    "revenue_from_ops": 0.0202,
+    "ebitda": 0.0202,
+    "pbt": 0.0202,
+    "pat": 0.0218,
+    "eps": 0.0218,
+    "cfo": 0.5511,
+    "gross_margin_pct": 1.0,
+    "promoter_pledge_pct": 1.0,
+    "promoter_net_sold_pct": 1.0
+  },
+  "quarantined": 2231,
+  "quarantine_reasons": {
+    "Core metric not sourced: revenue_from_ops,pbt,pat": 931,
+    "Scale outlier: ratio # to prior #Q median (#)": 850,
+    "Non-positive revenue from operations (#)": 333,
+    "Core metric not sourced: pat": 37,
+    "Non-positive revenue from operations (-#)": 33,
+    "Not a discrete quarter (period_kind=FY)": 27,
+    "Not a discrete quarter (period_kind=H#)": 18,
+    "Core metric not sourced: revenue_from_ops,pat": 2
+  },
+  "panel_overlap": {
+    "panel_symbols": 3989,
+    "pit_symbols": 2110,
+    "intersection": 2108,
+    "panel_symbols_ended_before_final_year": 768,
+    "ended_symbols_with_pit_records": 56
+  },
+  "panel_overlap_by_year": {
+    "2006": {
+      "panel_symbols": 1041,
+      "with_pit_records": 614
+    },
+    "2007": {
+      "panel_symbols": 1218,
+      "with_pit_records": 734
+    },
+    "2008": {
+      "panel_symbols": 1284,
+      "with_pit_records": 785
+    },
+    "2009": {
+      "panel_symbols": 1319,
+      "with_pit_records": 809
+    },
+    "2010": {
+      "panel_symbols": 1464,
+      "with_pit_records": 884
+    },
+    "2011": {
+      "panel_symbols": 1537,
+      "with_pit_records": 937
+    },
+    "2012": {
+      "panel_symbols": 1568,
+      "with_pit_records": 964
+    },
+    "2013": {
+      "panel_symbols": 1569,
+      "with_pit_records": 977
+    },
+    "2014": {
+      "panel_symbols": 1565,
+      "with_pit_records": 998
+    },
+    "2015": {
+      "panel_symbols": 1624,
+      "with_pit_records": 1061
+    },
+    "2016": {
+      "panel_symbols": 1647,
+      "with_pit_records": 1143
+    },
+    "2017": {
+      "panel_symbols": 1777,
+      "with_pit_records": 1259
+    },
+    "2018": {
+      "panel_symbols": 1861,
+      "with_pit_records": 1349
+    },
+    "2019": {
+      "panel_symbols": 1890,
+      "with_pit_records": 1403
+    },
+    "2020": {
+      "panel_symbols": 1885,
+      "with_pit_records": 1451
+    },
+    "2021": {
+      "panel_symbols": 1992,
+      "with_pit_records": 1576
+    },
+    "2022": {
+      "panel_symbols": 2088,
+      "with_pit_records": 1669
+    },
+    "2023": {
+      "panel_symbols": 2264,
+      "with_pit_records": 1764
+    },
+    "2024": {
+      "panel_symbols": 2528,
+      "with_pit_records": 1876
+    },
+    "2025": {
+      "panel_symbols": 2782,
+      "with_pit_records": 1979
+    },
+    "2026": {
+      "panel_symbols": 3221,
+      "with_pit_records": 2052
+    }
+  },
+  "critical": [],
+  "warnings": [
+    "UNPROVEN_TIMESTAMPS: 4777 records excluded from strict runs",
+    "SURVIVORSHIP_COVERAGE: fewer than half of ended panel symbols have filings; runs on the PIT-store symbol intersection under-represent failed firms"
+  ],
+  "inputs": {
+    "pit": {
+      "path": "data/pit/v5/bitemporal_financials_v5.parquet",
+      "sha256": "e0cd4a66a4d78e36570d93b947400fe8840aa08a3b98b11862f53c3e286748c9"
+    },
+    "panel": {
+      "path": "external/nse_archive/clean_panel_execution_v2.parquet",
+      "sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3"
+    }
+  },
+  "generated_utc": "2026-11-20T18:13:42.077049+00:00"
+}

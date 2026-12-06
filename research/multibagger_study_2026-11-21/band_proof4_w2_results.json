@@ -1,0 +1,682 @@
+{
+ "2022-07|XA": {
+  "null": {
+   "nav_median": 1.8671126720537374,
+   "nav_p25": 1.5688870010340719,
+   "nav_p75": 2.456779661581897,
+   "nav_p90": 2.9489978160358152,
+   "ge2x_median": 0.18181818181818182,
+   "winrate_median": 0.5454545454545454,
+   "meanret_median": 0.4199422035694227,
+   "trades_median": 22.0
+  },
+  "s_comp": {
+   "trades": 21,
+   "mean_ret": 1.4167863316154297,
+   "median_ret": -0.1780794162786138,
+   "win_rate": 0.42857142857142855,
+   "ge2x": 0.23809523809523808,
+   "stop_loss_share": 0.42857142857142855,
+   "mean_win": 3.7126451095722826,
+   "mean_loss": -0.30510775185221034,
+   "pf": 9.126231029121719,
+   "cagr": 0.41554266038951204,
+   "maxdd": -0.3288028786397882,
+   "open_end_share": 0.0,
+   "final_nav": 4.374014906285401,
+   "best_trade": [
+    "GVT&D",
+    22.323463908067794
+   ],
+   "top3_share_of_gain": 0.9587431406378755,
+   "rank_in_null_pct": 1.0,
+   "beats_null_median": true,
+   "beats_null_p75": true
+  }
+ },
+ "2022-07|XB": {
+  "null": {
+   "nav_median": 1.9116403791619672,
+   "nav_p25": 1.6799270166290818,
+   "nav_p75": 2.384249797848548,
+   "nav_p90": 2.95154588531311,
+   "ge2x_median": 0.1449579831932773,
+   "winrate_median": 0.46294642857142854,
+   "meanret_median": 0.3192303347691248,
+   "trades_median": 34.0
+  },
+  "s_comp": {
+   "trades": 37,
+   "mean_ret": 0.6936811641680944,
+   "median_ret": 0.03845309744340564,
+   "win_rate": 0.5135135135135135,
+   "ge2x": 0.24324324324324326,
+   "stop_loss_share": 0.3783783783783784,
+   "mean_win": 1.5644057723880844,
+   "mean_loss": -0.22541703339745045,
+   "pf": 7.325609690177475,
+   "cagr": 0.37844196952405595,
+   "maxdd": -0.33519738249506825,
+   "open_end_share": 0.0,
+   "final_nav": 3.9075108248326096,
+   "best_trade": [
+    "GVT&D",
+    9.781407929389992
+   ],
+   "top3_share_of_gain": 0.6227240428202627,
+   "rank_in_null_pct": 0.9833333333333333,
+   "beats_null_median": true,
+   "beats_null_p75": true,
+   "ex_best_symbol": {
+    "final_nav": 2.6121153168033038,
+    "null_median": 1.9089177578939198,
+    "beats_null_median": true
+   }
+  }
+ },
+ "2022-07|XC": {
+  "null": {
+   "nav_median": 1.6893666973855956,
+   "nav_p25": 1.436662568341048,
+   "nav_p75": 2.154457643810354,
+   "nav_p90": 2.661736221406869,
+   "ge2x_median": 0.09639953542392567,
+   "winrate_median": 0.4562423500611995,
+   "meanret_median": 0.1919996308996284,
+   "trades_median": 40.0
+  },
+  "s_comp": {
+   "trades": 49,
+   "mean_ret": 0.6075793868421285,
+   "median_ret": -0.10967104882342327,
+   "win_rate": 0.3673469387755102,
+   "ge2x": 0.14285714285714285,
+   "stop_loss_share": 0.5102040816326531,
+   "mean_win": 2.00008684344824,
+   "mean_loss": -0.20097332989690392,
+   "pf": 5.778581408808844,
+   "cagr": 0.3703350044298874,
+   "maxdd": -0.35499531634857473,
+   "open_end_share": 0.0,
+   "final_nav": 3.8108514273413014,
+   "best_trade": [
+    "GVT&D",
+    10.254276698222888
+   ],
+   "top3_share_of_gain": 0.7817903130236391,
+   "rank_in_null_pct": 1.0,
+   "beats_null_median": true,
+   "beats_null_p75": true
+  }
+ },
+ "2023-02|XA": {
+  "null": {
+   "nav_median": 1.8556105460878833,
+   "nav_p25": 1.5663193802274058,
+   "nav_p75": 2.2199589831409825,
+   "nav_p90": 2.5558331816131736,
+   "ge2x_median": 0.15789473684210525,
+   "winrate_median": 0.5652173913043478,
+   "meanret_median": 0.40628825351155384,
+   "trades_median": 21.0
+  },
+  "s_wf": {
+   "trades": 19,
+   "mean_ret": 1.0363263394871494,
+   "median_ret": 0.5807327415271042,
+   "win_rate": 0.631578947368421,
+   "ge2x": 0.21052631578947367,
+   "stop_loss_share": 0.10526315789473684,
+   "mean_win": 1.7631035645901656,
+   "mean_loss": -0.20957747497516369,
+   "pf": 14.421698963313318,
+   "cagr": 0.2869138875302162,
+   "maxdd": -0.3647715339742251,
+   "open_end_share": 0.0,
+   "final_nav": 2.5211952005842972,
+   "best_trade": [
+    "FORCEMOT",
+    8.26996714439733
+   ],
+   "top3_share_of_gain": 0.7371250033178006,
+   "rank_in_null_pct": 0.8666666666666667,
+   "beats_null_median": true,
+   "beats_null_p75": true
+  },
+  "s_comp": {
+   "trades": 20,
+   "mean_ret": 1.7594149237318166,
+   "median_ret": 0.25645778526945484,
+   "win_rate": 0.65,
+   "ge2x": 0.1,
+   "stop_loss_share": 0.2,
+   "mean_win": 2.852872981886389,
+   "mean_loss": -0.2712928985552453,
+   "pf": 19.529418974331325,
+   "cagr": 0.4880562454266515,
+   "maxdd": -0.3372606846287096,
+   "open_end_share": 0.0,
+   "final_nav": 4.2935789587656314,
+   "best_trade": [
+    "GVT&D",
+    23.63071247240991
+   ],
+   "top3_share_of_gain": 0.9278124347252141,
+   "rank_in_null_pct": 0.9666666666666667,
+   "beats_null_median": true,
+   "beats_null_p75": true
+  }
+ },
+ "2023-02|XB": {
+  "null": {
+   "nav_median": 1.6930196277983396,
+   "nav_p25": 1.414838904531102,
+   "nav_p75": 2.135161434646548,
+   "nav_p90": 2.5148753089663844,
+   "ge2x_median": 0.10762548262548263,
+   "winrate_median": 0.4838709677419355,
+   "meanret_median": 0.2467367543524833,
+   "trades_median": 30.0
+  },
+  "s_wf": {
+   "trades": 44,
+   "mean_ret": 0.23955781287652683,
+   "median_ret": -0.11166427569435067,
+   "win_rate": 0.38636363636363635,
+   "ge2x": 0.06818181818181818,
+   "stop_loss_share": 0.5227272727272727,
+   "mean_win": 0.9549249807698542,
+   "mean_loss": -0.21085855209334609,
+   "pf": 2.8514331337153185,
+   "cagr": 0.15617776063029032,
+   "maxdd": -0.4962564750766416,
+   "open_end_share": 0.0,
+   "final_nav": 1.7023431347680829,
+   "best_trade": [
+    "KIRLOSBROS",
+    3.5653626496451603
+   ],
+   "top3_share_of_gain": 0.872638085598185,
+   "rank_in_null_pct": 0.5166666666666667,
+   "beats_null_median": true,
+   "beats_null_p75": false,
+   "ex_best_symbol": {
+    "final_nav": 1.2959141702426746,
+    "null_median": 1.838885915861916,
+    "beats_null_median": false
+   }
+  },
+  "s_comp": {
+   "trades": 37,
+   "mean_ret": 0.40529405647532896,
+   "median_ret": 0.050283483613803304,
+   "win_rate": 0.5405405405405406,
+   "ge2x": 0.08108108108108109,
+   "stop_loss_share": 0.3783783783783784,
+   "mean_win": 0.9663383849932199,
+   "mean_loss": -0.2547580947221901,
+   "pf": 4.462541963453825,
+   "cagr": 0.28806742632833604,
+   "maxdd": -0.393799808613288,
+   "open_end_share": 0.0,
+   "final_nav": 2.52948985704737,
+   "best_trade": [
+    "GVT&D",
+    6.6835825741127755
+   ],
+   "top3_share_of_gain": 0.7059243305069819,
+   "rank_in_null_pct": 0.9,
+   "beats_null_median": true,
+   "beats_null_p75": true,
+   "ex_best_symbol": {
+    "final_nav": 1.4915978291509966,
+    "null_median": 1.8573805210584078,
+    "beats_null_median": false
+   }
+  }
+ },
+ "2023-02|XC": {
+  "null": {
+   "nav_median": 1.7525370916899088,
+   "nav_p25": 1.5290769201840948,
+   "nav_p75": 2.1298298178904913,
+   "nav_p90": 2.575425967976539,
+   "ge2x_median": 0.10485347985347984,
+   "winrate_median": 0.4868329868329868,
+   "meanret_median": 0.21564797781660458,
+   "trades_median": 36.0
+  },
+  "s_wf": {
+   "trades": 50,
+   "mean_ret": 0.26793017330822344,
+   "median_ret": -0.028558178874589835,
+   "win_rate": 0.42,
+   "ge2x": 0.08,
+   "stop_loss_share": 0.54,
+   "mean_win": 0.9085013681481238,
+   "mean_loss": -0.19593172640342846,
+   "pf": 3.357701752283787,
+   "cagr": 0.2199174080165771,
+   "maxdd": -0.44024267570904696,
+   "open_end_share": 0.0,
+   "final_nav": 2.0724583681208513,
+   "best_trade": [
+    "KIRLOSBROS",
+    3.8711873308285867
+   ],
+   "top3_share_of_gain": 0.7526647314302713,
+   "rank_in_null_pct": 0.7333333333333333,
+   "beats_null_median": true,
+   "beats_null_p75": false
+  },
+  "s_comp": {
+   "trades": 45,
+   "mean_ret": 0.34086636533003123,
+   "median_ret": -0.03718043382983294,
+   "win_rate": 0.4222222222222222,
+   "ge2x": 0.08888888888888889,
+   "stop_loss_share": 0.4888888888888889,
+   "mean_win": 1.0680521186835765,
+   "mean_loss": -0.19053860827448274,
+   "pf": 4.096280707936556,
+   "cagr": 0.3191930421308695,
+   "maxdd": -0.3540792071993246,
+   "open_end_share": 0.0,
+   "final_nav": 2.7608847476611036,
+   "best_trade": [
+    "GVT&D",
+    7.020581809819477
+   ],
+   "top3_share_of_gain": 0.7320437565625815,
+   "rank_in_null_pct": 0.9666666666666667,
+   "beats_null_median": true,
+   "beats_null_p75": true
+  }
+ },
+ "2023-08|XA": {
+  "null": {
+   "nav_median": 1.3730097449144791,
+   "nav_p25": 1.1764119941487403,
+   "nav_p75": 1.5907965620558469,
+   "nav_p90": 1.9347380191256214,
+   "ge2x_median": 0.1111111111111111,
+   "winrate_median": 0.47058823529411764,
+   "meanret_median": 0.21485728418424377,
+   "trades_median": 18.0
+  },
+  "s_wf": {
+   "trades": 19,
+   "mean_ret": 1.0217997807739572,
+   "median_ret": -0.03532316821919124,
+   "win_rate": 0.47368421052631576,
+   "ge2x": 0.3684210526315789,
+   "stop_loss_share": 0.2631578947368421,
+   "mean_win": 2.425489092036921,
+   "mean_loss": -0.24152059936271,
+   "pf": 9.038318837371467,
+   "cagr": 0.4024293894402924,
+   "maxdd": -0.3346734791193716,
+   "open_end_share": 0.0,
+   "final_nav": 2.913866869488432,
+   "best_trade": [
+    "GALLANTT",
+    5.484126944272873
+   ],
+   "top3_share_of_gain": 0.692558238202938,
+   "rank_in_null_pct": 1.0,
+   "beats_null_median": true,
+   "beats_null_p75": true
+  },
+  "s_comp": {
+   "trades": 19,
+   "mean_ret": 0.11682343638084874,
+   "median_ret": -0.22070830360683802,
+   "win_rate": 0.2631578947368421,
+   "ge2x": 0.10526315789473684,
+   "stop_loss_share": 0.5263157894736842,
+   "mean_win": 1.1932407474027042,
+   "mean_loss": -0.26761131755552814,
+   "pf": 1.5924491298775298,
+   "cagr": 0.047953543570619095,
+   "maxdd": -0.4419201816659297,
+   "open_end_share": 0.0,
+   "final_nav": 1.1596473187080467,
+   "best_trade": [
+    "FORCEMOT",
+    3.9852295963260778
+   ],
+   "top3_share_of_gain": 2.5565495765424027,
+   "rank_in_null_pct": 0.21666666666666667,
+   "beats_null_median": false,
+   "beats_null_p75": false
+  }
+ },
+ "2023-08|XB": {
+  "null": {
+   "nav_median": 1.2225617743577142,
+   "nav_p25": 1.1160298339555201,
+   "nav_p75": 1.4117566508033064,
+   "nav_p90": 1.6655529007678358,
+   "ge2x_median": 0.059714795008912656,
+   "winrate_median": 0.41379310344827586,
+   "meanret_median": 0.08195481795935773,
+   "trades_median": 30.0
+  },
+  "s_wf": {
+   "trades": 35,
+   "mean_ret": 0.4901678003104486,
+   "median_ret": -0.09425280146613879,
+   "win_rate": 0.37142857142857144,
+   "ge2x": 0.17142857142857143,
+   "stop_loss_share": 0.4857142857142857,
+   "mean_win": 1.650951120345203,
+   "mean_loss": -0.1957496160737243,
+   "pf": 4.983723826518809,
+   "cagr": 0.33697777731715095,
+   "maxdd": -0.3756589364576509,
+   "open_end_share": 0.0,
+   "final_nav": 2.505140779631272,
+   "best_trade": [
+    "GALLANTT",
+    5.460774746394339
+   ],
+   "top3_share_of_gain": 0.7619766390884476,
+   "rank_in_null_pct": 1.0,
+   "beats_null_median": true,
+   "beats_null_p75": true,
+   "ex_best_symbol": {
+    "final_nav": 1.6429871787657253,
+    "null_median": 1.130716360335624,
+    "beats_null_median": true
+   }
+  },
+  "s_comp": {
+   "trades": 39,
+   "mean_ret": 0.04568823721484384,
+   "median_ret": -0.12907574992256254,
+   "win_rate": 0.38461538461538464,
+   "ge2x": 0.02564102564102564,
+   "stop_loss_share": 0.5641025641025641,
+   "mean_win": 0.4730280503471926,
+   "mean_loss": -0.22139914599287405,
+   "pf": 1.3353372712490539,
+   "cagr": 0.04475093103376615,
+   "maxdd": -0.46920004892346434,
+   "open_end_share": 0.0,
+   "final_nav": 1.148477541685403,
+   "best_trade": [
+    "WHEELS",
+    1.349811779561315
+   ],
+   "top3_share_of_gain": 1.7607265881196819,
+   "rank_in_null_pct": 0.3333333333333333,
+   "beats_null_median": false,
+   "beats_null_p75": false,
+   "ex_best_symbol": {
+    "final_nav": 0.946238033825805,
+    "null_median": 1.3588952552226958,
+    "beats_null_median": false
+   }
+  }
+ },
+ "2023-08|XC": {
+  "null": {
+   "nav_median": 1.432459078976178,
+   "nav_p25": 1.212188443331426,
+   "nav_p75": 1.6342056179130482,
+   "nav_p90": 1.7985746624071437,
+   "ge2x_median": 0.058823529411764705,
+   "winrate_median": 0.449490662139219,
+   "meanret_median": 0.1373358757655726,
+   "trades_median": 34.0
+  },
+  "s_wf": {
+   "trades": 39,
+   "mean_ret": 0.5009509057981575,
+   "median_ret": -0.019935923919346732,
+   "win_rate": 0.4358974358974359,
+   "ge2x": 0.15384615384615385,
+   "stop_loss_share": 0.5128205128205128,
+   "mean_win": 1.3945865975421121,
+   "mean_loss": -0.18958576509489855,
+   "pf": 5.6841561789267505,
+   "cagr": 0.3810254478061419,
+   "maxdd": -0.3375635364381746,
+   "open_end_share": 0.0,
+   "final_nav": 2.7755447408513003,
+   "best_trade": [
+    "GALLANTT",
+    5.019863010259166
+   ],
+   "top3_share_of_gain": 0.6442850954715225,
+   "rank_in_null_pct": 0.9833333333333333,
+   "beats_null_median": true,
+   "beats_null_p75": true
+  },
+  "s_comp": {
+   "trades": 49,
+   "mean_ret": 0.05362844217834073,
+   "median_ret": -0.1074601988279118,
+   "win_rate": 0.3469387755102041,
+   "ge2x": 0.04081632653061224,
+   "stop_loss_share": 0.5714285714285714,
+   "mean_win": 0.5189752550380837,
+   "mean_loss": -0.19358705215339772,
+   "pf": 1.4241944446807,
+   "cagr": 0.06864904546037742,
+   "maxdd": -0.46283113343889026,
+   "open_end_share": 0.0,
+   "final_nav": 1.2336241686186216,
+   "best_trade": [
+    "WHEELS",
+    1.349811779561315
+   ],
+   "top3_share_of_gain": 1.3658294892011813,
+   "rank_in_null_pct": 0.2833333333333333,
+   "beats_null_median": false,
+   "beats_null_p75": false
+  }
+ },
+ "2024-02|XA": {
+  "null": {
+   "nav_median": 1.1001118352416444,
+   "nav_p25": 0.965111915300745,
+   "nav_p75": 1.3470050177946873,
+   "nav_p90": 1.4733305347799812,
+   "ge2x_median": 0.058823529411764705,
+   "winrate_median": 0.41640866873065013,
+   "meanret_median": 0.0731664151123034,
+   "trades_median": 17.0
+  },
+  "s_wf": {
+   "trades": 19,
+   "mean_ret": 0.018737605988229326,
+   "median_ret": -0.10328450216342588,
+   "win_rate": 0.3684210526315789,
+   "ge2x": 0.05263157894736842,
+   "stop_loss_share": 0.47368421052631576,
+   "mean_win": 0.5156538491034012,
+   "mean_loss": -0.27113020249562086,
+   "pf": 1.109422985248237,
+   "cagr": -0.0023133797395397115,
+   "maxdd": -0.3984843634307613,
+   "open_end_share": 0.0,
+   "final_nav": 0.9938491759736843,
+   "best_trade": [
+    "GOKULAGRO",
+    1.7313106276157848
+   ],
+   "top3_share_of_gain": 8.260229212052401,
+   "rank_in_null_pct": 0.3,
+   "beats_null_median": false,
+   "beats_null_p75": false
+  },
+  "s_comp": {
+   "trades": 18,
+   "mean_ret": -0.14057221506477313,
+   "median_ret": -0.18231716274829496,
+   "win_rate": 0.3333333333333333,
+   "ge2x": 0.0,
+   "stop_loss_share": 0.3888888888888889,
+   "mean_win": 0.1415621158783595,
+   "mean_loss": -0.28163938053633947,
+   "pf": 0.25131804296823823,
+   "cagr": -0.09745909760175131,
+   "maxdd": -0.4938240989472722,
+   "open_end_share": 0.0,
+   "final_nav": 0.7609690134106518,
+   "best_trade": [
+    "GOKULAGRO",
+    0.3578192297630909
+   ],
+   "top3_share_of_gain": NaN,
+   "rank_in_null_pct": 0.016666666666666666,
+   "beats_null_median": false,
+   "beats_null_p75": false
+  }
+ },
+ "2024-02|XB": {
+  "null": {
+   "nav_median": 1.131684472795102,
+   "nav_p25": 0.9336963054762936,
+   "nav_p75": 1.3750224053155709,
+   "nav_p90": 1.4795693247899233,
+   "ge2x_median": 0.037037037037037035,
+   "winrate_median": 0.38675213675213677,
+   "meanret_median": 0.04960049854825417,
+   "trades_median": 28.0
+  },
+  "s_wf": {
+   "trades": 36,
+   "mean_ret": -0.00232489479711509,
+   "median_ret": -0.14459702658925394,
+   "win_rate": 0.3333333333333333,
+   "ge2x": 0.0,
+   "stop_loss_share": 0.5555555555555556,
+   "mean_win": 0.40038510463651794,
+   "mean_loss": -0.20367989451393162,
+   "pf": 0.9828783189229603,
+   "cagr": -0.0175146129101722,
+   "maxdd": -0.3708991288079443,
+   "open_end_share": 0.0,
+   "final_nav": 0.9540195528044887,
+   "best_trade": [
+    "ASHAPURMIN",
+    0.6606345095618678
+   ],
+   "top3_share_of_gain": NaN,
+   "rank_in_null_pct": 0.3,
+   "beats_null_median": false,
+   "beats_null_p75": false,
+   "ex_best_symbol": {
+    "final_nav": 0.7617889450707567,
+    "null_median": 1.040184231880874,
+    "beats_null_median": false
+   }
+  },
+  "s_comp": {
+   "trades": 29,
+   "mean_ret": 0.023505480764537363,
+   "median_ret": -0.12907574992256254,
+   "win_rate": 0.41379310344827586,
+   "ge2x": 0.034482758620689655,
+   "stop_loss_share": 0.5517241379310345,
+   "mean_win": 0.390419080874776,
+   "mean_loss": -0.23549235460739576,
+   "pf": 1.1702712807830717,
+   "cagr": 0.013561154221252592,
+   "maxdd": -0.435127102028105,
+   "open_end_share": 0.0,
+   "final_nav": 1.0365347587020717,
+   "best_trade": [
+    "WHEELS",
+    1.349811779561315
+   ],
+   "top3_share_of_gain": 4.143648650960257,
+   "rank_in_null_pct": 0.4,
+   "beats_null_median": false,
+   "beats_null_p75": false,
+   "ex_best_symbol": {
+    "final_nav": 0.9226746598903488,
+    "null_median": 1.148454565009008,
+    "beats_null_median": false
+   }
+  }
+ },
+ "2024-02|XC": {
+  "null": {
+   "nav_median": 1.11673851077847,
+   "nav_p25": 0.9309277267207772,
+   "nav_p75": 1.270659489042681,
+   "nav_p90": 1.4181981940329242,
+   "ge2x_median": 0.03225806451612903,
+   "winrate_median": 0.39051808406647115,
+   "meanret_median": 0.04577873999307578,
+   "trades_median": 33.0
+  },
+  "s_wf": {
+   "trades": 40,
+   "mean_ret": 0.02808921528565005,
+   "median_ret": -0.10338216750993601,
+   "win_rate": 0.325,
+   "ge2x": 0.0,
+   "stop_loss_share": 0.6,
+   "mean_win": 0.4326955017380951,
+   "mean_loss": -0.16672121893219388,
+   "pf": 1.2496002161066344,
+   "cagr": 0.02811168337222103,
+   "maxdd": -0.2924748936856342,
+   "open_end_share": 0.0,
+   "final_nav": 1.0766498577894075,
+   "best_trade": [
+    "ASHAPURMIN",
+    0.7948861570835655
+   ],
+   "top3_share_of_gain": 2.025700759789981,
+   "rank_in_null_pct": 0.4666666666666667,
+   "beats_null_median": false,
+   "beats_null_p75": false
+  },
+  "s_comp": {
+   "trades": 42,
+   "mean_ret": 0.03661679138530788,
+   "median_ret": -0.1275120533655179,
+   "win_rate": 0.2857142857142857,
+   "ge2x": 0.047619047619047616,
+   "stop_loss_share": 0.6190476190476191,
+   "mean_win": 0.6156767529728212,
+   "mean_loss": -0.19500719324969737,
+   "pf": 1.262880087063202,
+   "cagr": 0.05240069428130312,
+   "maxdd": -0.44877738268186773,
+   "open_end_share": 0.0,
+   "final_nav": 1.1457475586195838,
+   "best_trade": [
+    "WHEELS",
+    1.349811779561315
+   ],
+   "top3_share_of_gain": 2.302848207859315,
+   "rank_in_null_pct": 0.5666666666666667,
+   "beats_null_median": true,
+   "beats_null_p75": false
+  }
+ },
+ "verdict": {
+  "s_wf": {
+   "cells": 9,
+   "beats_median": 6,
+   "beats_p75": 4,
+   "xb_starts": 3,
+   "xb_ex_best_symbol_beats_null": 1,
+   "PASS": false
+  },
+  "s_comp": {
+   "cells": 12,
+   "beats_median": 7,
+   "beats_p75": 6,
+   "xb_starts": 4,
+   "xb_ex_best_symbol_beats_null": 1,
+   "PASS": false
+  }
+ }
+}

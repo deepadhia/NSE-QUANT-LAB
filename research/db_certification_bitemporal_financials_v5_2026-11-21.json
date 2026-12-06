@@ -1,0 +1,177 @@
+{
+  "dataset": "data\\pit\\v5\\bitemporal_financials_v5.parquet",
+  "dataset_sha256": "e0cd4a66a4d78e36570d93b947400fe8840aa08a3b98b11862f53c3e286748c9",
+  "generated": "2026-11-21",
+  "rows": 46137,
+  "strict_rows": 39258,
+  "label": "INCOMPLETE",
+  "critical_failures": [],
+  "required_failures": [
+    "R1_coverage_thresholds_met_2020_2025",
+    "R2b_exchange_results_page_comparison_done",
+    "R3_release_time_agrees_with_file_name_clock_98pct_within_10min_or_same_day",
+    "R4_all_gt50pct_moves_classified_none_needing_a_fix",
+    "R4b_panel_has_no_session_gaps_behind_large_moves",
+    "R5_sampled_rows_match_raw_bhavcopy_or_are_explained",
+    "R6_every_held_symbol_day_reconciled"
+  ],
+  "checks": [
+    {
+      "class": "CRITICAL",
+      "id": "C1_primary_key_unique",
+      "ok": true,
+      "detail": "0 duplicate (symbol, period_ending, basis, source_file_sha256)"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C2_lineage_hash_in_raw_manifest",
+      "ok": true,
+      "detail": "0 rows whose file hash is not in the raw manifest"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C3_provenance_complete",
+      "ok": true,
+      "detail": "timestamp_source / timestamp_known non-null on every row"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C4_no_release_before_period_end",
+      "ok": true,
+      "detail": "0 rows released before period end"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C5_strict_view_has_no_unproven_source",
+      "ok": true,
+      "detail": "strict view timestamp sources"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C6_strict_rows_joined_by_exact_file_hash",
+      "ok": true,
+      "detail": "strict join methods: {'FILE_SHA256': 39258}"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C7_no_fabricated_values",
+      "ok": true,
+      "detail": "0 rows with a value although the tag was absent/mismatched"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C8_no_eps_zero_placeholders",
+      "ok": true,
+      "detail": "eps==0 without a sourced EPS"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C9_strict_view_is_discrete_quarters_only",
+      "ok": true,
+      "detail": "strict period_kind: {'Q': 39258}"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C10_no_pseudo_symbols",
+      "ok": true,
+      "detail": "builder-created folder names excluded"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C11_strict_rows_have_all_core_metrics",
+      "ok": true,
+      "detail": "0 strict rows with a null core metric"
+    },
+    {
+      "class": "CRITICAL",
+      "id": "C12_basis_values_valid",
+      "ok": true,
+      "detail": "basis in {CONSOLIDATED, STANDALONE, UNKNOWN}"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R1_coverage_thresholds_met_2020_2025",
+      "ok": false,
+      "detail": "years with a limited label: {'2020': ['COVERAGE_LIMITED', 'SURVIVORSHIP_LIMITED'], '2021': ['COVERAGE_LIMITED', 'SURVIVORSHIP_LIMITED'], '2022': ['COVERAGE_LIMITED', 'SURVIVORSHIP_LIMITED'], '2023': ['COVERAGE_LIMITED', 'SURVIVORSHIP_LIMITED'], '2024': ['COVERAGE_LIMITED', 'SURVIVORSHIP_LIMITED'], '2025': ['COVERAGE_LIMITED', 'SURVIVORSHIP_LIMITED']}",
+      "evidence": {
+        "thresholds": [
+          0.95,
+          0.8
+        ]
+      }
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R2_golden_set_zero_unexplained_mismatches",
+      "ok": true,
+      "detail": "715 filings, 0 mismatches/failed extractions",
+      "evidence": {
+        "result_counts": {
+          "OK": 715
+        },
+        "exchange_page_check": "NOT PERFORMED (needs network access to NSE/BSE) - UNVERIFIED"
+      }
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R2b_exchange_results_page_comparison_done",
+      "ok": false,
+      "detail": "NOT PERFORMED (needs network access to NSE/BSE) - UNVERIFIED"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R3_release_time_agrees_with_file_name_clock_98pct_within_10min_or_same_day",
+      "ok": false,
+      "detail": "within 10 min 122/454, within 1 day 334/454"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R4_all_gt50pct_moves_classified_none_needing_a_fix",
+      "ok": false,
+      "detail": "663 moves: {'GENUINE_MOVE': 542, 'PANEL_SESSION_GAP_NO_CA_RECORD': 94, 'SUSPENSION_GAP': 23, 'ACTION_HANDLED': 3, 'UNEXPLAINED_REBASE_NO_CA_RECORD': 1}"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R4b_panel_has_no_session_gaps_behind_large_moves",
+      "ok": false,
+      "detail": "94 large moves are produced by sessions missing from the panel (raw bhavcopy shows the symbol traded); panel not rebuilt"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R5_sampled_rows_match_raw_bhavcopy_or_are_explained",
+      "ok": false,
+      "detail": "sample 4998: {'OK': 3525, 'ADJUSTED_VOLUME': 995, 'RENAMED_SYMBOL_OK': 328, 'ADJUSTED_VOLUME+RENAMED_SYMBOL': 149, 'NOT_IN_RAW': 1}; unexplained: {'NOT_IN_RAW': 1}"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R6_every_held_symbol_day_reconciled",
+      "ok": false,
+      "detail": "3756 held symbol-days: {'OK': 3599, 'RENAMED_SYMBOL_OK': 157}"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R7_canonical_panel_declared_and_hashed",
+      "ok": true,
+      "detail": "external/nse_archive/CANONICAL_PANEL.json"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R8_rebuild_is_identical",
+      "ok": true,
+      "detail": "frame equality with data/pit/v5_check/bitemporal_financials_v5.parquet; sha256 e0cd4a66a4d78e36 vs e0cd4a66a4d78e36"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R9_preflight_exit0_stored",
+      "ok": true,
+      "detail": "preflight report with no critical findings"
+    },
+    {
+      "class": "REQUIRED",
+      "id": "R10_pit_test_gates_pass",
+      "ok": true,
+      "detail": "============================= 63 passed in 38.92s ============================="
+    }
+  ],
+  "note": "Coverage/threshold values are the plan's proposals; the identity-status and 10-minute rules were approved 2026-11-20 (research/decisions_pit_v4_2026-11-20.json)."
+}

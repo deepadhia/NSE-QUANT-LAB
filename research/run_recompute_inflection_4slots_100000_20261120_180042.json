@@ -1,0 +1,123 @@
+{
+  "run": "inflection_4slots_100000_20261120_180042",
+  "hard": {
+    "cash_ledger_max_abs_diff_over_all_dates": {
+      "value": 7.275957614183426e-11,
+      "ok": true,
+      "dates_checked": 1692
+    },
+    "nav_equals_cash_plus_holdings_max_abs_diff": {
+      "value": 5.820766091346741e-11,
+      "ok": true
+    },
+    "open_position_count_mismatch_days": {
+      "value": 0,
+      "ok": true
+    },
+    "no_negative_share_balance": {
+      "ok": true
+    },
+    "per_trade_net_pnl_max_abs_diff": {
+      "value": 7.275957614183426e-12,
+      "ok": true,
+      "worst": "MINDTREE"
+    },
+    "total_trades": {
+      "recomputed": 50.0,
+      "reported": 50.0,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "total_fees": {
+      "recomputed": 4477.412700000001,
+      "reported": 4477.412899999999,
+      "abs_diff": 0.00019999999858555384,
+      "ok": true
+    },
+    "total_slippage": {
+      "recomputed": 8386.324099999802,
+      "reported": 8386.324099999802,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "ending_nav": {
+      "recomputed": 200733.22320000015,
+      "reported": 200733.22320000018,
+      "abs_diff": 2.9103830456733704e-11,
+      "ok": true
+    },
+    "net_pnl": {
+      "recomputed": 100733.22320000015,
+      "reported": 100733.22320000018,
+      "abs_diff": 2.9103830456733704e-11,
+      "ok": true
+    }
+  },
+  "soft": {
+    "cagr_calendar_pct": {
+      "recomputed": 10.775515898129019,
+      "reported": 10.775515898129019,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "max_drawdown_pct": {
+      "recomputed": -36.24496742401397,
+      "reported": -36.24496742401396,
+      "abs_diff": 1.4210854715202004e-14,
+      "matches_1e-6": true
+    },
+    "win_rate_pct": {
+      "recomputed": 28.000000000000004,
+      "reported": 28.000000000000004,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "profit_factor": {
+      "recomputed": 1.5636287459996596,
+      "reported": 1.5636287459996598,
+      "abs_diff": 2.220446049250313e-16,
+      "matches_1e-6": true
+    },
+    "sharpe_ratio": {
+      "recomputed": 0.316386020578385,
+      "reported": 0.3163860205783851,
+      "abs_diff": 1.1102230246251565e-16,
+      "matches_1e-6": true
+    }
+  },
+  "info": {
+    "realised_net_pnl_trades": 69257.54215000014,
+    "unrealised_and_open_position_pnl": 31475.681050000014,
+    "holdings_value_at_end": 153419.08000000002,
+    "top_trade": {
+      "symbol": "APARINDS",
+      "net_pnl": 71503.05059999999,
+      "share_of_realised_pnl": 1.0324225835958263
+    },
+    "realised_without_top_trade": -2245.5084499998484,
+    "profit_factor_without_top_trade": 0.9817256998658151,
+    "exit_reason_net_pnl": {
+      "INITIAL_RISK_STOP_10PCT": {
+        "count": 24,
+        "sum": -98787.0
+      },
+      "STRUCTURAL_EMA200": {
+        "count": 15,
+        "sum": 36774.0
+      },
+      "TRAILING_PEAK_STOP_22PCT": {
+        "count": 11,
+        "sum": 131271.0
+      }
+    },
+    "bootstrap_trade_return": {
+      "mean_pct": 7.554520251602935,
+      "p05_pct": -1.95308787209928,
+      "p95_pct": 19.59834079779521,
+      "prob_mean_le_0": 0.1188
+    },
+    "tax_deducted_in_this_run": false
+  },
+  "status": "PASSED",
+  "failed_hard_checks": []
+}

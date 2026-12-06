@@ -1,0 +1,269 @@
+{
+  "audit_name": "market_lab_independent_audit_2026_12",
+  "audited_at_utc": "2026-12-06T11:20:35Z",
+  "repository_url": "https://github.com/heysanjeevv/market-lab",
+  "isolated_clone_path": "external/market-lab",
+  "branch": "main",
+  "commit_sha": "ba3f771802010285f248ab634fc5044daf1974ac",
+  "commit_date": "2026-11-03 12:16:34 +0530",
+  "license": "MIT",
+  "external_sibling_repos": {
+    "tuned_in_markets": "UNAVAILABLE / UNVERIFIED (probed https://github.com/heysanjeevv/tuned-in-markets -> Repository not found)",
+    "sectordesk": "UNAVAILABLE / UNVERIFIED (probed https://github.com/heysanjeevv/sectordesk & sector-desk -> Repository not found)"
+  },
+  "file_count": 63,
+  "files": {
+    ".gitignore": {
+      "bytes": 47,
+      "sha256": "d9f8b238eb9de5c994052168e517ecc2c17fe1fa749ad7daa5bdab300f439e35"
+    },
+    "app.py": {
+      "bytes": 22796,
+      "sha256": "f580619ef8e866123f84c4bf5495b0d2f99a1e06260eea67430e070092dca3a3"
+    },
+    "docs/research-note.png": {
+      "bytes": 113737,
+      "sha256": "ea4c5cdb51bd4b67e6b23ffebbcc83caeff36bb47b84046710c70186f9020562"
+    },
+    "docs/sector-map.jpg": {
+      "bytes": 115469,
+      "sha256": "d2e086046859bbd426271b9618af246ec611a3880116c94d03fb7c5301d8d3fd"
+    },
+    "docs/smart-money.jpg": {
+      "bytes": 203635,
+      "sha256": "206972ec7f6bcbaff35ac9b6d482d9226c5fdf48ded4de96b9b49a674a21dd86"
+    },
+    "docs/swing-chart.png": {
+      "bytes": 228026,
+      "sha256": "78e11a89db53f1325025f133e088da829663994a1b358feb72d4c0aedd288fb6"
+    },
+    "install.bat": {
+      "bytes": 623,
+      "sha256": "7be0c16af7afbdca0aaa76d2ad5f7677b5840295f5e0af6ac5bbd84f3ac34c65"
+    },
+    "install.sh": {
+      "bytes": 686,
+      "sha256": "e63faa7b84033fa713f0325f5b50d8ed331fed5f93b8e5be6c9fa2d4eece7c16"
+    },
+    "lab/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "lab/__pycache__/__init__.cpython-312.pyc": {
+      "bytes": 166,
+      "sha256": "e0054e4232ad7abcf6b5febc8b2b9007f594cc67644b45ed67ff2fa5ad55c0b7"
+    },
+    "lab/__pycache__/bars.cpython-312.pyc": {
+      "bytes": 7662,
+      "sha256": "a0e5de23b9e7b4446229c25b43f80c5d443bcd8dc56f41c14ccc4a4a2520dca7"
+    },
+    "lab/__pycache__/features.cpython-312.pyc": {
+      "bytes": 23193,
+      "sha256": "6054ca77398ac94ad1ca13789b43965e5d2d16c8fbbfa90f4a5c85473ac82a43"
+    },
+    "lab/__pycache__/industries.cpython-312.pyc": {
+      "bytes": 23930,
+      "sha256": "833cffc37dedf14165bee587438205372051fa39cba646d18c1ef24d1a0349c2"
+    },
+    "lab/__pycache__/research.cpython-312.pyc": {
+      "bytes": 32841,
+      "sha256": "9580d1415781b1e6180936905b826f46512f79c43442237cb266b7fd6a9d3c3e"
+    },
+    "lab/__pycache__/swing.cpython-312.pyc": {
+      "bytes": 28439,
+      "sha256": "5e5d0636effb160ae4800395089381c9904e71a69dc143784725701f4f6bcecd"
+    },
+    "lab/__pycache__/swing_an.cpython-312.pyc": {
+      "bytes": 4980,
+      "sha256": "14e98f1aaaba2edc0f7d14a43774c1360f99a322627073f9693f5cb813607755"
+    },
+    "lab/__pycache__/swing_pf.cpython-312.pyc": {
+      "bytes": 11450,
+      "sha256": "2cf3aa8150d92f85b1d7aa45611e8060cc5caa2c3b89f104cf35ea06ec41b7d0"
+    },
+    "lab/adaptive.py": {
+      "bytes": 2029,
+      "sha256": "e8f0013182f9f6300fb88bd0efa8afee86ba36d0932d2f717e92032a6decec11"
+    },
+    "lab/analyze.py": {
+      "bytes": 2789,
+      "sha256": "900bcfae31e1517f2c5bc7ffd9c9048e992d6582ac2b6be6e78717314c919704"
+    },
+    "lab/bars.py": {
+      "bytes": 4048,
+      "sha256": "2b2d2550099049c24313f114e502c27769377adda56890dec125821c8fef9ac9"
+    },
+    "lab/engine.py": {
+      "bytes": 7676,
+      "sha256": "0fe774968c9f9d5d5a94cdbdbe6e51439d9b22f77ad4a384db697c051ea87f8d"
+    },
+    "lab/features.py": {
+      "bytes": 11433,
+      "sha256": "517d3dabddb04104f875097b61c7949e9ea4bdfeeba585709239abe54b53bbcf"
+    },
+    "lab/gaps.py": {
+      "bytes": 2103,
+      "sha256": "5e4de73be2f84e14cebf39903f0563e3ea7e63c14bd19652703247dab5bebbb6"
+    },
+    "lab/industries.py": {
+      "bytes": 22336,
+      "sha256": "3801d05e0be1c881db0e27265911c69cbc9b39d53cf3a59ad97689227ae29d49"
+    },
+    "lab/live.py": {
+      "bytes": 8979,
+      "sha256": "8135bbed848b2cf5e5a909c080e2ea255dd73dbb9cc744603e99f32af1c69c8d"
+    },
+    "lab/panel.py": {
+      "bytes": 6753,
+      "sha256": "6cf1b107333c3c6689f03a6a4d73a2157101754c8d718046bee9aa70aceca429"
+    },
+    "lab/regime.py": {
+      "bytes": 1153,
+      "sha256": "fef22eea5c7d88cf741c372b86fdd4dea89294c883ed9a9b53d64bc52265570e"
+    },
+    "lab/report.py": {
+      "bytes": 7607,
+      "sha256": "b9172ed595f8f6c524dd482a55c4e01e4cb7e23cad5be6204144ca64a3990975"
+    },
+    "lab/research.py": {
+      "bytes": 18376,
+      "sha256": "eb75bcd3a062eba5cfc4e209aab7a0b4aed9bfa68ae0339a93bce1f87037c3ad"
+    },
+    "lab/setup.py": {
+      "bytes": 1748,
+      "sha256": "fa1892d3261931225a08361edd9842a14dd21c59c53d1f7b496da9a7c7cd326b"
+    },
+    "lab/strategies.py": {
+      "bytes": 11254,
+      "sha256": "533436ace092636ef7efdd84e7d73551d178cac0583c490cafe752418c6f8af6"
+    },
+    "lab/swing.py": {
+      "bytes": 13641,
+      "sha256": "8b8637429191de1c12d51e92e61399a22cd06b94e2e2e0fa01139219ed64bdfe"
+    },
+    "lab/swing_an.py": {
+      "bytes": 1788,
+      "sha256": "0581f00690ddebe867ab39c5ce3750a5a3f7fde9c05e0f49492992fe055bde4d"
+    },
+    "lab/swing_live.py": {
+      "bytes": 14032,
+      "sha256": "b3206d9b681e6ae2dc7c966273bd888b7014e646296b9664e90bfdfa64a9ea09"
+    },
+    "lab/swing_pf.py": {
+      "bytes": 4985,
+      "sha256": "a8298897d2f547b134f8beda5750797021ddfb45f2e3c5a8d10772053bb4dfd8"
+    },
+    "LICENSE": {
+      "bytes": 1096,
+      "sha256": "2db3151d8239424c69244f72d24e14e5dc15932a15e03977af169715fef2607a"
+    },
+    "README.md": {
+      "bytes": 5398,
+      "sha256": "1c1ba2825a0a7a2da9a55ca24309042fd485db4fc687cc4c24c87c6f2f40055e"
+    },
+    "requirements.txt": {
+      "bytes": 23,
+      "sha256": "444ff3b6365b1136d52eed524f51842cd336d96f6a753bcadb5e052e65d63d43"
+    },
+    "run.bat": {
+      "bytes": 277,
+      "sha256": "82ba9d2d9bace9beed0ed1ef5090b6a54bb423da670257093b3c88dc42f4600a"
+    },
+    "run.sh": {
+      "bytes": 498,
+      "sha256": "07953653825c01372e2f529ddca8e1bafa75dce41fb7d11f793f7403a42007a2"
+    },
+    "sm/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sm/__pycache__/__init__.cpython-312.pyc": {
+      "bytes": 165,
+      "sha256": "fd96651d632dc725d72ad91856aca9e21da89e08feaa2deb7ba98d1d3fb3776e"
+    },
+    "sm/__pycache__/market.cpython-312.pyc": {
+      "bytes": 4730,
+      "sha256": "6cc9a781f43ec985cb617dc23b142631ee5c50473cd7d6d6890ed42fc7e34017"
+    },
+    "sm/__pycache__/smc.cpython-312.pyc": {
+      "bytes": 15453,
+      "sha256": "0d63a18d8b8beeb267f2bf3996df373b930ea44e0d530c66e7ed53313927eaa3"
+    },
+    "sm/__pycache__/structure.cpython-312.pyc": {
+      "bytes": 14225,
+      "sha256": "f4ef8c3a279079f0f690fbcd2c496eb552808f136e189b711382b4cece239c60"
+    },
+    "sm/feed.py": {
+      "bytes": 16648,
+      "sha256": "9c96009bffd9933eb5663923ed76a78b231f1c4df3eb8715a1653cccd8d531a5"
+    },
+    "sm/market.py": {
+      "bytes": 2161,
+      "sha256": "0fba07bc22ca72687991af9a20205dcf0e0dc662c38298c5e139c24870022c80"
+    },
+    "sm/smc.py": {
+      "bytes": 8041,
+      "sha256": "c1bd73c227039978486ae25b29bbf184ba52bf4eaf8e1bd311f5f6adebec1e50"
+    },
+    "sm/structure.py": {
+      "bytes": 7854,
+      "sha256": "a2b272f8ae02632735bfa28a74873b3498dfb622007b3a0de4e171ddaa387dd4"
+    },
+    "sx/__init__.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "sx/__pycache__/__init__.cpython-312.pyc": {
+      "bytes": 165,
+      "sha256": "d238c1babb6cae092a11e4efb2666f7429d4ea84d8218c4bd63c9239684997bb"
+    },
+    "sx/__pycache__/market.cpython-312.pyc": {
+      "bytes": 4730,
+      "sha256": "b972b91989e4bf8d784b2d27fdb6e9db9052fb5b1dcae37218cbc077909339a9"
+    },
+    "sx/__pycache__/universe.cpython-312.pyc": {
+      "bytes": 14649,
+      "sha256": "94b911fe73b354d16abc77011bda3ca8ca449d23591fbeeaf7d64cc94c13b014"
+    },
+    "sx/live.py": {
+      "bytes": 6989,
+      "sha256": "a549fdf0a382921dde14c8b6d13d8c745246269c1074295080a71d728f129e0d"
+    },
+    "sx/market.py": {
+      "bytes": 2161,
+      "sha256": "0fba07bc22ca72687991af9a20205dcf0e0dc662c38298c5e139c24870022c80"
+    },
+    "sx/news.py": {
+      "bytes": 3979,
+      "sha256": "3a9af1199f9b42f78cb2057820c02fe3c97a7f6c3006e71f11d1efcf9b83ca71"
+    },
+    "sx/smc.py": {
+      "bytes": 8041,
+      "sha256": "c1bd73c227039978486ae25b29bbf184ba52bf4eaf8e1bd311f5f6adebec1e50"
+    },
+    "sx/structure.py": {
+      "bytes": 7854,
+      "sha256": "a2b272f8ae02632735bfa28a74873b3498dfb622007b3a0de4e171ddaa387dd4"
+    },
+    "sx/universe.py": {
+      "bytes": 9619,
+      "sha256": "718a9f5aae2a061a69b3019a45a85b5a604e1bc51524da59d46940ebf28305c0"
+    },
+    "web/index.html": {
+      "bytes": 3044,
+      "sha256": "da41253ce6efab1499c2db914de6288bb6c34eb8c6230f8bf7fbf53b63dd5241"
+    },
+    "web/lab.html": {
+      "bytes": 24788,
+      "sha256": "dd96d79d90ce59e397a093a52d4f21f8064d16879f35511cf764109d43fb2a60"
+    },
+    "web/sector.html": {
+      "bytes": 103193,
+      "sha256": "9018665b764e185be04f2c40e18ac8e757f6a988a751149e771318a9d5ed5e72"
+    },
+    "web/smart.html": {
+      "bytes": 82903,
+      "sha256": "40d8ec55ea6086473ab7a48720eae450572d934b78aeaa06cb186236a3359f71"
+    }
+  }
+}

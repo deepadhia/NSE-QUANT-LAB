@@ -1,0 +1,206 @@
+{
+  "panel_sha256": "d6c0ae64e4c54429fb2a0779623d702dd90b1290464e7ea1272edc3af44df9c3",
+  "panel_rows": 8367109,
+  "seed": 20261120,
+  "A_sample_rows": 4998,
+  "A_result_counts": {
+    "OK": 3525,
+    "ADJUSTED_VOLUME": 995,
+    "RENAMED_SYMBOL_OK": 328,
+    "ADJUSTED_VOLUME+RENAMED_SYMBOL": 149,
+    "NOT_IN_RAW": 1
+  },
+  "A_explained_note": "ADJUSTED_VOLUME = panel volume equals raw volume / price_adjustment_factor (split-adjusted); RENAMED_SYMBOL_OK = same OHLC found in the raw file under the symbol the company traded as then",
+  "A_mismatch_fields": {},
+  "A_non_ok_by_year": {
+    "2020": 1
+  },
+  "E_turnover_equals_exchange_value_share": 0.9403642185311186,
+  "E_turnover_equals_close_x_volume_share": 0.4850910546327797,
+  "B_held_symbol_days": 3756,
+  "B_result_counts": {
+    "OK": 3599,
+    "RENAMED_SYMBOL_OK": 157
+  },
+  "C_dates_checked": 300,
+  "C_dates_without_raw_file": 0,
+  "C_raw_symbol_days_missing_from_panel": 66591,
+  "C_panel_symbol_days_not_in_raw": 44286,
+  "C_examples": [
+    {
+      "date": "2016-06-02",
+      "missing_from_panel": [
+        "8KMILES",
+        "AARVEEDEN",
+        "ADANITRANS",
+        "ADI",
+        "ADLABS",
+        "ADORWELD"
+      ]
+    },
+    {
+      "date": "2021-08-24",
+      "missing_from_panel": [
+        "AARVEEDEN",
+        "ABSLBANETF",
+        "ABSLNN50ET",
+        "ACRYSIL",
+        "ADANITRANS",
+        "ADORWELD"
+      ]
+    },
+    {
+      "date": "2018-12-18",
+      "missing_from_panel": [
+        "8KMILES",
+        "AARVEEDEN",
+        "ADANIGAS",
+        "ADANITRANS",
+        "ADHUNIKIND",
+        "ADLABS"
+      ]
+    },
+    {
+      "date": "2021-01-14",
+      "missing_from_panel": [
+        "8KMILES",
+        "AARVEEDEN",
+        "ABSLBANETF",
+        "ABSLNN50ET",
+        "ACRYSIL",
+        "ADANITRANS"
+      ]
+    },
+    {
+      "date": "2014-10-16",
+      "missing_from_panel": [
+        "8KMILES",
+        "A2ZMES",
+        "AARVEEDEN",
+        "ADORWELD",
+        "AEGISCHEM",
+        "AFL"
+      ]
+    },
+    {
+      "date": "2015-11-23",
+      "missing_from_panel": [
+        "8KMILES",
+        "AARVEEDEN",
+        "ADANITRANS",
+        "ADI",
+        "ADLABS",
+        "ADORWELD"
+      ]
+    },
+    {
+      "date": "2015-01-02",
+      "missing_from_panel": [
+        "8KMILES",
+        "AARVEEDEN",
+        "ADORWELD",
+        "AEGISCHEM",
+        "AFL",
+        "AGCNET"
+      ]
+    },
+    {
+      "date": "2021-05-19",
+      "missing_from_panel": [
+        "AARVEEDEN",
+        "ABSLBANETF",
+        "ABSLNN50ET",
+        "ACRYSIL",
+        "ADANITRANS",
+        "ADHUNIKIND"
+      ]
+    },
+    {
+      "date": "2019-07-15",
+      "missing_from_panel": [
+        "8KMILES",
+        "AARVEEDEN",
+        "ABSLNN50ET",
+        "ADANIGAS",
+        "ADANITRANS",
+        "ADHUNIKIND"
+      ]
+    },
+    {
+      "date": "2024-03-12",
+      "missing_from_panel": [
+        "AARVEEDEN",
+        "ABSLBANETF",
+        "ABSLLIQUID",
+        "ABSLNN50ET",
+        "ACSAL",
+        "ADORWELD"
+      ]
+    },
+    {
+      "date": "2014-12-01",
+      "missing_from_panel": [
+        "8KMILES",
+        "A2ZMES",
+        "AARVEEDEN",
+        "ADORWELD",
+        "AEGISCHEM",
+        "AFL"
+      ]
+    },
+    {
+      "date": "2013-11-21",
+      "missing_from_panel": [
+        "A2ZMES",
+        "AARVEEDEN",
+        "ADORWELD",
+        "AEGISCHEM",
+        "AFL",
+        "AGCNET"
+      ]
+    },
+    {
+      "date": "2010-04-09",
+      "missing_from_panel": [
+        "AARVEEDEN",
+        "ABSHEKINDS",
+        "ACKRUTI",
+        "ADORWELD",
+        "AEGISCHEM",
+        "AFL"
+      ]
+    },
+    {
+      "date": "2023-12-12",
+      "missing_from_panel": [
+        "AARVEEDEN",
+        "ABSLBANETF",
+        "ABSLLIQUID",
+        "ABSLNN50ET",
+        "ACSAL",
+        "ADORWELD"
+      ]
+    },
+    {
+      "date": "2010-03-18",
+      "missing_from_panel": [
+        "AARVEEDEN",
+        "ABSHEKINDS",
+        "ACKRUTI",
+        "ADORWELD",
+        "AEGISCHEM",
+        "AFL"
+      ]
+    }
+  ],
+  "D_unverified_gt50pct_moves": 663,
+  "D_classification_counts": {
+    "GENUINE_MOVE": 542,
+    "PANEL_SESSION_GAP_NO_CA_RECORD": 94,
+    "SUSPENSION_GAP": 23,
+    "ACTION_HANDLED": 3,
+    "UNEXPLAINED_REBASE_NO_CA_RECORD": 1
+  },
+  "D_action_missing_examples": [],
+  "D_data_error_examples": []
+}

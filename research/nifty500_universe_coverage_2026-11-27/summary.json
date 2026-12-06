@@ -1,0 +1,29 @@
+{
+  "status": "DESCRIPTIVE_UNIVERSE_COVERAGE_NOT_CERTIFIED_PIT",
+  "entry_period": [
+    "2024-01",
+    "2025-09"
+  ],
+  "source_rows_sha256": "5084243365f8cfc9596252371d14539bad76bb674873a4894a3ddfe0a094ee03",
+  "membership_sha256": "79a46c7cdd171ca47bc516a8f1aa1c4fc9e84b48ada428e9191ccf8017cbe0ee",
+  "panel_sha256": "24af836b906c48c925d14db6984d21bf294760f69e3870e01327ed197c0f32af",
+  "symbol_changes_sha256": "7057d05af5f70705636855e40e46da3609dd4db61e121342a1cdba410931ea90",
+  "membership_intervals_unresolved_identity": 136,
+  "entry_rows": 45805,
+  "distinct_entry_symbols": 2553,
+  "distinct_doubling_symbols": 848,
+  "first_doubling_entry_in_nifty500_stocks": 80,
+  "any_doubling_entry_in_nifty500_stocks": 84,
+  "groups": {
+    "outside_nifty500": {
+      "entry_rows": 35368,
+      "doubled_rows": 3502,
+      "doubled_row_rate": 0.09901605971499661
+    },
+    "in_nifty500": {
+      "entry_rows": 10437,
+      "doubled_rows": 295,
+      "doubled_row_rate": 0.028264827057583597
+    }
+  }
+}

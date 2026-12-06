@@ -1,0 +1,301 @@
+{
+  "definition": {
+    "price_eligible": ">= 60 EQ sessions in the year",
+    "covered": "strict-eligible filing with effective date in the year",
+    "survivor_cutoff": "2026-09-01",
+    "overall_threshold": 0.95,
+    "ended_threshold": 0.8,
+    "pit": "data/pit/v5/bitemporal_financials_v5.parquet"
+  },
+  "years": {
+    "2019": {
+      "overall": {
+        "eligible": 1545,
+        "covered": 0,
+        "share": 0.0
+      },
+      "survivor": {
+        "eligible": 1356,
+        "covered": 0,
+        "share": 0.0
+      },
+      "ended": {
+        "eligible": 189,
+        "covered": 0,
+        "share": 0.0
+      },
+      "financial": {
+        "eligible": 117,
+        "covered": 0,
+        "share": 0.0
+      },
+      "other": {
+        "eligible": 1428,
+        "covered": 0,
+        "share": 0.0
+      },
+      "ended_without_filings_UNPROBED": 189,
+      "labels": [
+        "OUTSIDE_STRICT_WINDOW"
+      ]
+    },
+    "2020": {
+      "overall": {
+        "eligible": 1568,
+        "covered": 1195,
+        "share": 0.7621
+      },
+      "survivor": {
+        "eligible": 1420,
+        "covered": 1142,
+        "share": 0.8042
+      },
+      "ended": {
+        "eligible": 148,
+        "covered": 53,
+        "share": 0.3581
+      },
+      "financial": {
+        "eligible": 123,
+        "covered": 69,
+        "share": 0.561
+      },
+      "other": {
+        "eligible": 1445,
+        "covered": 1126,
+        "share": 0.7792
+      },
+      "ended_without_filings_UNPROBED": 95,
+      "labels": [
+        "COVERAGE_LIMITED",
+        "SURVIVORSHIP_LIMITED"
+      ]
+    },
+    "2021": {
+      "overall": {
+        "eligible": 1656,
+        "covered": 1272,
+        "share": 0.7681
+      },
+      "survivor": {
+        "eligible": 1543,
+        "covered": 1221,
+        "share": 0.7913
+      },
+      "ended": {
+        "eligible": 113,
+        "covered": 51,
+        "share": 0.4513
+      },
+      "financial": {
+        "eligible": 128,
+        "covered": 70,
+        "share": 0.5469
+      },
+      "other": {
+        "eligible": 1528,
+        "covered": 1202,
+        "share": 0.7866
+      },
+      "ended_without_filings_UNPROBED": 62,
+      "labels": [
+        "COVERAGE_LIMITED",
+        "SURVIVORSHIP_LIMITED"
+      ]
+    },
+    "2022": {
+      "overall": {
+        "eligible": 1767,
+        "covered": 1523,
+        "share": 0.8619
+      },
+      "survivor": {
+        "eligible": 1682,
+        "covered": 1473,
+        "share": 0.8757
+      },
+      "ended": {
+        "eligible": 85,
+        "covered": 50,
+        "share": 0.5882
+      },
+      "financial": {
+        "eligible": 138,
+        "covered": 84,
+        "share": 0.6087
+      },
+      "other": {
+        "eligible": 1629,
+        "covered": 1439,
+        "share": 0.8834
+      },
+      "ended_without_filings_UNPROBED": 35,
+      "labels": [
+        "COVERAGE_LIMITED",
+        "SURVIVORSHIP_LIMITED"
+      ]
+    },
+    "2023": {
+      "overall": {
+        "eligible": 1843,
+        "covered": 1602,
+        "share": 0.8692
+      },
+      "survivor": {
+        "eligible": 1789,
+        "covered": 1566,
+        "share": 0.8753
+      },
+      "ended": {
+        "eligible": 54,
+        "covered": 36,
+        "share": 0.6667
+      },
+      "financial": {
+        "eligible": 143,
+        "covered": 88,
+        "share": 0.6154
+      },
+      "other": {
+        "eligible": 1700,
+        "covered": 1514,
+        "share": 0.8906
+      },
+      "ended_without_filings_UNPROBED": 18,
+      "labels": [
+        "COVERAGE_LIMITED",
+        "SURVIVORSHIP_LIMITED"
+      ]
+    },
+    "2024": {
+      "overall": {
+        "eligible": 1906,
+        "covered": 1665,
+        "share": 0.8736
+      },
+      "survivor": {
+        "eligible": 1871,
+        "covered": 1639,
+        "share": 0.876
+      },
+      "ended": {
+        "eligible": 35,
+        "covered": 26,
+        "share": 0.7429
+      },
+      "financial": {
+        "eligible": 151,
+        "covered": 95,
+        "share": 0.6291
+      },
+      "other": {
+        "eligible": 1755,
+        "covered": 1570,
+        "share": 0.8946
+      },
+      "ended_without_filings_UNPROBED": 9,
+      "labels": [
+        "COVERAGE_LIMITED",
+        "SURVIVORSHIP_LIMITED"
+      ]
+    },
+    "2025": {
+      "overall": {
+        "eligible": 2097,
+        "covered": 1798,
+        "share": 0.8574
+      },
+      "survivor": {
+        "eligible": 2078,
+        "covered": 1785,
+        "share": 0.859
+      },
+      "ended": {
+        "eligible": 19,
+        "covered": 13,
+        "share": 0.6842
+      },
+      "financial": {
+        "eligible": 161,
+        "covered": 91,
+        "share": 0.5652
+      },
+      "other": {
+        "eligible": 1936,
+        "covered": 1707,
+        "share": 0.8817
+      },
+      "ended_without_filings_UNPROBED": 6,
+      "labels": [
+        "COVERAGE_LIMITED",
+        "SURVIVORSHIP_LIMITED"
+      ]
+    },
+    "2026": {
+      "overall": {
+        "eligible": 2334,
+        "covered": 716,
+        "share": 0.3068
+      },
+      "survivor": {
+        "eligible": 2329,
+        "covered": 715,
+        "share": 0.307
+      },
+      "ended": {
+        "eligible": 5,
+        "covered": 1,
+        "share": 0.2
+      },
+      "financial": {
+        "eligible": 174,
+        "covered": 7,
+        "share": 0.0402
+      },
+      "other": {
+        "eligible": 2160,
+        "covered": 709,
+        "share": 0.3282
+      },
+      "ended_without_filings_UNPROBED": 4,
+      "labels": [
+        "COVERAGE_LIMITED",
+        "SURVIVORSHIP_LIMITED"
+      ]
+    }
+  },
+  "largest_uncovered_by_outcome": {
+    "2019": {
+      "ENDED": 189,
+      "SURVIVOR": 1356
+    },
+    "2020": {
+      "ENDED": 95,
+      "SURVIVOR": 278
+    },
+    "2021": {
+      "ENDED": 62,
+      "SURVIVOR": 322
+    },
+    "2022": {
+      "ENDED": 35,
+      "SURVIVOR": 209
+    },
+    "2023": {
+      "ENDED": 18,
+      "SURVIVOR": 223
+    },
+    "2024": {
+      "ENDED": 9,
+      "SURVIVOR": 232
+    },
+    "2025": {
+      "ENDED": 6,
+      "SURVIVOR": 293
+    },
+    "2026": {
+      "ENDED": 4,
+      "SURVIVOR": 1614
+    }
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "definition": "daily-rebalanced equal-weight of EQ stocks with raw close>=10 and 50-session median turnover>=Rs20 lakh (lagged one day); panel adjusted closes; no costs/dividends",
+  "NOT": "Nifty 50/500 TRI - none available locally",
+  "run": "inflection_4slots_100000_20261120_180042",
+  "window": [
+    "2020-01-01",
+    "2026-10-23"
+  ],
+  "avg_names_per_day": 1339.8461991750148,
+  "strategy": {
+    "cagr_pct": 10.775515898129019,
+    "max_drawdown_pct": -36.24496742401397,
+    "ann_vol_pct": 20.49811085927504,
+    "end_value_of_100": 200.73322320000014
+  },
+  "ew_unclipped": {
+    "cagr_pct": 23.745240448562033,
+    "max_drawdown_pct": -45.384525972019865,
+    "ann_vol_pct": 21.319480866416196,
+    "end_value_of_100": 426.60880303270403,
+    "strategy_beta_to_it": 0.42960258357383474,
+    "correlation": 0.4468169834548969,
+    "strategy_minus_it_cagr_pp": -12.969724550433014,
+    "by_calendar_year_within_window": {
+      "2020": {
+        "strategy_pct": 0.0,
+        "basket_pct": 28.8
+      },
+      "2021": {
+        "strategy_pct": 34.8,
+        "basket_pct": 69.8
+      },
+      "2022": {
+        "strategy_pct": -27.0,
+        "basket_pct": 5.1
+      },
+      "2023": {
+        "strategy_pct": 65.0,
+        "basket_pct": 52.8
+      },
+      "2024": {
+        "strategy_pct": 32.4,
+        "basket_pct": 30.3
+      },
+      "2025": {
+        "strategy_pct": -28.4,
+        "basket_pct": -10.5
+      },
+      "2026": {
+        "strategy_pct": 27.2,
+        "basket_pct": -2.4
+      }
+    }
+  },
+  "ew_clipped": {
+    "cagr_pct": 23.27740548293511,
+    "max_drawdown_pct": -45.35228339209109,
+    "ann_vol_pct": 21.312624465151124,
+    "end_value_of_100": 415.7467144548173,
+    "strategy_beta_to_it": 0.429733221956036,
+    "correlation": 0.4468091153680273,
+    "strategy_minus_it_cagr_pp": -12.50188958480609,
+    "by_calendar_year_within_window": {
+      "2020": {
+        "strategy_pct": 0.0,
+        "basket_pct": 29.0
+      },
+      "2021": {
+        "strategy_pct": 34.8,
+        "basket_pct": 69.3
+      },
+      "2022": {
+        "strategy_pct": -27.0,
+        "basket_pct": 4.7
+      },
+      "2023": {
+        "strategy_pct": 65.0,
+        "basket_pct": 52.0
+      },
+      "2024": {
+        "strategy_pct": 32.4,
+        "basket_pct": 29.2
+      },
+      "2025": {
+        "strategy_pct": -28.4,
+        "basket_pct": -11.1
+      },
+      "2026": {
+        "strategy_pct": 27.2,
+        "basket_pct": -2.4
+      }
+    }
+  },
+  "median": {
+    "cagr_pct": -39.48304725218029,
+    "max_drawdown_pct": -96.81892829829657,
+    "ann_vol_pct": 19.859007873168075,
+    "end_value_of_100": 3.2718488325464223,
+    "strategy_beta_to_it": 0.4538951169704115,
+    "correlation": 0.43974328968122034,
+    "strategy_minus_it_cagr_pp": 50.258563150309314,
+    "by_calendar_year_within_window": {
+      "2020": {
+        "strategy_pct": 0.0,
+        "basket_pct": -45.0
+      },
+      "2021": {
+        "strategy_pct": 34.8,
+        "basket_pct": -37.1
+      },
+      "2022": {
+        "strategy_pct": -27.0,
+        "basket_pct": -44.4
+      },
+      "2023": {
+        "strategy_pct": 65.0,
+        "basket_pct": -21.4
+      },
+      "2024": {
+        "strategy_pct": 32.4,
+        "basket_pct": -40.1
+      },
+      "2025": {
+        "strategy_pct": -28.4,
+        "basket_pct": -44.1
+      },
+      "2026": {
+        "strategy_pct": 27.2,
+        "basket_pct": -37.8
+      }
+    }
+  }
+}

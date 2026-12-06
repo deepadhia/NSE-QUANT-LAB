@@ -1,0 +1,265 @@
+{
+  "v3_rows": 46239,
+  "v4_rows": 46137,
+  "v3_rows_traced_to_a_raw_file": 46239,
+  "v3_rows_without_v4_row_for_same_file": 77,
+  "zero_revenue_v3_rows": 3631,
+  "zero_revenue_before_after": [
+    {
+      "bucket": "known_basis",
+      "after": "no_v4_row",
+      "n": 7
+    },
+    {
+      "bucket": "known_basis",
+      "after": "v4_null_TAG_ABSENT",
+      "n": 864
+    },
+    {
+      "bucket": "known_basis",
+      "after": "v4_sourced_zero_stated",
+      "n": 327
+    },
+    {
+      "bucket": "shell_basis_UNKNOWN",
+      "after": "v4_null_TAG_ABSENT",
+      "n": 69
+    },
+    {
+      "bucket": "shell_basis_UNKNOWN",
+      "after": "v4_sourced_positive",
+      "n": 2354
+    },
+    {
+      "bucket": "shell_basis_UNKNOWN",
+      "after": "v4_sourced_zero_stated",
+      "n": 10
+    }
+  ],
+  "nonzero_v3_rows_revenue_from_ops_changed_in_v4": 0,
+  "nonzero_v3_rows_pbt_changed_in_v4": 0,
+  "nonzero_v3_rows_pat_changed_in_v4": 66,
+  "nonzero_v3_rows_ebitda_changed_in_v4": 0,
+  "pat_v3_zero_now_null": 66,
+  "pat_value_changed_both_present": 0,
+  "nonzero_v3_rows_period_changed": 0,
+  "nonzero_v3_rows_basis_changed": 0,
+  "nonzero_v3_rows_basis_became_known_from_UNKNOWN": 0,
+  "revenue_changed_examples": [],
+  "D1_files_proven_in_both": 41360,
+  "D1_files_where_v3_stamp_differs_from_exact_hash_stamp": 1165,
+  "D1_v3_stamped_EARLIER_than_truth_lookahead": 558,
+  "D1_v3_stamped_later_than_truth": 607,
+  "D1_effective_date_changed_among_those": 654,
+  "D1_examples_v3_earlier": [
+    {
+      "symbol": "AAATECH",
+      "period_ending": "2022-12-31",
+      "basis": "STANDALONE",
+      "timestamp_known": "2023-02-06T11:57:27+05:30",
+      "timestamp_known_v4": "2023-02-07T16:55:36+05:30",
+      "delta_h": -28.969166666666666
+    },
+    {
+      "symbol": "AARTECH",
+      "period_ending": "2023-06-30",
+      "basis": "CONSOLIDATED",
+      "timestamp_known": "2023-08-14T16:33:25.487000+05:30",
+      "timestamp_known_v4": "2023-08-14T16:42:43+05:30",
+      "delta_h": -0.15486472222222222
+    },
+    {
+      "symbol": "AARTECH",
+      "period_ending": "2024-09-30",
+      "basis": "CONSOLIDATED",
+      "timestamp_known": "2024-11-14T17:46:57.307000+05:30",
+      "timestamp_known_v4": "2024-11-14T17:54:18+05:30",
+      "delta_h": -0.12241472222222222
+    },
+    {
+      "symbol": "AARTECH",
+      "period_ending": "2024-12-31",
+      "basis": "CONSOLIDATED",
+      "timestamp_known": "2025-02-12T16:44:17.280000+05:30",
+      "timestamp_known_v4": "2025-02-12T16:52:28+05:30",
+      "delta_h": -0.1363111111111111
+    },
+    {
+      "symbol": "ACCELYA",
+      "period_ending": "2023-06-30",
+      "basis": "CONSOLIDATED",
+      "timestamp_known": "2023-07-27T20:35:15+05:30",
+      "timestamp_known_v4": "2023-07-27T20:38:29+05:30",
+      "delta_h": -0.05388888888888889
+    },
+    {
+      "symbol": "ACI",
+      "period_ending": "2022-12-31",
+      "basis": "CONSOLIDATED",
+      "timestamp_known": "2023-02-10T19:50:29+05:30",
+      "timestamp_known_v4": "2023-02-16T11:59:39+05:30",
+      "delta_h": -136.15277777777777
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "period_ending": "2022-12-31",
+      "basis": "CONSOLIDATED",
+      "timestamp_known": "2023-02-08T19:03:55+05:30",
+      "timestamp_known_v4": "2023-02-09T10:46:54+05:30",
+      "delta_h": -15.716388888888888
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "period_ending": "2023-06-30",
+      "basis": "CONSOLIDATED",
+      "timestamp_known": "2023-08-04T11:37:25.770000+05:30",
+      "timestamp_known_v4": "2023-08-04T12:16:43+05:30",
+      "delta_h": -0.6547861111111111
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "period_ending": "2024-09-30",
+      "basis": "CONSOLIDATED",
+      "timestamp_known": "2024-10-28T18:56:15+05:30",
+      "timestamp_known_v4": "2024-10-29T15:20:06+05:30",
+      "delta_h": -20.3975
+    },
+    {
+      "symbol": "ADANIPOWER",
+      "period_ending": "2024-12-31",
+      "basis": "CONSOLIDATED",
+      "timestamp_known": "2025-01-29T15:32:35.293000+05:30",
+      "timestamp_known_v4": "2025-01-29T17:33:56+05:30",
+      "delta_h": -2.022418611111111
+    }
+  ],
+  "v3_proven_but_v4_unproven": 2881,
+  "v3_unproven_but_v4_proven": 25,
+  "v3_proven_but_v4_unproven_by_join_method": {
+    "NO_DUCKDB_MATCH": 2712,
+    "CONFLICT_OBSERVATIONS_DISAGREE": 168,
+    "FILE_SHA256_CONFLICT": 1
+  },
+  "strict_eligible_by_period_year_v3": {
+    "2018": {
+      "strict": 0,
+      "rows": 9,
+      "share": 0.0
+    },
+    "2019": {
+      "strict": 1349,
+      "rows": 1633,
+      "share": 0.8261
+    },
+    "2020": {
+      "strict": 5361,
+      "rows": 6469,
+      "share": 0.8287
+    },
+    "2021": {
+      "strict": 5672,
+      "rows": 6969,
+      "share": 0.8139
+    },
+    "2022": {
+      "strict": 6564,
+      "rows": 7259,
+      "share": 0.9043
+    },
+    "2023": {
+      "strict": 7288,
+      "rows": 7591,
+      "share": 0.9601
+    },
+    "2024": {
+      "strict": 7896,
+      "rows": 8343,
+      "share": 0.9464
+    },
+    "2025": {
+      "strict": 5266,
+      "rows": 5534,
+      "share": 0.9516
+    },
+    "2026": {
+      "strict": 2110,
+      "rows": 2432,
+      "share": 0.8676
+    }
+  },
+  "strict_eligible_by_period_year_v4": {
+    "2018": {
+      "strict": 0,
+      "rows": 9,
+      "share": 0.0
+    },
+    "2019": {
+      "strict": 1340,
+      "rows": 1632,
+      "share": 0.8211
+    },
+    "2020": {
+      "strict": 5225,
+      "rows": 6470,
+      "share": 0.8076
+    },
+    "2021": {
+      "strict": 5565,
+      "rows": 6966,
+      "share": 0.7989
+    },
+    "2022": {
+      "strict": 6245,
+      "rows": 7262,
+      "share": 0.86
+    },
+    "2023": {
+      "strict": 6828,
+      "rows": 7583,
+      "share": 0.9004
+    },
+    "2024": {
+      "strict": 6900,
+      "rows": 8310,
+      "share": 0.8303
+    },
+    "2025": {
+      "strict": 5137,
+      "rows": 5497,
+      "share": 0.9345
+    },
+    "2026": {
+      "strict": 2019,
+      "rows": 2408,
+      "share": 0.8385
+    }
+  },
+  "v3_strict_rows": 41506,
+  "v4_strict_rows": 39259,
+  "v4_period_kind": {
+    "Q": 46083,
+    "FY": 27,
+    "H1": 17,
+    "NONE": 10
+  },
+  "v4_non_Q_rows_not_quarantined": 0,
+  "v4_quarantine_reasons": {
+    "Core metric not sourced: revenue_from_ops,pbt,pat": 931,
+    "Scale outlier: ratio # to prior #Q median (#)": 850,
+    "Non-positive revenue from operations (#)": 366,
+    "Core metric not sourced: pat": 37,
+    "Not a discrete quarter (period_kind=FY)": 27,
+    "Not a discrete quarter (period_kind=H#)": 17,
+    "Core metric not sourced: revenue_from_ops,pat": 2
+  },
+  "v4_zero_revenue_rows": 334,
+  "v4_null_revenue_rows": 933,
+  "v4_duplicate_pk_rows": 0,
+  "v4_symbols_pseudo": [],
+  "v4_join_method": {
+    "FILE_SHA256": 41360,
+    "NO_DUCKDB_MATCH": 4608,
+    "CONFLICT_OBSERVATIONS_DISAGREE": 168,
+    "FILE_SHA256_CONFLICT": 1
+  }
+}

@@ -1,0 +1,121 @@
+method,rank,sym,industry,mcap_cr,adt50m_cr,close,ret_1m,ret_3m,ret_6m,dist_hi252_pct,tm_eligible,tm_rank,in_n500,sectordesk_rs
+A_LearningLab_TrendMomentumPIT_Top20,1,CUPID,Fast Moving Consumer Goods,59218.9,509.52,439.9,30.73,56.72,230.53,-0.14,True,1.0,True,99
+A_LearningLab_TrendMomentumPIT_Top20,2,SHREEJISPG,,15102.5,69.21,929.7,6.72,44.5,103.26,-1.61,True,2.0,False,98
+A_LearningLab_TrendMomentumPIT_Top20,3,SBC,,3380.9,86.79,71.06,5.81,65.99,89.49,-3.32,True,3.0,False,98
+A_LearningLab_TrendMomentumPIT_Top20,4,TFCILTD,,8083.6,171.0,174.6,8.52,19.47,130.98,-0.73,True,4.0,False,98
+A_LearningLab_TrendMomentumPIT_Top20,5,LAURUSLABS,Pharmaceuticals,140048.9,375.5,2592.0,11.54,39.06,81.61,-0.3,True,5.0,True,97
+A_LearningLab_TrendMomentumPIT_Top20,6,GCSL,,2174.3,22.18,869.55,10.84,52.06,110.93,-0.31,True,6.0,False,98
+A_LearningLab_TrendMomentumPIT_Top20,7,RATNAVEER,,4036.9,138.79,480.05,26.16,67.76,181.52,-0.61,True,7.0,False,99
+A_LearningLab_TrendMomentumPIT_Top20,8,SANSERA,Automobile and Auto Components,31873.1,91.81,5100.1,15.11,33.84,74.31,-0.93,True,8.0,True,97
+A_LearningLab_TrendMomentumPIT_Top20,9,DIVISLAB,Pharmaceuticals,340888.2,626.74,12841.0,27.93,39.27,94.66,-0.66,True,9.0,True,98
+A_LearningLab_TrendMomentumPIT_Top20,10,SETL,,8288.9,20.56,413.45,-0.99,10.27,200.93,-11.68,True,10.0,False,99
+A_LearningLab_TrendMomentumPIT_Top20,11,RUBICON,Healthcare,32727.1,27.9,1980.2,15.34,8.28,52.53,-0.34,True,11.0,True,93
+A_LearningLab_TrendMomentumPIT_Top20,12,ANANDRATHI,Financial Products Distributor,40447.7,59.3,2436.0,6.1,10.81,39.15,-1.71,True,12.0,True,88
+A_LearningLab_TrendMomentumPIT_Top20,13,RAYMOND,,8670.7,83.81,1298.5,12.9,94.6,148.87,-3.79,True,13.0,False,99
+A_LearningLab_TrendMomentumPIT_Top20,14,MBAPL,,8543.2,14.7,194.99,4.11,22.58,75.46,-6.7,True,14.0,False,96
+A_LearningLab_TrendMomentumPIT_Top20,15,ATHERENERG,2/3 Wheelers,77351.7,419.87,1947.0,5.82,15.47,97.03,-3.69,True,15.0,True,96
+A_LearningLab_TrendMomentumPIT_Top20,16,MACPOWER,,2506.0,11.06,2505.0,13.66,32.99,163.8,-2.96,True,16.0,False,99
+A_LearningLab_TrendMomentumPIT_Top20,17,KRISHANA,,7577.0,20.11,245.1,2.0,30.33,79.02,-4.49,True,17.0,False,96
+A_LearningLab_TrendMomentumPIT_Top20,18,SAILIFE,Pharmaceuticals,39562.4,82.61,1864.8,20.61,17.5,60.86,-4.6,True,18.0,True,96
+A_LearningLab_TrendMomentumPIT_Top20,19,SONACOMS,Auto Components & Equipments,59989.0,173.12,958.5,7.25,22.47,59.44,-1.08,True,19.0,True,93
+A_LearningLab_TrendMomentumPIT_Top20,20,WELSPUNLIV,Other Textile Products,26774.7,89.67,283.9,7.31,41.94,96.77,-3.4,True,20.0,True,98
+B_MarketLab_Uptrend_RS63_Top20,1,CUPID,Fast Moving Consumer Goods,59218.9,509.52,439.9,30.73,56.72,230.53,-0.14,True,1.0,True,99
+B_MarketLab_Uptrend_RS63_Top20,2,IGIL,Diversified Commercial Services,21692.3,32.83,500.15,24.42,52.86,38.16,-0.65,True,77.0,True,96
+B_MarketLab_Uptrend_RS63_Top20,3,ABDL,Fast Moving Consumer Goods,24530.6,50.99,876.1,25.61,44.95,53.2,-4.43,True,86.0,True,97
+B_MarketLab_Uptrend_RS63_Top20,4,WELSPUNLIV,Other Textile Products,26774.7,89.67,283.9,7.31,41.94,96.77,-3.4,True,20.0,True,98
+B_MarketLab_Uptrend_RS63_Top20,5,SUNTV,TV Broadcasting & Software Production,25536.7,41.14,648.0,7.7,40.69,26.59,-9.22,True,167.0,True,92
+B_MarketLab_Uptrend_RS63_Top20,6,ANGELONE,Stockbroking & Allied,35648.5,197.15,389.45,24.78,39.46,15.32,-1.89,True,130.0,True,94
+B_MarketLab_Uptrend_RS63_Top20,7,DIVISLAB,Pharmaceuticals,340888.2,626.74,12841.0,27.93,39.27,94.66,-0.66,True,9.0,True,98
+B_MarketLab_Uptrend_RS63_Top20,8,LAURUSLABS,Pharmaceuticals,140048.9,375.5,2592.0,11.54,39.06,81.61,-0.3,True,5.0,True,97
+B_MarketLab_Uptrend_RS63_Top20,9,PVRINOX,Film Production Distribution & Exhibition,16132.5,104.33,1681.0,6.57,38.93,72.17,-3.78,True,35.0,True,96
+B_MarketLab_Uptrend_RS63_Top20,10,SANSERA,Automobile and Auto Components,31873.1,91.81,5100.1,15.11,33.84,74.31,-0.93,True,8.0,True,97
+B_MarketLab_Uptrend_RS63_Top20,11,ACUTAAS,Healthcare,34221.3,142.6,4179.9,10.66,33.33,32.08,-1.63,True,37.0,True,92
+B_MarketLab_Uptrend_RS63_Top20,12,BSE,Exchange and Data Platform,167382.0,1349.65,4121.4,14.44,30.09,2.18,-7.32,True,149.0,True,85
+B_MarketLab_Uptrend_RS63_Top20,13,GESHIP,Shipping,22524.1,94.07,1683.7,7.12,28.96,12.85,-6.36,True,102.0,True,87
+B_MarketLab_Uptrend_RS63_Top20,14,PNB,Public Sector Bank,171359.8,270.51,149.1,21.79,27.44,41.1,-4.72,True,88.0,True,95
+B_MarketLab_Uptrend_RS63_Top20,15,GROWW,Financial Services,149535.1,496.13,241.09,16.34,26.97,26.78,-0.53,True,90.0,True,92
+B_MarketLab_Uptrend_RS63_Top20,16,WOCKPHARMA,Pharmaceuticals,38986.7,145.26,2403.3,26.56,26.2,15.94,-2.5,True,79.0,True,93
+B_MarketLab_Uptrend_RS63_Top20,17,BBOX,Information Technology,16365.8,63.72,909.95,12.66,25.48,-15.6,-17.5,True,171.0,True,78
+B_MarketLab_Uptrend_RS63_Top20,18,NAVINFLUOR,Specialty Chemicals,54919.7,146.55,10699.0,21.79,25.24,50.89,-1.93,True,36.0,True,96
+B_MarketLab_Uptrend_RS63_Top20,19,ITCHOTELS,Hotels & Resorts,41541.1,55.33,198.64,14.63,25.22,27.88,-6.3,True,185.0,True,92
+B_MarketLab_Uptrend_RS63_Top20,20,MCX,Exchange and Data Platform,104663.8,692.74,4112.3,24.05,25.15,42.12,-0.19,True,38.0,True,94
+C1_SectorDesk_Comparable10Cr_RS_Top20,1,RAYMOND,,8670.7,83.81,1298.5,12.9,94.6,148.87,-3.79,True,13.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,2,AHCL,,1490.4,12.1,28.14,5.55,80.85,99.15,-24.44,True,65.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,3,GREAVESCOT,,7987.9,44.51,345.15,67.65,77.73,88.64,-5.75,True,60.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,4,RATNAVEER,,4036.9,138.79,480.05,26.16,67.76,181.52,-0.61,True,7.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,5,ARIS,,1654.7,22.18,202.25,37.23,57.63,75.87,-3.69,True,82.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,6,CUPID,Fast Moving Consumer Goods,59218.9,509.52,439.9,30.73,56.72,230.53,-0.14,True,1.0,True,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,7,FILATEX,,4997.5,25.62,112.2,22.41,53.05,132.59,-8.8,True,27.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,8,ICIL,,13507.3,21.16,681.5,29.72,52.41,104.59,-0.51,True,32.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,9,SYNCOMF,,2806.8,33.2,29.95,45.67,40.02,105.56,-0.96,True,51.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,10,MACPOWER,,2506.0,11.06,2505.0,13.66,32.99,163.8,-2.96,True,16.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,11,SETL,,8288.9,20.56,413.45,-0.99,10.27,200.93,-11.68,True,10.0,False,99
+C1_SectorDesk_Comparable10Cr_RS_Top20,12,SBC,,3380.9,86.79,71.06,5.81,65.99,89.49,-3.32,True,3.0,False,98
+C1_SectorDesk_Comparable10Cr_RS_Top20,13,STLNETWORK,,2253.3,33.2,46.06,24.42,64.44,55.56,-18.48,False,,False,98
+C1_SectorDesk_Comparable10Cr_RS_Top20,14,GCSL,,2174.3,22.18,869.55,10.84,52.06,110.93,-0.31,True,6.0,False,98
+C1_SectorDesk_Comparable10Cr_RS_Top20,15,SHREEJISPG,,15102.5,69.21,929.7,6.72,44.5,103.26,-1.61,True,2.0,False,98
+C1_SectorDesk_Comparable10Cr_RS_Top20,16,WELSPUNLIV,Other Textile Products,26774.7,89.67,283.9,7.31,41.94,96.77,-3.4,True,20.0,True,98
+C1_SectorDesk_Comparable10Cr_RS_Top20,17,STYLEBAAZA,,4391.0,47.8,555.35,47.6,40.43,64.72,-1.71,True,54.0,False,98
+C1_SectorDesk_Comparable10Cr_RS_Top20,18,DIVISLAB,Pharmaceuticals,340888.2,626.74,12841.0,27.93,39.27,94.66,-0.66,True,9.0,True,98
+C1_SectorDesk_Comparable10Cr_RS_Top20,19,SUDEEPPHRM,,16598.9,20.88,1479.0,32.44,19.85,94.96,-1.79,True,33.0,False,98
+C1_SectorDesk_Comparable10Cr_RS_Top20,20,TFCILTD,,8083.6,171.0,174.6,8.52,19.47,130.98,-0.73,True,4.0,False,98
+C2_SectorDesk_Native_PlanAndTop_Top20,1,FILATEX,,4997.5,25.62,112.2,22.41,53.05,132.59,-8.8,True,27.0,False,99
+C2_SectorDesk_Native_PlanAndTop_Top20,2,WELSPUNLIV,Other Textile Products,26774.7,89.67,283.9,7.31,41.94,96.77,-3.4,True,20.0,True,98
+C2_SectorDesk_Native_PlanAndTop_Top20,3,APLLTD,Pharmaceuticals,20305.0,22.25,1033.2,13.95,24.95,40.09,-3.89,True,120.0,False,95
+C2_SectorDesk_Native_PlanAndTop_Top20,4,LAURUSLABS,Pharmaceuticals,140048.9,375.5,2592.0,11.54,39.06,81.61,-0.3,True,5.0,True,97
+C2_SectorDesk_Native_PlanAndTop_Top20,5,NEOGEN,,8817.5,36.98,2910.9,28.03,36.25,54.6,-4.25,True,25.0,False,97
+C2_SectorDesk_Native_PlanAndTop_Top20,6,GREAVESCOT,,7987.9,44.51,345.15,67.65,77.73,88.64,-5.75,True,60.0,False,99
+C2_SectorDesk_Native_PlanAndTop_Top20,7,RAYMOND,,8670.7,83.81,1298.5,12.9,94.6,148.87,-3.79,True,13.0,False,99
+C2_SectorDesk_Native_PlanAndTop_Top20,8,GMMPFAUDLR,,6491.8,24.41,1439.4,9.03,34.52,84.14,-6.14,True,98.0,False,97
+C2_SectorDesk_Native_PlanAndTop_Top20,9,MACPOWER,,2506.0,11.06,2505.0,13.66,32.99,163.8,-2.96,True,16.0,False,99
+C2_SectorDesk_Native_PlanAndTop_Top20,10,JYOTISTRUC,,1396.6,7.07,11.71,19.61,19.61,-14.59,-19.07,False,,False,81
+C2_SectorDesk_Native_PlanAndTop_Top20,11,INOXINDIA,Other Industrial Products,20776.7,31.2,2310.2,19.29,10.04,53.5,-2.58,True,63.0,True,94
+C2_SectorDesk_Native_PlanAndTop_Top20,12,ICIL,,13507.3,21.16,681.5,29.72,52.41,104.59,-0.51,True,32.0,False,99
+C2_SectorDesk_Native_PlanAndTop_Top20,13,SPORTKING,,3289.9,7.31,259.1,35.95,14.78,43.73,-4.95,False,,False,95
+C2_SectorDesk_Native_PlanAndTop_Top20,14,DIVISLAB,Pharmaceuticals,340888.2,626.74,12841.0,27.93,39.27,94.66,-0.66,True,9.0,True,98
+C2_SectorDesk_Native_PlanAndTop_Top20,15,KOPRAN,,1451.0,11.53,301.35,20.81,37.72,63.71,-1.18,True,39.0,False,97
+C2_SectorDesk_Native_PlanAndTop_Top20,16,SYMBIOTEC,,9863.3,,,,,,,False,,,94
+C2_SectorDesk_Native_PlanAndTop_Top20,17,WOCKPHARMA,Pharmaceuticals,38986.7,145.26,2403.3,26.56,26.2,15.94,-2.5,True,79.0,True,93
+C2_SectorDesk_Native_PlanAndTop_Top20,18,SIGMAADV,,20148.6,,,,,,,False,,,99
+C2_SectorDesk_Native_PlanAndTop_Top20,19,UNIMECH,,9610.3,28.86,1902.7,7.38,31.05,73.78,-6.07,True,50.0,False,97
+C2_SectorDesk_Native_PlanAndTop_Top20,20,IDEAFORGE,,4484.4,18.18,892.95,25.19,16.01,-0.78,-10.01,True,114.0,False,90
+D1_TunedInMarkets_N500_RSRating_Top20,1,CUPID,Fast Moving Consumer Goods,59218.9,509.52,439.9,30.73,56.72,230.53,-0.14,True,1.0,True,99
+D1_TunedInMarkets_N500_RSRating_Top20,2,ATHERENERG,2/3 Wheelers,77351.7,419.87,1947.0,5.82,15.47,97.03,-3.69,True,15.0,True,96
+D1_TunedInMarkets_N500_RSRating_Top20,3,SANSERA,Automobile and Auto Components,31873.1,91.81,5100.1,15.11,33.84,74.31,-0.93,True,8.0,True,97
+D1_TunedInMarkets_N500_RSRating_Top20,4,LAURUSLABS,Pharmaceuticals,140048.9,375.5,2592.0,11.54,39.06,81.61,-0.3,True,5.0,True,97
+D1_TunedInMarkets_N500_RSRating_Top20,5,RUBICON,Healthcare,32727.1,27.9,1980.2,15.34,8.28,52.53,-0.34,True,11.0,True,93
+D1_TunedInMarkets_N500_RSRating_Top20,6,WELCORP,Iron & Steel Products,61622.3,279.03,2335.0,-2.71,-7.47,66.46,-19.48,False,,True,88
+D1_TunedInMarkets_N500_RSRating_Top20,7,WELSPUNLIV,Other Textile Products,26774.7,89.67,283.9,7.31,41.94,96.77,-3.4,True,20.0,True,98
+D1_TunedInMarkets_N500_RSRating_Top20,8,CPPLUS,Capital Goods,51524.7,84.06,4194.0,4.86,12.7,18.55,-9.22,True,22.0,True,85
+D1_TunedInMarkets_N500_RSRating_Top20,9,DIVISLAB,Pharmaceuticals,340888.2,626.74,12841.0,27.93,39.27,94.66,-0.66,True,9.0,True,98
+D1_TunedInMarkets_N500_RSRating_Top20,10,ACUTAAS,Healthcare,34221.3,142.6,4179.9,10.66,33.33,32.08,-1.63,True,37.0,True,92
+D1_TunedInMarkets_N500_RSRating_Top20,11,SAILIFE,Pharmaceuticals,39562.4,82.61,1864.8,20.61,17.5,60.86,-4.6,True,18.0,True,96
+D1_TunedInMarkets_N500_RSRating_Top20,12,AETHER,Chemicals,24919.3,46.8,1871.8,21.49,13.69,63.73,-3.79,True,26.0,True,95
+D1_TunedInMarkets_N500_RSRating_Top20,13,AEGISLOG,Trading - Gas,53151.6,116.44,1399.5,14.25,12.7,85.17,-8.45,True,62.0,True,97
+D1_TunedInMarkets_N500_RSRating_Top20,14,GLAND,Pharmaceuticals,56534.0,92.31,3438.4,8.84,19.87,54.92,-2.7,True,21.0,True,93
+D1_TunedInMarkets_N500_RSRating_Top20,15,INOXINDIA,Other Industrial Products,20776.7,31.2,2310.2,19.29,10.04,53.5,-2.58,True,63.0,True,94
+D1_TunedInMarkets_N500_RSRating_Top20,16,PVRINOX,Film Production Distribution & Exhibition,16132.5,104.33,1681.0,6.57,38.93,72.17,-3.78,True,35.0,True,96
+D1_TunedInMarkets_N500_RSRating_Top20,17,SONACOMS,Auto Components & Equipments,59989.0,173.12,958.5,7.25,22.47,59.44,-1.08,True,19.0,True,93
+D1_TunedInMarkets_N500_RSRating_Top20,18,MCX,Exchange and Data Platform,104663.8,692.74,4112.3,24.05,25.15,42.12,-0.19,True,38.0,True,94
+D1_TunedInMarkets_N500_RSRating_Top20,19,MTARTECH,Capital Goods,21531.7,121.98,7019.0,16.28,2.14,-9.5,-19.45,True,70.0,True,64
+D1_TunedInMarkets_N500_RSRating_Top20,20,ABDL,Fast Moving Consumer Goods,24530.6,50.99,876.1,25.61,44.95,53.2,-4.43,True,86.0,True,97
+D2_TunedInMarkets_N500_Minervini8_Top20,1,CUPID,Fast Moving Consumer Goods,59218.9,509.52,439.9,30.73,56.72,230.53,-0.14,True,1.0,True,99
+D2_TunedInMarkets_N500_Minervini8_Top20,2,ATHERENERG,2/3 Wheelers,77351.7,419.87,1947.0,5.82,15.47,97.03,-3.69,True,15.0,True,96
+D2_TunedInMarkets_N500_Minervini8_Top20,3,SANSERA,Automobile and Auto Components,31873.1,91.81,5100.1,15.11,33.84,74.31,-0.93,True,8.0,True,97
+D2_TunedInMarkets_N500_Minervini8_Top20,4,LAURUSLABS,Pharmaceuticals,140048.9,375.5,2592.0,11.54,39.06,81.61,-0.3,True,5.0,True,97
+D2_TunedInMarkets_N500_Minervini8_Top20,5,RUBICON,Healthcare,32727.1,27.9,1980.2,15.34,8.28,52.53,-0.34,True,11.0,True,93
+D2_TunedInMarkets_N500_Minervini8_Top20,6,WELSPUNLIV,Other Textile Products,26774.7,89.67,283.9,7.31,41.94,96.77,-3.4,True,20.0,True,98
+D2_TunedInMarkets_N500_Minervini8_Top20,7,CPPLUS,Capital Goods,51524.7,84.06,4194.0,4.86,12.7,18.55,-9.22,True,22.0,True,85
+D2_TunedInMarkets_N500_Minervini8_Top20,8,DIVISLAB,Pharmaceuticals,340888.2,626.74,12841.0,27.93,39.27,94.66,-0.66,True,9.0,True,98
+D2_TunedInMarkets_N500_Minervini8_Top20,9,ACUTAAS,Healthcare,34221.3,142.6,4179.9,10.66,33.33,32.08,-1.63,True,37.0,True,92
+D2_TunedInMarkets_N500_Minervini8_Top20,10,SAILIFE,Pharmaceuticals,39562.4,82.61,1864.8,20.61,17.5,60.86,-4.6,True,18.0,True,96
+D2_TunedInMarkets_N500_Minervini8_Top20,11,AETHER,Chemicals,24919.3,46.8,1871.8,21.49,13.69,63.73,-3.79,True,26.0,True,95
+D2_TunedInMarkets_N500_Minervini8_Top20,12,AEGISLOG,Trading - Gas,53151.6,116.44,1399.5,14.25,12.7,85.17,-8.45,True,62.0,True,97
+D2_TunedInMarkets_N500_Minervini8_Top20,13,GLAND,Pharmaceuticals,56534.0,92.31,3438.4,8.84,19.87,54.92,-2.7,True,21.0,True,93
+D2_TunedInMarkets_N500_Minervini8_Top20,14,INOXINDIA,Other Industrial Products,20776.7,31.2,2310.2,19.29,10.04,53.5,-2.58,True,63.0,True,94
+D2_TunedInMarkets_N500_Minervini8_Top20,15,PVRINOX,Film Production Distribution & Exhibition,16132.5,104.33,1681.0,6.57,38.93,72.17,-3.78,True,35.0,True,96
+D2_TunedInMarkets_N500_Minervini8_Top20,16,SONACOMS,Auto Components & Equipments,59989.0,173.12,958.5,7.25,22.47,59.44,-1.08,True,19.0,True,93
+D2_TunedInMarkets_N500_Minervini8_Top20,17,MCX,Exchange and Data Platform,104663.8,692.74,4112.3,24.05,25.15,42.12,-0.19,True,38.0,True,94
+D2_TunedInMarkets_N500_Minervini8_Top20,18,ABDL,Fast Moving Consumer Goods,24530.6,50.99,876.1,25.61,44.95,53.2,-4.43,True,86.0,True,97
+D2_TunedInMarkets_N500_Minervini8_Top20,19,NAVINFLUOR,Specialty Chemicals,54919.7,146.55,10699.0,21.79,25.24,50.89,-1.93,True,36.0,True,96
+D2_TunedInMarkets_N500_Minervini8_Top20,20,IGIL,Diversified Commercial Services,21692.3,32.83,500.15,24.42,52.86,38.16,-0.65,True,77.0,True,96

@@ -1,0 +1,112 @@
+{
+  "status": "DESCRIPTIVE_HYPOTHESIS_GENERATING",
+  "panel_sha256": "24af836b906c48c925d14db6984d21bf294760f69e3870e01327ed197c0f32af",
+  "mcap_sha256": "48c7ab29358316aea54e64a046824d7c2997b9dfb5199b76a6543f5d0d19fd1a",
+  "entry_window": [
+    "2021-01",
+    "2025-10"
+  ],
+  "panel_end": "2026-10-30",
+  "cap_proxy_rows": 38080,
+  "cohort_status": {
+    "COMPLETE": 34810,
+    "SHORT_HISTORY": 2087,
+    "CENSORED_NO_TOUCH": 1031,
+    "CENSORED_TOUCHED": 58,
+    "PRICE_OR_TURNOVER_GATE": 39,
+    "UNVERIFIED_ACTION": 33,
+    "NO_ENTRY_BAR": 22
+  },
+  "primary_rows": 34810,
+  "primary_unique_symbols": 954,
+  "primary_winning_rows": 3735,
+  "primary_winning_symbols": 483,
+  "conservative_all_censor_no_touch_as_failure_rate": 0.10565753920722026,
+  "main_win_rate": 0.10729675380637747,
+  "month_bootstrap_lift_95pct": {
+    "near_high": [
+      1.0837634817229191,
+      1.245650868492802,
+      1.4051719813271117
+    ],
+    "high_turnover": [
+      1.214512862237125,
+      1.3803150765542602,
+      1.5364201851585262
+    ],
+    "above_ema200": [
+      1.0965095154259403,
+      1.1611563019410647,
+      1.221977783708753
+    ]
+  },
+  "feature_medians_by_hit2": {
+    "r63": {
+      "false": 0.0396014973118044,
+      "true": 0.11478616519960871
+    },
+    "r126": {
+      "false": 0.09842310418143163,
+      "true": 0.2380676552363299
+    },
+    "r252": {
+      "false": 0.2450082089719423,
+      "true": 0.40901324220418633
+    },
+    "hi52": {
+      "false": 0.8561035680454689,
+      "true": 0.8906551606676507
+    },
+    "lo52": {
+      "false": 1.4185287165866616,
+      "true": 1.6822854091576558
+    },
+    "turnover_ratio": {
+      "false": 0.9170135494885988,
+      "true": 0.9937381454336729
+    },
+    "volume_ratio": {
+      "false": 0.8992019046063663,
+      "true": 0.9260378786545032
+    },
+    "t50": {
+      "false": 346828842.60300004,
+      "true": 257375872.791
+    },
+    "vol63": {
+      "false": 0.3506159057516977,
+      "true": 0.3903226858448422
+    },
+    "p_ema200": {
+      "false": 1.0598816658746966,
+      "true": 1.1337674531676472
+    },
+    "mcap_cr": {
+      "false": 12932.30940838303,
+      "true": 7686.410928695326
+    },
+    "end_ret": {
+      "false": 0.0013796893875224203,
+      "true": 1.0856549477440578
+    }
+  },
+  "feature_missing_counts": {
+    "r63": 0,
+    "r126": 0,
+    "r252": 0,
+    "hi52": 0,
+    "lo52": 0,
+    "turnover_ratio": 0,
+    "volume_ratio": 0,
+    "p_ema200": 0,
+    "vol63": 0
+  },
+  "fundamental_subset_coverage": {
+    "matched_rows": 20165,
+    "matched_winners": 2574,
+    "matched_symbols": 734,
+    "fraction_of_primary_rows": 0.5792875610456766,
+    "fraction_of_primary_winning_rows": 0.689156626506024
+  },
+  "band_feature_sha256": "787a6eb1c4156e674140596fecc1ddb23b6721722a97aa6ef29553570fa2be59"
+}

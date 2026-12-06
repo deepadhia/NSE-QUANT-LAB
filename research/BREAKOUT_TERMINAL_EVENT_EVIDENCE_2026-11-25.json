@@ -1,0 +1,52 @@
+{
+  "status": "EVIDENCE_ONLY_NOT_ENGINE_INPUT",
+  "purpose": "Document nonzero consideration for ended holdings in the breakout research ledgers without guessing execution or cash availability.",
+  "events": [
+    {
+      "symbol": "PRABHAT",
+      "event_type": "voluntary_delisting_residual_exit_offer",
+      "last_panel_bar": "2021-04-22",
+      "trading_suspension_start": "2021-04-23",
+      "exit_window_start": "2021-04-30",
+      "exit_window_end": "2022-04-29",
+      "offer_rupees_per_share": 101.0,
+      "first_monthly_payment_cycle": "within 10 working days after 2021-05-31 for valid tenders, subject to regulatory approval; not an individual cash receipt date",
+      "source": "https://archives.nseindia.com/corporate/PRABHAT_26042021164507_LOFRESIDUALSHAREHOLDERSINTIMATION.pdf",
+      "unresolved": ["actual tender date", "individual cash receipt date", "tender costs and investor tax"]
+    },
+    {
+      "symbol": "JSLHISAR",
+      "event_type": "share_exchange_merger",
+      "last_panel_bar": "2023-03-08",
+      "trading_suspension_start": "2023-03-09",
+      "trading_suspension_source": "https://archives.nseindia.com/content/circulars/CML55885.pdf",
+      "record_date": "2023-03-09",
+      "successor_listing_approval_date": "2023-04-11",
+      "successor_listing_approval_source": "https://nsearchives.nseindia.com/corporate/JSL_23052023150028_TRANSCRIPT.pdf",
+      "successor_panel_symbol": "JSL",
+      "successor_shares_per_old_share": 1.95,
+      "sources": [
+        "https://www.jindalstainless.com/press-releases/mega-stainless-steel-entity-to-take-shape-with-merger-of-jindal-stainless-hisar-limited-into-jindal-stainless-limited/",
+        "https://www.bseindia.com/xml-data/corpfiling/AttachHis/94f569c6-9bf1-403f-bbc3-4d042285bab4.pdf",
+        "https://nsearchives.nseindia.com/corporate/JSL_31082023191413_JSLAnnualreportsigned.pdf"
+      ],
+      "unresolved": ["individual successor-share credit and tradability date", "cash value and payment date for fractional entitlement"]
+    },
+    {
+      "symbol": "MAHINDUGIN",
+      "event_type": "share_exchange_merger",
+      "last_panel_bar": "2014-12-22",
+      "record_date": "2014-12-24",
+      "reported_allotment_date": "2015-01-02",
+      "reported_allotment_source": "https://www.cie-india.com/assets/pdf/ppi/annual%20reports/Annual%20Reports/MCIE-Annual%20Reports/Annual%20Report%202014%20-%202015.pdf",
+      "successor_panel_symbol": "CIEINDIA",
+      "successor_shares_per_old_share": 2.84,
+      "fraction_policy": "Trustee sells consolidated fractional shares and distributes net proceeds after taxes and expenses",
+      "sources": [
+        "https://www.cie-india.com/assets/pdf/ppi/Stock-Exchange-Communications/2014/10-05-2014%20-%20Notice%20of%20Postal%20Ballot.pdf",
+        "https://www.bseindia.com/xml-data/corpfiling/AttachHis/396bdb3f-02aa-46b4-9079-17f137542d2b.pdf"
+      ],
+      "unresolved": ["successor-share credit and tradability date for each investor", "fractional sale price, expenses and cash payment date"]
+    }
+  ]
+}

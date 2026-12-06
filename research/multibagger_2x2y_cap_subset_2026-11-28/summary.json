@@ -1,0 +1,39 @@
+{
+  "status": "POST_RESULT_CAP_PROXY_SUBSET_NOT_TEN_YEARS",
+  "cap_source_sha256": "48c7ab29358316aea54e64a046824d7c2997b9dfb5199b76a6543f5d0d19fd1a",
+  "entry_months": [
+    "2018-05",
+    "2024-09"
+  ],
+  "entry_rows": 34656,
+  "entry_symbols": 877,
+  "winning_rows": 10818,
+  "winning_symbols": 611,
+  "base_rate": 0.31215373961218834,
+  "year_rows": {
+    "2018": 1906,
+    "2019": 3308,
+    "2020": 4123,
+    "2021": 5521,
+    "2022": 6059,
+    "2023": 7244,
+    "2024": 6495
+  },
+  "cap_band_rates": {
+    "3-10k": {
+      "size": 16081,
+      "sum": 5851,
+      "mean": 0.36384553199427894
+    },
+    "10-30k": {
+      "size": 10423,
+      "sum": 3088,
+      "mean": 0.2962678691355656
+    },
+    "30k+": {
+      "size": 8152,
+      "sum": 1879,
+      "mean": 0.23049558390579
+    }
+  }
+}

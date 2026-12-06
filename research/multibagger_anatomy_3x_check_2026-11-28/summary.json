@@ -1,0 +1,14 @@
+{
+  "status": "EXPLORATORY_POST_2X_SEVERITY_CHECK",
+  "panel_sha256": "24af836b906c48c925d14db6984d21bf294760f69e3870e01327ed197c0f32af",
+  "candidate_rows": 19037,
+  "status_counts": {
+    "COMPLETE": 16678,
+    "CENSORED": 2347,
+    "UNVERIFIED_ACTION": 12
+  },
+  "complete_rows": 16678,
+  "winning_rows": 3736,
+  "winning_symbols": 321,
+  "base_rate": 0.22400767478114883
+}

@@ -1,0 +1,16 @@
+# Is Nifty 500 wide enough for multibagger hunting?
+
+Run 2026-11-27. This answers a different question from the post-inclusion census: whether a stock was **already in Nifty 500 at a potential doubling entry**, including long-standing constituents. The 2024-01 through 2025-09 all-NSE entry study has full subsequent 252-session outcomes through the 2026 price panel. Its pre-existing definition is a next-session open plus 0.35% cost, followed by a close at least 2× that reference. See `NIFTY500_UNIVERSE_COVERAGE_PROTOCOL_2026-11-27.md` and the original `multibagger_study_2026-11-21/UNIVERSE_GAP_PREDECLARED.md`.
+
+| Universe on entry date | Entry rows | Rows that doubled within 252 sessions | Row doubling rate |
+|---|---:|---:|---:|
+| Nifty 500 member | 10,437 | 295 | 2.83% |
+| Outside Nifty 500 | 35,368 | 3,502 | 9.90% |
+
+There were 848 distinct stocks with at least one qualifying doubling entry. **80 (9.4%) were in Nifty 500 at their first such entry; 768 (90.6%) were outside.** If any qualifying entry is allowed rather than the first, 84 distinct doubling stocks had an entry while in Nifty 500. The index therefore contained a small part of the raw all-NSE one-year doubler opportunity set in this period. The rates are dominated by different size, liquidity, IPO age and risk mixes, and must not be interpreted as portfolio returns or a strategy edge.
+
+The outside set is not automatically investable: among the 768 first-entry outside doublers, 106 were classified as illiquid or below Rs 10, 161 had short price history (often IPOs), 297 had PIT market cap below Rs 2,000 crore, and 58 lacked a proven-filing market-cap estimate. Still, 125 outside Nifty 500 were in the prior study's seasoned, liquid, filing-covered Rs 2,000–20,000 crore test rows, versus 36 Nifty 500 stocks in those same test rows. Nifty 500 alone would exclude many plausible researched candidates, even after the most speculative names are set aside.
+
+**Universe implication:** for a multibagger-discovery research pipeline, retain historical Nifty 500 as a comparison bucket, but screen a wider *date-valid* NSE universe. Start with the already tested turnover, price, history and PIT market-cap gates; treat recent IPOs as a separate cohort, and apply tighter capacity/event checks to microcaps. Do not broaden a live strategy merely from these ex-post winner counts: compare selection precision, realized exits, costs and drawdown on the same dated universe and then forward-test the frozen rules.
+
+Quality: Nifty 500 membership comes from a reconstructed historical press-release table, not a certified security master. In the 2024-01..2025-09 comparison, its active membership counts are 499–501 and at most two active intervals per month lack an identity match (IDFC and TV18BRDCST through 2024-09); from 2024-10 onward all active intervals resolve. The month-end sessions in the original v2 study and the v4 panel used for this join were checked equal over the entire comparison period. The price panel still has corporate-action and terminal-event limitations discussed in the main multibagger study. The first-entry classification and source hashes are saved in `nifty500_universe_coverage_2026-11-27/`.

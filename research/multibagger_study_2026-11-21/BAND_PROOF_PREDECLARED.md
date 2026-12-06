@@ -1,0 +1,15 @@
+# Proof battery for the band score: predeclared 2026-11-21 before any of these tests was run
+
+User requirement: before building, prove (1) it is not curve-fitted and (2) it catches winners. Subject: the L1-logistic band score fitted on DEV (entries 2021-02..2022-06) in the Rs 2,000-20,000 cr band, top 10% per month (study_band.py). A failed test = no strategy is built.
+
+## Overfitting tests
+- **P1 Permutation null.** Re-run the same pipeline (monthly rank-normalised 26 features, L1 logistic C=0.3, top 10%/month) 300 times on DEV with labels permuted within month (base rates preserved); record HOLD hit3 lift. PASS if the observed HOLD lift (1.48) exceeds 99% of the null draws (p < 0.01).
+- **P2 Purged walk-forward on 12-month labels** (so purging is possible): target = touch >= 1.5x within 252 bars (and >= 2x as secondary). Folds: test windows of 6 entry months from 2022-07 to 2025-04; train on all band rows whose entry month is >= 12 months older than the test start (purged), refit each fold, top 10%/month. PASS if the pooled out-of-sample lift on the 1.5x target has a symbol-clustered 99% CI lower bound > 1.0 AND the lift is > 1 in at least 60% of folds.
+- **P3 Disjoint-symbol splits.** 50 random splits of band symbols into halves A/B; fit on A's DEV rows, evaluate on B's HOLD rows (hit3). PASS if >= 90% of splits have lift > 1.0 and the median is >= 1.15.
+- **P4 Sensitivity and zero-fit composite.** (a) top fraction {5%, 10%, 20%} x C {0.03, 0.1, 0.3, 1.0}: PASS if HOLD hit3 lift > 1.10 in all 12 cells. (b) a ZERO-parameter composite (equal-weight sum of monthly ranks with signs taken from the fitted coefficients' direction: low P/E, low ln mcap, low OPM level, high opm_vs_hist_bps, high r6, high pat_yoy, high turnaround) on HOLD: PASS if its hit3 lift > 1.10 (a model that only works with its 26 fitted weights is suspicious; one that works with equal weights is not fitted).
+
+## Winner-catch tests (HOLD+LATE entries only = out of sample for the DEV fit)
+- **P5a Stock level.** Band stocks that were a 3x/3y winner from at least one out-of-sample month-end (entries 2022-07..2023-10): share that the frozen score selected (top 10%) at one or more month-ends BEFORE the winning row's entry date or on it. Compared to random selection of 10% per month (300 draws). PASS if recall exceeds the random median by >= 25% (relative) and is above the random 97.5th percentile.
+- **P5b Episode level (3x within 3y, clean, trough >= 2022-07, symbol in the band around the trough).** EARLY (entry <= 1.5x trough) / LATE (<= 2.5x) / MISSED using the frozen score's top-10% rows within [trough-90d, peak). Report next to the random-selection distribution. PASS if the early+late share exceeds the random 97.5th percentile.
+- **P5c Realised capture.** For selected rows that touched 3x, realised multiple under T50 and under hold-3y versus unselected winners (reported, no pass threshold: it states what the exit design keeps).
+All thresholds above are fixed now; nothing is changed after seeing results.

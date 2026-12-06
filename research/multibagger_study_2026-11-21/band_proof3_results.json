@@ -1,0 +1,101 @@
+{
+ "winner_stocks": 229,
+ "episodes": 190,
+ "band_symbols_oos": 579,
+ "logit": {
+  "observed_distinct_symbols": 156,
+  "alpha_calibrated": 0.6490478515625,
+  "null_distinct_median": 152.0,
+  "stock_recall": 0.30131004366812225,
+  "null_stock_median": 0.2314410480349345,
+  "null_stock_p975": 0.27958515283842794,
+  "early_late_pct": 36.84210526315789,
+  "null_el_median_pct": 29.47368421052631,
+  "null_el_p975_pct": 37.368421052631575,
+  "early_pct": 32.631578947368425,
+  "null_early_median_pct": 26.31578947368421,
+  "null_early_p975_pct": 32.67105263157896,
+  "pass_stock": true,
+  "pass_episode": false
+ },
+ "composite": {
+  "observed_distinct_symbols": 162,
+  "alpha_calibrated": 0.6126708984375,
+  "null_distinct_median": 162.0,
+  "stock_recall": 0.3406113537117904,
+  "null_stock_median": 0.24890829694323144,
+  "null_stock_p975": 0.2839519650655022,
+  "early_late_pct": 42.10526315789473,
+  "null_el_median_pct": 32.10526315789474,
+  "null_el_p975_pct": 39.48684210526316,
+  "early_pct": 30.0,
+  "null_early_median_pct": 27.89473684210526,
+  "null_early_p975_pct": 35.26315789473684,
+  "pass_stock": true,
+  "pass_episode": true
+ },
+ "concentration_XA": {
+  "logit": {
+   "trades": 19,
+   "top1_share_of_total_return": 0.4143812026077017,
+   "top3_share": 0.8596782674002507,
+   "mean_ret": 2.8353582297228526,
+   "mean_ret_ex_top1": 1.752685692037022,
+   "mean_ret_ex_top3": 0.4724615754611067,
+   "median": 0.62561005101392,
+   "top5": [
+    [
+     "GVT&D",
+     22.32
+    ],
+    [
+     "GVT&D",
+     22.1
+    ],
+    [
+     "SURYAROSNI",
+     1.89
+    ],
+    [
+     "GULFOILLUB",
+     1.86
+    ],
+    [
+     "STAR",
+     1.15
+    ]
+   ]
+  },
+  "composite": {
+   "trades": 21,
+   "top1_share_of_total_return": 0.7503051569168557,
+   "top3_share": 0.9587431406378755,
+   "mean_ret": 1.4167863316154297,
+   "mean_ret_ex_top1": 0.3714524527928113,
+   "mean_ret_ex_top3": 0.06819418016791112,
+   "median": -0.1780794162786138,
+   "top5": [
+    [
+     "GVT&D",
+     22.32
+    ],
+    [
+     "LUMAXTECH",
+     3.2
+    ],
+    [
+     "LUMAXTECH",
+     3.01
+    ],
+    [
+     "WHEELS",
+     1.24
+    ],
+    [
+     "WHEELS",
+     1.23
+    ]
+   ]
+  }
+ }
+}

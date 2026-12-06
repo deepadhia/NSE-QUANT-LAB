@@ -1,0 +1,22 @@
+# Research closeout — 2026-11-22
+
+**Decision:** Close the retrospective multibagger/fundamental-inflection search and the current PIT remediation research phase. Preserve the results and failure records. Do not adopt a new production rule, quote a certified CAGR, or restart the user-stopped 3/4/5/10-slot run. This closeout is a decision to stop searching the same historical sample; it is **not** a certification of the datasets, backtest engine, or strategy returns.
+
+**Evidence reviewed:** `research/multibagger_study_2026-11-21/FINDINGS.md`, `docs/MULTIBAGGER_STUDY_HANDOFF_2026-11-22.md`, `docs/PIT_V5_STATUS_AND_OPEN_GATES_2026-11-20.md`, `docs/RESULTS_REGISTER.md`, `docs/TRUE_PIT_BACKTEST_AND_DATA_PLAN_2026-11-19.md`, and `BACKTEST_VALIDATION.md`. The underlying study runs were not re-executed for this closeout.
+
+## Conclusions to retain
+
+1. **Fundamental inflection as a multibagger finder: not supported.** The production signal identified only 2.6% of eventual 3x winners early and its selections tripled less often than random comparable liquid stocks (24.8% versus 31.9%). The audited four-slot run on the older v4 data was pre-tax and `INCOMPLETE`; its 10.8% descriptive CAGR was concentrated in one APARINDS trade worth 103% of realised profit. Neither that run nor the stopped multi-slot run supplies an investable expected return.
+2. **R0: research candidate only.** Near-high plus improving earnings showed a +14 percentage-point 12-month return difference versus comparable stocks across the reported held-out windows. Rule selection followed related research on the same sample. Its newer unseen six-month estimate was +5.0 points with a confidence interval crossing zero; portfolio results are sensitive to candidate ordering and lagged the Nifty 500 in 2025. No production implementation or live-capital decision follows from these results.
+3. **Wide-universe price rules: descriptive leads only.** The best near-high portfolio's roughly 22% typical-order historical CAGR depends on a selected 2019–2026 sample and incomplete impact/capacity treatment. Five of 12 combinations were selected on that sample; no version beat the index every year. Do not treat the best ordering as an unbiased expected return.
+4. **Existing 20-year momentum headline: historical output, not certified evidence.** The original-panel 20–21% figures in `docs/RESULTS_REGISTER.md` remain reproducible descriptions of their saved runs. The strict corrected 20-year replay remains `INCOMPLETE` because held corporate entitlements and terminal events are unresolved. It cannot inherit validity from the newer inflection study or the paper execution audit.
+5. **PIT v5: `INCOMPLETE`.** It passed 12 critical integrity checks but failed seven required checks. The v3 release-time join had 558 filings timestamped earlier than the exchange record. The 715-filing second-extractor agreement does not close the independent exchange-page/broadcast-time gate. Ended-symbol filing coverage, panel ST sessions and residual price mismatches, dated corporate events, and a total-return benchmark remain open. The v4 inflection run is likewise descriptive and `INCOMPLETE`.
+
+## Closure boundary and future evidence
+
+- Stop further retrospective parameter searches, variants, and return-driven fixes on the already inspected 2019–2026 period. The user-stopped slot sweep has no completed result and stays stopped.
+- Keep the existing R0 forward log as an observation, with the rule frozen and outcomes judged against the same-month band after sufficient time and sample size. It is not automated and has no established forward result yet.
+- If the project later needs a **certified historical simulation**, reopen the specific failed data and execution gates in `docs/PIT_V5_STATUS_AND_OPEN_GATES_2026-11-20.md` and `docs/TRUE_PIT_BACKTEST_AND_DATA_PLAN_2026-11-19.md`. Record each source resolution, rebuild as a new immutable version, rerun the acceptance checks, and publish the changed label. This is a separate evidence task, not more return optimization.
+- Existing paper strategies can continue to be monitored as paper experiments. Paper ledger reconciliation and passing software tests do not establish an investment edge or validate historical CAGR.
+
+**Change control:** This document makes no code, strategy, broker, production database, deployment, commit, or push change. The study artifacts and earlier handoffs remain in place for auditability. No archive or research output was deleted.

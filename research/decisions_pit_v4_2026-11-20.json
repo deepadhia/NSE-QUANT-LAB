@@ -1,0 +1,19 @@
+{
+  "recorded": "2026-11-20",
+  "dataset": "data/pit/v4/bitemporal_financials_v4.parquet",
+  "dataset_sha256": "89eb721aef8b019f871bcd155d174b76720997a3db5fbcad8bc8cb4965e91178",
+  "decisions": [
+    {
+      "id": "D-OBS-TOL",
+      "decision": "Two exchange release-time observations of the same file bytes for one symbol are accepted as proven only if they agree within 10 minutes; the earlier time is the release time. Otherwise the file is listed as CONFLICT_OBSERVATIONS_DISAGREE and stays unproven.",
+      "status": "APPROVED by the user in chat on 2026-11-20",
+      "implemented_in": "scripts/build_pit_v4.py (OBSERVATION_TOLERANCE; the in-code comment still says PROPOSAL, left unedited so the build's code hash stays valid)"
+    },
+    {
+      "id": "D-IDENTITY-NO-EXCLUSION",
+      "decision": "Filings whose identity_status is OUT_OF_OBSERVED_RANGE, UNKNOWN_SYMBOL or AMBIGUOUS_ON_DATE are NOT excluded from strict runs. The status is a recorded column only. Any future exclusion rule must be declared in writing before the results it would affect are seen.",
+      "status": "APPROVED by the user in chat on 2026-11-20",
+      "counts_at_approval": {"UNIQUE_ON_DATE": 41027, "RENAMED_VIA_ISIN": 1560, "OUT_OF_OBSERVED_RANGE": 3547, "UNKNOWN_SYMBOL": 3}
+    }
+  ]
+}

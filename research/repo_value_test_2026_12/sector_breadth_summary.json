@@ -1,0 +1,169 @@
+{
+  "as_of": "2026-12-04",
+  "crsldx": {
+    "close": 24066.25,
+    "sma200": 22825.49,
+    "bull_regime": true,
+    "ret_1w": 0.49,
+    "ret_1m": 5.7,
+    "ret_3m": 3.63,
+    "ret_6m": 6.97
+  },
+  "breadth_2026_12_04": {
+    "sectordesk_published": {
+      "p50": 49.0,
+      "h1": 146,
+      "l1": 141,
+      "h6": 65,
+      "l6": 48,
+      "h52": 59,
+      "l52": 25
+    },
+    "sectordesk_swing_vitals": {
+      "p10": 50,
+      "p20": 51,
+      "p50": 56,
+      "r10": 3.1,
+      "r5": 6.2,
+      "work_pct": 21,
+      "fail_pct": 21,
+      "bo_total": 42,
+      "false_trend": "increasing",
+      "fresh": 35,
+      "fresh_failed": 6,
+      "mid_name": "Nifty Midcap 100",
+      "mid_ok": false,
+      "small_name": "Nifty Smallcap 250",
+      "small_ok": true,
+      "ep_n": 5,
+      "ep_hold": 5,
+      "dist": 3,
+      "q_up": 71,
+      "q_dn": 34,
+      "q_move": 10,
+      "leaders_pct": 94,
+      "n": 774
+    },
+    "ll_nifty500_eq": {
+      "n_50": 486,
+      "pct_above_50": 57.2,
+      "n_200": 483,
+      "pct_above_200": 48.2,
+      "adv": 184,
+      "dec": 300,
+      "hi_52w": 1,
+      "lo_52w": 0
+    },
+    "ll_liquid_10cr_eq": {
+      "n_50": 674,
+      "pct_above_50": 53.3,
+      "n_200": 674,
+      "pct_above_200": 55.5,
+      "adv": 262,
+      "dec": 410,
+      "hi_52w": 1,
+      "lo_52w": 0
+    },
+    "ll_all_panel_eq": {
+      "n_50": 1028,
+      "pct_above_50": 47.5,
+      "n_200": 990,
+      "pct_above_200": 50.0,
+      "adv": 405,
+      "dec": 621,
+      "hi_52w": 1,
+      "lo_52w": 0
+    }
+  },
+  "sectordesk_top7_count": 5,
+  "sectordesk_groups_counts": {
+    "Hot": 12,
+    "Early": 36,
+    "Quiet": 62
+  },
+  "marketlab_top5_1m": [
+    {
+      "sector_or_group": "PSU Bank",
+      "source_type": "YAHOO_INDEX",
+      "ret_1m": 16.45,
+      "ret_3m": 12.83,
+      "pct_above_sma50": 90.9
+    },
+    {
+      "sector_or_group": "Bank",
+      "source_type": "YAHOO_INDEX",
+      "ret_1m": 15.45,
+      "ret_3m": 11.69,
+      "pct_above_sma50": NaN
+    },
+    {
+      "sector_or_group": "Realty",
+      "source_type": "YAHOO_INDEX",
+      "ret_1m": 13.48,
+      "ret_3m": 7.13,
+      "pct_above_sma50": 90.9
+    },
+    {
+      "sector_or_group": "Fin Services",
+      "source_type": "YAHOO_INDEX",
+      "ret_1m": 13.31,
+      "ret_3m": 10.5,
+      "pct_above_sma50": 58.2
+    },
+    {
+      "sector_or_group": "Pharma",
+      "source_type": "YAHOO_INDEX",
+      "ret_1m": 9.63,
+      "ret_3m": 11.38,
+      "pct_above_sma50": 79.3
+    }
+  ],
+  "common_10cr_top5_3m": [
+    {
+      "sector_or_group": "Public Sector Bank",
+      "n_members": 10,
+      "ret_1m": 14.37,
+      "ret_3m": 11.11,
+      "pct_above_sma50": 90.0,
+      "top2_pos_contrib_pct": 39.0,
+      "leaders": "PNB,MAHABANK,BANKBARODA"
+    },
+    {
+      "sector_or_group": "Residential Commercial Projects",
+      "n_members": 10,
+      "ret_1m": 11.1,
+      "ret_3m": 5.54,
+      "pct_above_sma50": 90.0,
+      "top2_pos_contrib_pct": 46.4,
+      "leaders": "DLF,PHOENIXLTD,PRESTIGE"
+    },
+    {
+      "sector_or_group": "Personal Care",
+      "n_members": 6,
+      "ret_1m": 7.22,
+      "ret_3m": 5.27,
+      "pct_above_sma50": 100.0,
+      "top2_pos_contrib_pct": 70.2,
+      "leaders": "HONASA,EMAMILTD,DABUR"
+    },
+    {
+      "sector_or_group": "Pharmaceuticals",
+      "n_members": 33,
+      "ret_1m": 4.85,
+      "ret_3m": 4.05,
+      "pct_above_sma50": 75.8,
+      "top2_pos_contrib_pct": 24.7,
+      "leaders": "DIVISLAB,LAURUSLABS,WOCKPHARMA"
+    },
+    {
+      "sector_or_group": "2/3 Wheelers",
+      "n_members": 6,
+      "ret_1m": 0.63,
+      "ret_3m": 3.15,
+      "pct_above_sma50": 66.7,
+      "top2_pos_contrib_pct": 76.5,
+      "leaders": "ATHERENERG,EICHERMOT,TVSMOTOR"
+    }
+  ],
+  "hist_signal_rows": 16
+}

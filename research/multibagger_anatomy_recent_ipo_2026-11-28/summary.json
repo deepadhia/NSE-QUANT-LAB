@@ -1,0 +1,48 @@
+{
+  "status": "DESCRIPTIVE_SEPARATE_SHORT_HISTORY_COHORT",
+  "panel_sha256": "24af836b906c48c925d14db6984d21bf294760f69e3870e01327ed197c0f32af",
+  "source_short_history_rows": 2087,
+  "status_counts": {
+    "COMPLETE": 1772,
+    "UNDER_60_BARS": 259,
+    "CENSORED_NO_TOUCH": 45,
+    "PRICE_OR_TURNOVER_GATE": 6,
+    "CENSORED_TOUCHED": 5
+  },
+  "complete_rows": 1772,
+  "complete_symbols": 241,
+  "winning_rows": 178,
+  "winning_symbols": 53,
+  "row_win_rate": 0.10045146726862303,
+  "first_winner_history_bars_median": 91.0,
+  "first_winner_cap_cr_median": 4713.494820717132,
+  "first_winner_prior_63d_return_median": 0.08218036339389911,
+  "first_winner_turnover_ratio_median": 0.8349736487593726,
+  "year_table": {
+    "2021": {
+      "size": 257,
+      "sum": 29,
+      "mean": 0.11284046692607004
+    },
+    "2022": {
+      "size": 408,
+      "sum": 27,
+      "mean": 0.0661764705882353
+    },
+    "2023": {
+      "size": 259,
+      "sum": 65,
+      "mean": 0.25096525096525096
+    },
+    "2024": {
+      "size": 473,
+      "sum": 39,
+      "mean": 0.0824524312896406
+    },
+    "2025": {
+      "size": 375,
+      "sum": 18,
+      "mean": 0.048
+    }
+  }
+}

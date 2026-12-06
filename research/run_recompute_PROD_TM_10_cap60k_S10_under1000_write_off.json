@@ -1,0 +1,133 @@
+{
+  "run": "PROD_TM_10_cap60k_S10_under1000_write_off",
+  "hard": {
+    "cash_ledger_max_abs_diff_over_all_dates": {
+      "value": 12461.481810173645,
+      "ok": false,
+      "dates_checked": 1861
+    },
+    "nav_equals_cash_plus_holdings_max_abs_diff": {
+      "value": 3303.9662629695085,
+      "ok": false
+    },
+    "open_position_count_mismatch_days": {
+      "value": 1263,
+      "ok": false
+    },
+    "no_negative_share_balance": {
+      "ok": false
+    },
+    "per_trade_net_pnl_max_abs_diff": {
+      "value": 7.275957614183426e-12,
+      "ok": true,
+      "worst": "IRFC"
+    },
+    "total_trades": {
+      "recomputed": 178.0,
+      "reported": 178.0,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "total_fees": {
+      "recomputed": 8327.015899999999,
+      "reported": 8327.014200000001,
+      "abs_diff": 0.0016999999970721547,
+      "ok": true
+    },
+    "total_slippage": {
+      "recomputed": 9720.879945224522,
+      "reported": 9720.879945224522,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "ending_nav": {
+      "recomputed": 393769.4023446018,
+      "reported": 393769.4023446018,
+      "abs_diff": 0.0,
+      "ok": true
+    },
+    "net_pnl": {
+      "recomputed": 333769.4023446018,
+      "reported": 333769.4023446018,
+      "abs_diff": 0.0,
+      "ok": true
+    }
+  },
+  "soft": {
+    "cagr_calendar_pct": {
+      "recomputed": 28.528707506340357,
+      "reported": 28.528707506340357,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "max_drawdown_pct": {
+      "recomputed": -29.715432532493235,
+      "reported": -29.715432532493246,
+      "abs_diff": 1.0658141036401503e-14,
+      "matches_1e-6": true
+    },
+    "win_rate_pct": {
+      "recomputed": 38.764044943820224,
+      "reported": 38.764044943820224,
+      "abs_diff": 0.0,
+      "matches_1e-6": true
+    },
+    "profit_factor": {
+      "recomputed": 1.6188712204884848,
+      "reported": 1.618871220488485,
+      "abs_diff": 2.220446049250313e-16,
+      "matches_1e-6": true
+    },
+    "sharpe_ratio": {
+      "recomputed": 1.0074880960904267,
+      "reported": 1.0074880960904247,
+      "abs_diff": 1.9984014443252818e-15,
+      "matches_1e-6": true
+    }
+  },
+  "info": {
+    "first_cash_mismatch_date": "2022-04-01",
+    "realised_net_pnl_trades": 143734.32339150683,
+    "unrealised_and_open_position_pnl": 190035.07895309498,
+    "holdings_value_at_end": 360687.51,
+    "top_trade": {
+      "symbol": "RVNL",
+      "net_pnl": 31360.399082696025,
+      "share_of_realised_pnl": 0.2181830918511778
+    },
+    "realised_without_top_trade": 112373.9243088108,
+    "profit_factor_without_top_trade": 1.4838439841445954,
+    "exit_reason_net_pnl": {
+      "REBALANCE_DROP": {
+        "count": 12,
+        "sum": 25939.0
+      },
+      "RESEARCH_WRITE_OFF_DATA_ENDED": {
+        "count": 1,
+        "sum": -23393.0
+      },
+      "STRUCTURAL_EMA100": {
+        "count": 163,
+        "sum": 146903.0
+      },
+      "STRUCTURAL_EMA100_UNLOCKED": {
+        "count": 2,
+        "sum": -5715.0
+      }
+    },
+    "bootstrap_trade_return": {
+      "mean_pct": 12.15225880336388,
+      "p05_pct": 5.469229077799784,
+      "p95_pct": 19.514276418365586,
+      "prob_mean_le_0": 0.0005
+    },
+    "tax_deducted_in_this_run": true
+  },
+  "status": "FAILED",
+  "failed_hard_checks": [
+    "cash_ledger",
+    "nav_identity",
+    "open_positions",
+    "negative_shares"
+  ]
+}
