@@ -10,9 +10,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "src"))
-sys.path.insert(0, str(ROOT / "external" / "market-lab"))
 
-from lab import features as ml_feat, swing as ml_swing
 from nse_quant_lab.strategies.trend_momentum_pit import TrendMomentumPITStrategy
 from research.technical_patterns_2026_12.fixed_r_execution import (
     FixedRSignal,
@@ -57,6 +55,12 @@ def _make_panel(n: int = 320, seed: int = 7) -> pd.DataFrame:
 
 
 def test_exact_parity_with_external_swing_indicators():
+    ext_ml = ROOT / "external" / "market-lab"
+    if not (ext_ml / "lab" / "swing.py").exists():
+        pytest.skip("Gitignored external/market-lab clone not present in clean checkout")
+    if str(ext_ml) not in sys.path:
+        sys.path.insert(0, str(ext_ml))
+    from lab import swing as ml_swing
     df = _make_panel(300, seed=11)
     d = compute_mr_features(df)
 
