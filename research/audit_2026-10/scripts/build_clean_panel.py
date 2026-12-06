@@ -26,6 +26,7 @@ import csv
 import datetime as dt
 import glob
 import os
+import argparse
 from collections import defaultdict
 from pathlib import Path
 
@@ -91,8 +92,10 @@ def nearest_clean(r: float) -> float:
     return float(CLEAN_FACTORS[np.argmin(np.abs(np.log(CLEAN_FACTORS) - np.log(r)))])
 
 
-def main() -> None:
-    cache = ARCH / "raw_canon_cache.parquet"
+def main(cache: Path | None = None) -> None:
+    if OUT.exists() or EVENTS.exists():
+        raise FileExistsError(f"Preserve existing panel/events: {OUT}, {EVENTS}")
+    cache = cache or ARCH / "raw_canon_cache.parquet"
     newest_src = max([f.stat().st_mtime for f in (ARCH / "parquet").glob("bhavcopy_*.parquet")] + [(ARCH / "lists" / "symbolchange.csv").stat().st_mtime])
     if cache.exists() and cache.stat().st_mtime >= newest_src and not os.environ.get("FAST"):
         raw = pd.read_parquet(cache)
@@ -100,6 +103,7 @@ def main() -> None:
         raw = load_raw()
         raw["canon"] = raw["symbol"] if os.environ.get("FAST") else canonicalise(raw, load_changes())
         if not os.environ.get("FAST"):
+            cache.parent.mkdir(parents=True, exist_ok=True)
             raw.to_parquet(cache)
     print("raw rows", len(raw))
 
@@ -172,6 +176,7 @@ def main() -> None:
         panel[col] = panel[col].astype("float64")
     panel["volume"] = panel["volume"].astype("float64")
     panel["series"] = panel["series"].astype("category")
+    OUT.parent.mkdir(parents=True, exist_ok=True)
     panel.to_parquet(OUT)
     EVENTS.parent.mkdir(parents=True, exist_ok=True)
     pd.DataFrame(events, columns=["symbol", "date", "source", "factor", "observed_ratio", "note"]).to_csv(EVENTS, index=False)
@@ -181,4 +186,11 @@ def main() -> None:
 
 
 if __name__ == "__main__":
-    main()
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--archive", type=Path, default=ARCH)
+    ap.add_argument("--output", type=Path, default=OUT)
+    ap.add_argument("--cache", type=Path, default=None)
+    ap.add_argument("--events", type=Path, default=EVENTS)
+    args = ap.parse_args()
+    ARCH, OUT, EVENTS = args.archive, args.output, args.events
+    main(args.cache)

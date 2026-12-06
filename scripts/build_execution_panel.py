@@ -9,11 +9,11 @@ import numpy as np
 import pandas as pd
 
 
-def build_panel(archive: Path, output: Path):
+def build_panel(archive: Path, output: Path, clean_panel: Path | None = None, raw_cache: Path | None = None):
     if output.exists():
         raise FileExistsError(f"Preserve existing artifact: {output}")
-    panel = pd.read_parquet(archive / "clean_panel.parquet")
-    raw = pd.read_parquet(archive / "raw_canon_cache.parquet",
+    panel = pd.read_parquet(clean_panel or archive / "clean_panel.parquet")
+    raw = pd.read_parquet(raw_cache or archive / "raw_canon_cache.parquet",
         columns=["canon", "date", "series", "open", "high", "low", "close", "volume"])
     raw["priority"] = raw.series.map({"EQ": 0, "BE": 1, "BZ": 2, "SM": 3})
     raw = raw.sort_values(["canon", "date", "priority", "volume"], ascending=[True, True, True, False])
@@ -45,6 +45,7 @@ def build_panel(archive: Path, output: Path):
         event=events.get((row.symbol,row.date))
         if event and np.isclose(event[0]*event[1],row.price_adjustment_factor/previous.loc[i],rtol=1e-6):
             panel.loc[i,['split_ratio','bonus_ratio','share_action_verified']]=[*event,True]
+    output.parent.mkdir(parents=True, exist_ok=True)
     panel.to_parquet(output,index=False)
     print(f"Wrote {len(panel):,} rows to {output}; {int(changed.sum())} transitions, "
           f"{int(panel.share_action_verified.sum())} matched dated actions",flush=True)
@@ -54,7 +55,9 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive',type=Path,default=None)
     parser.add_argument('--output',type=Path,default=None)
+    parser.add_argument('--clean-panel',type=Path,default=None)
+    parser.add_argument('--raw-cache',type=Path,default=None)
     args=parser.parse_args()
     root=Path(__file__).resolve().parents[1]
     archive=args.archive or (root/'external/nse_archive')
-    build_panel(archive,args.output or archive/'clean_panel_execution_v2.parquet')
+    build_panel(archive,args.output or archive/'clean_panel_execution_v2.parquet',args.clean_panel,args.raw_cache)
