@@ -91,9 +91,23 @@ class PaperTradingConfig(BacktestConfig):
     telegram_enabled: bool = field(default_factory=lambda: os.environ.get("TELEGRAM_ENABLED", "false").lower() == "true")
     telegram_bot_token: Optional[str] = field(default_factory=lambda: os.environ.get("TELEGRAM_BOT_TOKEN"))
     telegram_chat_id: Optional[str] = field(default_factory=lambda: os.environ.get("TELEGRAM_CHAT_ID"))
+    notify_strategy_alerts: Optional[bool] = None  # None = resolve from TELEGRAM_NOTIFY_STRATEGIES env allowlist
     min_turnover_50d: float = field(default_factory=lambda: float(os.environ.get("MIN_TURNOVER_50D", "50000000.0")))
     min_price: float = field(default_factory=lambda: float(os.environ.get("MIN_PRICE", "20.0")))
     max_volume_participation_pct: float = field(default_factory=lambda: float(os.environ.get("MAX_VOLUME_PARTICIPATION_PCT", "0.10")))
     enforce_pit_universe: bool = field(default_factory=lambda: os.environ.get("ENFORCE_PIT_UNIVERSE", "true").lower() == "true")
     pit_top_n_liquidity: int = field(default_factory=lambda: int(os.environ.get("PIT_TOP_N_LIQUIDITY", "200")))
     pit_max_universe_pct: float = field(default_factory=lambda: float(os.environ.get("PIT_MAX_UNIVERSE_PCT", "0.45")))
+
+
+def strategy_alerts_enabled(strategy_id: str, allowlist: Optional[str] = None) -> bool:
+    """Return True if routine trade/report Telegram alerts are enabled for strategy_id.
+
+    Reads comma-separated IDs from ``allowlist`` or ``TELEGRAM_NOTIFY_STRATEGIES``.
+    When unset or blank, all strategies are enabled (preserving historical default).
+    """
+    raw = os.environ.get("TELEGRAM_NOTIFY_STRATEGIES", "") if allowlist is None else allowlist
+    allowed = [item.strip() for item in raw.split(",") if item.strip()]
+    if not allowed:
+        return True
+    return strategy_id in allowed

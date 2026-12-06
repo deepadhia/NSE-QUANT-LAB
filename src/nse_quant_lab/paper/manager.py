@@ -44,6 +44,12 @@ class PaperTradingManager:
         self.config = config
         self.db = db or MongoDatabase.get_instance(config.mongo_uri, config.db_name)
         self.notifier = TelegramNotifier(config.telegram_bot_token, config.telegram_chat_id, config.telegram_enabled)
+        override_alerts = getattr(config, "notify_strategy_alerts", None)
+        if override_alerts is not None:
+            self._strategy_alerts_enabled = bool(override_alerts)
+        else:
+            from ..config import strategy_alerts_enabled
+            self._strategy_alerts_enabled = strategy_alerts_enabled(config.strategy_id)
         self._mode = getattr(config, "mode", "paper")
         self._execution_cash = {}
         self._lease = None
@@ -1066,7 +1072,12 @@ class PaperTradingManager:
         curr_exit_symbols = {e["symbol"] for e in exits_to_log}
         is_orders_unchanged = (curr_buy_symbols == existing_pending_buys) and (curr_exit_symbols.issubset(existing_pending_sells) or not exits_to_log)
 
-        if is_repeat_run and is_orders_unchanged:
+        if not self._strategy_alerts_enabled:
+            logger.info(
+                "Signal trade alert suppressed for %s (not in TELEGRAM_NOTIFY_STRATEGIES).",
+                self.config.strategy_id,
+            )
+        elif is_repeat_run and is_orders_unchanged:
             logger.info(f"Signal alert already sent for {self.config.strategy_id} on {date_str} and pending orders unchanged. Skipping duplicate broadcast.")
         else:
             self.notifier.send_signal_alert(
@@ -1831,7 +1842,13 @@ class PaperTradingManager:
         )
 
         # 4. Broadcast Telegram Execution Alert
-        self.notifier.send_execution_alert(self.config.strategy_id, date_str, fills_log, deferred_log + no_quote, current_nav, cash=cash)
+        if self._strategy_alerts_enabled:
+            self.notifier.send_execution_alert(self.config.strategy_id, date_str, fills_log, deferred_log + no_quote, current_nav, cash=cash)
+        else:
+            logger.info(
+                "Morning execution alert suppressed for %s (not in TELEGRAM_NOTIFY_STRATEGIES).",
+                self.config.strategy_id,
+            )
 
         return {
             "fills": fills_log,

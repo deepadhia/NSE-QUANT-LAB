@@ -134,13 +134,32 @@ def _trade_row(doc: Dict[str, Any], price_bars=None) -> Dict[str, Any]:
     }
 
 
-def _order_row(doc: Dict[str, Any]) -> Dict[str, Any]:
+def _order_row(
+    doc: Dict[str, Any],
+    target_alloc: Optional[float] = None,
+    limit_cap_pct: float = 0.02,
+    slip_fees_pct: float = 0.003,
+) -> Dict[str, Any]:
+    """Format a pending order document, deriving the +2% buy limit cap and estimated slot shares."""
+    action = doc.get("action") or doc.get("side") or "BUY"
+    shares = int(_num(doc.get("shares")) or 0)
+    price = _num(doc.get("price"))
+    limit_price = None
+    est_shares: Optional[int] = shares if shares > 0 else None
+    if action == "BUY" and price is not None and price > 0:
+        limit_price = round(price * (1.0 + limit_cap_pct), 2)
+        if shares == 0 and target_alloc is not None and target_alloc > 0:
+            denom = price * (1.0 + slip_fees_pct)
+            if denom > 0:
+                est_shares = int(target_alloc // denom)
     return {
         "order_id": doc.get("order_id"),
         "symbol": doc.get("symbol"),
-        "action": doc.get("action") or doc.get("side") or "BUY",
-        "shares": int(_num(doc.get("shares")) or 0),
-        "price": _num(doc.get("price")),
+        "action": action,
+        "shares": shares,
+        "est_shares": est_shares,
+        "price": price,
+        "limit_price": limit_price,
         "order_type": doc.get("order_type") or "MARKET_OPEN",
         "status": doc.get("status"),
         "reason": doc.get("reason") or "-",
@@ -164,19 +183,8 @@ def _execution_row(doc: Dict[str, Any]) -> Dict[str, Any]:
 def _strategy_block(db, sdoc: Dict[str, Any], mode: str) -> Dict[str, Any]:
     sid = sdoc["strategy_id"]
 
-    orders_col = getattr(db, "orders", None)
-    pending_orders = []
-    pending_by_sym = {}
-    if orders_col is not None:
-        o_docs = list(orders_col.find({"strategy_id": sid, "mode": mode, "status": "PENDING_OPEN"}))
-        for o in o_docs:
-            row = _order_row(o)
-            pending_orders.append(row)
-            if row.get("symbol"):
-                pending_by_sym[row["symbol"]] = row
-
     pos_docs = list(db.positions.find({"strategy_id": sid, "mode": mode}))
-    rows = [_position_row(p, pending_by_sym) for p in pos_docs]
+    rows = [_position_row(p) for p in pos_docs]
 
     trades_col = getattr(db, "trades", None)
     closed_trades = []
@@ -209,6 +217,37 @@ def _strategy_block(db, sdoc: Dict[str, Any], mode: str) -> Dict[str, Any]:
 
     initial = _num(sdoc.get("initial_capital"))
     total = (cash + holdings) if cash is not None and holdings is not None else None
+
+    portfolio_size = _num(sdoc.get("portfolio_size"))
+    target_alloc = (
+        (total / portfolio_size)
+        if (total is not None and portfolio_size is not None and portfolio_size > 0)
+        else None
+    )
+    limit_cap_pct = _num(sdoc.get("limit_cap_pct"))
+    if limit_cap_pct is None:
+        limit_cap_pct = 0.02
+    slip_pct = _num(sdoc.get("slippage_pct"))
+    fees_buf_pct = _num(sdoc.get("fees_buffer_pct"))
+    slip_fees_pct = (0.001 if slip_pct is None else slip_pct) + (0.002 if fees_buf_pct is None else fees_buf_pct)
+
+    orders_col = getattr(db, "orders", None)
+    pending_orders = []
+    pending_by_sym = {}
+    if orders_col is not None:
+        o_docs = list(orders_col.find({"strategy_id": sid, "mode": mode, "status": "PENDING_OPEN"}))
+        for o in o_docs:
+            row = _order_row(
+                o,
+                target_alloc=target_alloc,
+                limit_cap_pct=limit_cap_pct,
+                slip_fees_pct=slip_fees_pct,
+            )
+            pending_orders.append(row)
+            if row.get("symbol"):
+                pending_by_sym[row["symbol"]] = row
+    for r in rows:
+        r["pending_order"] = pending_by_sym.get(r["symbol"])
     ret_pct = (
         ((total / initial - 1.0) * 100.0)
         if (total is not None and initial)
@@ -448,8 +487,9 @@ function posTable(s) {
 const ORDER_COLS = [
   ["symbol", "Symbol", r => r.symbol, null],
   ["action", "Action", r => r.action, r => r.action === "SELL" ? "down" : "up"],
-  ["shares", "Shares", r => r.shares ? r.shares.toLocaleString("en-IN") : "-", null],
-  ["price", "Price / Limit", r => px(r.price), null],
+  ["shares", "Shares / Est.", r => r.shares ? r.shares.toLocaleString("en-IN") : (r.est_shares != null ? "~" + r.est_shares.toLocaleString("en-IN") : "-"), null],
+  ["price", "Signal Close", r => px(r.price), null],
+  ["limit_price", "Max Limit (+2%)", r => r.limit_price != null ? px(r.limit_price) : "-", null],
   ["reason", "Reason", r => r.reason || "-", null],
   ["signal_date", "Signal Date", r => r.signal_date || "-", null],
   ["timing", "Execution Timing", () => "Queued for next Open (09:16 IST)", () => "warn"],

@@ -15,7 +15,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "src")))
 
-from nse_quant_lab.config import PaperTradingConfig
+from nse_quant_lab.config import PaperTradingConfig, strategy_alerts_enabled
 from nse_quant_lab.db.mongo_client import MongoDatabase
 from nse_quant_lab.notifications.telegram import TelegramNotifier
 from nse_quant_lab.holidays import is_trading_day
@@ -138,7 +138,11 @@ def main():
 
     if args.strategy.lower() == "all":
         strats = list(db.strategies.find({"status": "ACTIVE", "mode": args.mode}))
-        strat_ids = [s["strategy_id"] for s in strats] if strats else ["trend_momentum"]
+        all_ids = [s["strategy_id"] for s in strats] if strats else ["trend_momentum"]
+        strat_ids = [s_id for s_id in all_ids if strategy_alerts_enabled(s_id)]
+        suppressed = [s_id for s_id in all_ids if s_id not in strat_ids]
+        if suppressed:
+            logger.info("Suppressing periodic report for %s (not in TELEGRAM_NOTIFY_STRATEGIES).", suppressed)
     else:
         strat_ids = [args.strategy]
 

@@ -277,3 +277,104 @@ def test_send_monthly_summary_formatting():
     assert "Alpha:</b> +3.30%" in msg
     assert "Closed Trades: 3 (2W / 1L)" in msg
     assert "Win Rate: <b>66.7%</b>" in msg
+
+
+def test_strategy_alerts_enabled_allowlist(monkeypatch):
+    """TELEGRAM_NOTIFY_STRATEGIES restricts routine strategy alerts when non-empty, defaulting to all when unset/empty."""
+    from nse_quant_lab.config import strategy_alerts_enabled
+
+    monkeypatch.delenv("TELEGRAM_NOTIFY_STRATEGIES", raising=False)
+    assert strategy_alerts_enabled("trend_momentum_pit") is True
+    assert strategy_alerts_enabled("fwd_trend_momentum_pit_50k_10slots_under1000") is True
+
+    monkeypatch.setenv("TELEGRAM_NOTIFY_STRATEGIES", "  ")
+    assert strategy_alerts_enabled("trend_momentum_pit") is True
+
+    monkeypatch.setenv("TELEGRAM_NOTIFY_STRATEGIES", "fwd_trend_momentum_pit_50k_10slots_under1000")
+    assert strategy_alerts_enabled("fwd_trend_momentum_pit_50k_10slots_under1000") is True
+    assert strategy_alerts_enabled("trend_momentum_pit") is False
+    assert strategy_alerts_enabled("fwd_trend_momentum_pit_50k_15slots_under1000") is False
+
+    monkeypatch.setenv("TELEGRAM_NOTIFY_STRATEGIES", " strat_a , strat_b ")
+    assert strategy_alerts_enabled("strat_a") is True
+    assert strategy_alerts_enabled("strat_b") is True
+    assert strategy_alerts_enabled("strat_c") is False
+
+
+def test_muted_strategy_suppresses_trade_alerts_but_keeps_critical_alerts(monkeypatch):
+    """Muted strategies skip post-market signal and morning fill alerts while still sending CRITICAL _alert messages."""
+    from nse_quant_lab.config import PaperTradingConfig
+    from nse_quant_lab.data_loader import make_synthetic_stock
+    from nse_quant_lab.paper.manager import PaperTradingManager
+    from nse_quant_lab.strategies.trend_momentum import TrendMomentumStrategy
+    from test_paper import MockMongoDbWrapper
+
+    monkeypatch.setenv("TELEGRAM_ENABLED", "true")
+    monkeypatch.setenv("TELEGRAM_NOTIFY_STRATEGIES", "fwd_trend_momentum_pit_50k_10slots_under1000")
+
+    s1 = make_synthetic_stock("STOCK1.NS", n_days=300, start_price=100.0, daily_ret=0.002, start_date="2024-01-01")
+    s2 = make_synthetic_stock("STOCK2.NS", n_days=300, start_price=200.0, daily_ret=0.001, start_date="2024-01-01")
+    universe = {"STOCK1.NS": s1, "STOCK2.NS": s2}
+    dates = sorted(s1["date"].tolist())
+    decision_date, execution_date = dates[239], dates[240]
+
+    sent_payloads = []
+
+    def _run_lifecycle(strategy_id):
+        db = MockMongoDbWrapper()
+        cfg = PaperTradingConfig(
+            initial_capital=500_000.0,
+            portfolio_size=2,
+            strategy_id=strategy_id,
+            telegram_enabled=True,
+            telegram_bot_token="fake_token",
+            telegram_chat_id="12345",
+            min_turnover_50d=0.0,
+            min_price=0.0,
+            enforce_pit_universe=False,
+        )
+        mgr = PaperTradingManager(strategy=TrendMomentumStrategy(cfg), config=cfg, db=db)
+        mgr.notifier.send_message = lambda text, parse_mode="HTML": (sent_payloads.append((strategy_id, text)) or True)
+        mgr.initialize_portfolio()
+        sig_res = mgr.generate_post_market_signals(universe, decision_date)
+        assert len(sig_res["buys"]) > 0
+        exec_res = mgr.execute_morning_fills(universe, execution_date)
+        assert len(exec_res["fills"]) > 0
+        mgr._alert("CRITICAL: missing bar check")
+
+    _run_lifecycle("trend_momentum_pit")
+    muted_msgs = [txt for sid, txt in sent_payloads if sid == "trend_momentum_pit"]
+    assert not any("PAPER PIPELINE" in m for m in muted_msgs)
+    assert not any("MORNING EXECUTIONS" in m for m in muted_msgs)
+    assert any("CRITICAL: missing bar check" in m for m in muted_msgs)
+
+    sent_payloads.clear()
+    _run_lifecycle("fwd_trend_momentum_pit_50k_10slots_under1000")
+    allowed_msgs = [txt for sid, txt in sent_payloads if sid == "fwd_trend_momentum_pit_50k_10slots_under1000"]
+    assert any("PAPER PIPELINE" in m for m in allowed_msgs)
+    assert any("MORNING EXECUTIONS" in m for m in allowed_msgs)
+    assert any("CRITICAL: missing bar check" in m for m in allowed_msgs)
+
+
+def test_send_periodic_report_all_respects_allowlist(monkeypatch):
+    """Periodic report --strategy all skips muted accounts when TELEGRAM_NOTIFY_STRATEGIES is set."""
+    import os
+    import sys
+    sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "scripts")))
+    import send_periodic_report
+    from test_paper import MockMongoDbWrapper
+
+    db = MockMongoDbWrapper()
+    db.strategies.docs += [
+        {"strategy_id": "fwd_trend_momentum_pit_50k_10slots_under1000", "mode": "paper", "status": "ACTIVE"},
+        {"strategy_id": "trend_momentum_pit", "mode": "paper", "status": "ACTIVE"},
+    ]
+
+    reported = []
+    monkeypatch.setenv("TELEGRAM_NOTIFY_STRATEGIES", "fwd_trend_momentum_pit_50k_10slots_under1000")
+    monkeypatch.setattr(send_periodic_report.MongoDatabase, "get_instance", classmethod(lambda cls, *_a, **_kw: db))
+    monkeypatch.setattr(send_periodic_report, "generate_weekly_report", lambda _db, sid, _mode: reported.append(sid) or True)
+    monkeypatch.setattr(sys, "argv", ["send_periodic_report.py", "--period", "weekly", "--strategy", "all"])
+
+    send_periodic_report.main()
+    assert reported == ["fwd_trend_momentum_pit_50k_10slots_under1000"]

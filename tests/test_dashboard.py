@@ -332,3 +332,84 @@ def test_pending_orders_tagging_on_open_positions():
     assert win["pending_order"]["action"] == "SELL"
     assert win["pending_order"]["reason"] == "STRUCTURAL_EMA100"
     assert snap["totals"]["pending_orders_count"] == 1
+
+
+def test_pending_buy_order_computes_limit_price_and_est_shares():
+    db = FakeDb()
+    db.strategies.docs.append({
+        "strategy_id": "A",
+        "mode": "paper",
+        "status": "ACTIVE",
+        "initial_capital": 50_000.0,
+        "portfolio_size": 10,
+        "cash": 50_000.0,
+    })
+    db.orders.docs.extend([
+        {
+            "strategy_id": "A",
+            "mode": "paper",
+            "symbol": "NEWBUY",
+            "action": "BUY",
+            "shares": 0,
+            "price": 500.0,
+            "status": "PENDING_OPEN",
+            "reason": "RANK_1",
+            "signal_date": "2026-12-04",
+        },
+        {
+            "strategy_id": "A",
+            "mode": "paper",
+            "symbol": "OLDSELL",
+            "action": "SELL",
+            "shares": 12,
+            "price": 300.0,
+            "status": "PENDING_OPEN",
+            "reason": "STRUCTURAL_EMA100",
+            "signal_date": "2026-12-04",
+        },
+    ])
+    snap = build_snapshot(db, "paper")
+    a = snap["strategies"][0]
+    by_sym = {o["symbol"]: o for o in a["pending_orders"]}
+
+    buy = by_sym["NEWBUY"]
+    assert buy["limit_price"] == pytest.approx(510.0)   # 500 * (1 + 0.02)
+    assert buy["est_shares"] == 9                        # (50000/10) // (500 * 1.003)
+
+    sell = by_sym["OLDSELL"]
+    assert sell["limit_price"] is None
+    assert sell["est_shares"] == 12
+
+
+def test_pending_buy_order_leaves_est_shares_none_when_equity_unavailable():
+    db = FakeDb()
+    db.strategies.docs.append({
+        "strategy_id": "A",
+        "mode": "paper",
+        "status": "ACTIVE",
+        "initial_capital": 50_000.0,
+        "portfolio_size": 10,
+        "cash": 45_000.0,
+    })
+    db.positions.docs.append({
+        "strategy_id": "A",
+        "mode": "paper",
+        "symbol": "NOPX",
+        "shares": 10,
+        "entry_price": 500.0,
+    })
+    db.orders.docs.append({
+        "strategy_id": "A",
+        "mode": "paper",
+        "symbol": "NEWBUY",
+        "action": "BUY",
+        "shares": 0,
+        "price": 500.0,
+        "status": "PENDING_OPEN",
+        "reason": "RANK_1",
+        "signal_date": "2026-12-04",
+    })
+    snap = build_snapshot(db, "paper")
+    buy = snap["strategies"][0]["pending_orders"][0]
+    assert buy["limit_price"] == pytest.approx(510.0)
+    assert buy["est_shares"] is None
