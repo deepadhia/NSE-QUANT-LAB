@@ -59,7 +59,9 @@ def set_strategy_status(db: MongoDatabase, strategy_id: str, status: str, mode: 
 
 
 def init_strategy(strategy_id: str, capital: float, mode: str = "paper", max_entry_price: float = None, portfolio_size: int = None,
-                  strategy_class: str = None, reinit: bool = False):
+                  strategy_class: str = None, reinit: bool = False,
+                  execution_mode: str = "open_only", sizing_basis: str = "open",
+                  amo_cash_reserve_pct: float = 0.0):
     """Create a paper ACCOUNT. `strategy_id` namespaces its orders/positions/cash; `strategy_class` (registry key, default = strategy_id) picks the logic,
     so several accounts of one class can run side by side at different capital / slots / price caps."""
     strategy_class = strategy_class or strategy_id
@@ -75,7 +77,8 @@ def init_strategy(strategy_id: str, capital: float, mode: str = "paper", max_ent
     h_buf = 100 * p_size if is_pit else 15     # researched setting: no rank-based drops (100 x slots; 1500 for 15 slots)
     cfg = PaperTradingConfig(strategy_id=strategy_id, initial_capital=capital, mode=mode,
                              portfolio_size=p_size, rebalance_hold_rank_buffer=h_buf, unaffordable_policy="TRY_NEXT",
-                             max_entry_price=max_entry_price)
+                             max_entry_price=max_entry_price, execution_mode=execution_mode, sizing_basis=sizing_basis,
+                             amo_cash_reserve_pct=amo_cash_reserve_pct, round_limit_to_tick=(execution_mode == "day_limit"))
     db = MongoDatabase.get_instance(cfg.mongo_uri, cfg.db_name)
     strat = get_strategy(strategy_class, cfg)
     mgr = PaperTradingManager(strategy=strat, config=cfg, db=db)
@@ -92,6 +95,10 @@ def init_strategy(strategy_id: str, capital: float, mode: str = "paper", max_ent
             "execution_approach": "APPROACH_3",
             "max_entry_price": float(max_entry_price) if max_entry_price else None,
             "strategy_class": strategy_class,
+            "execution_mode": execution_mode,
+            "sizing_basis": sizing_basis,
+            "amo_cash_reserve_pct": float(amo_cash_reserve_pct),
+            "round_limit_to_tick": bool(execution_mode == "day_limit"),
             "updated_at": datetime.utcnow().isoformat(),
         }}
     )
@@ -149,6 +156,9 @@ def main():
     parser.add_argument("--strategy-class", default=None, help="With --init: registry key of the strategy logic when --strategy is a NEW account id (e.g. --strategy tmpit_fwd50k --strategy-class trend_momentum_pit)")
     parser.add_argument("--reinit", action="store_true", help="With --init: allow overwriting an EXISTING account's capital/cash/NAV (destructive)")
     parser.add_argument("--slots", type=int, default=None, help="With --init: number of portfolio slots (default 15 for PIT strategies, 6 otherwise)")
+    parser.add_argument("--execution-mode", default="open_only", choices=["open_only", "day_limit"], help="With --init: buy fill mode ('open_only' or 'day_limit')")
+    parser.add_argument("--sizing-basis", default="open", choices=["open", "prev_close"], help="With --init: share sizing basis ('open' or 'prev_close')")
+    parser.add_argument("--amo-cash-reserve-pct", type=float, default=0.0, help="With --init: optional cash reserve fraction when sizing_basis='prev_close'")
     parser.add_argument("--mode", default="paper", choices=["paper", "real"], help="Execution mode")
     parser.add_argument("--positions", action="store_true", help="Display all active positions and dynamic trailing stop levels")
     args = parser.parse_args()
@@ -164,7 +174,10 @@ def main():
     elif args.positions:
         show_positions(db, args.strategy or "trend_momentum", args.mode)
     elif args.init and args.strategy:
-        init_strategy(args.strategy, args.capital, args.mode, args.max_entry_price, args.slots, args.strategy_class, args.reinit)
+        init_strategy(
+            args.strategy, args.capital, args.mode, args.max_entry_price, args.slots,
+            args.strategy_class, args.reinit, args.execution_mode, args.sizing_basis, args.amo_cash_reserve_pct,
+        )
     elif args.status and args.strategy:
         set_strategy_status(db, args.strategy, args.status, args.mode)
     else:

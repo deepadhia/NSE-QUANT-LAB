@@ -133,8 +133,18 @@ class TelegramNotifier:
             for b in buys:
                 alloc = b.get("alloc", 0)
                 reason = b.get("reason", "RANK")
-                details = f"~{b['est_shares']} sh | Close ₹{b['close']:,.2f} | Max Limit ₹{b['limit_price']:,.2f}" if b.get("close") else f"Target ₹{alloc:,.0f}"
-                lines.append(f"  🟢 <b>{e(b['symbol'])}</b>: {details} ({e(str(reason))})")
+                action = b.get("action", "BUY")
+                route = b.get("route_tag")
+                if route:
+                    est_val = b.get("est_value")
+                    if est_val is None and b.get("est_shares") and b.get("close"):
+                        est_val = float(b["est_shares"]) * float(b["close"])
+                    val_str = f" | Est. ₹{est_val:,.0f}" if est_val is not None else ""
+                    details = f"{action} {b['est_shares']} sh | PrevClose ₹{b['close']:,.2f} | Limit ₹{b['limit_price']:,.2f}{val_str} | {route}"
+                    lines.append(f"  🟢 <b>{e(b['symbol'])}</b>: {e(details)} ({e(str(reason))})")
+                else:
+                    details = f"~{b['est_shares']} sh | Close ₹{b['close']:,.2f} | Max Limit ₹{b['limit_price']:,.2f}" if b.get("close") else f"Target ₹{alloc:,.0f}"
+                    lines.append(f"  🟢 <b>{e(b['symbol'])}</b>: {details} ({e(str(reason))})")
         else:
             lines.append("<i>No new buy orders queued.</i>")
 
@@ -188,7 +198,21 @@ class TelegramNotifier:
             for f in fills:
                 action = f.get("action", "EXEC")
                 badge = "🟢" if action == "BUY" else "🔴"
-                lines.append(f"  {badge} <b>{e(action)} {e(f['symbol'])}</b>: {f['shares']} sh @ ₹{f['fill_price']:,.2f}")
+                raw_px = f.get("raw_price")
+                if raw_px is not None:
+                    ftype = f.get("fill_type")
+                    tag = f" [{e(str(ftype))}]" if ftype else ""
+                    slip_bps = f.get("slippage_bps")
+                    fees_val = f.get("fees")
+                    cost_parts = []
+                    if slip_bps is not None:
+                        cost_parts.append(f"slip {float(slip_bps):.1f} bps")
+                    if fees_val is not None:
+                        cost_parts.append(f"fees ₹{float(fees_val):,.2f}")
+                    cost_str = f" ({', '.join(cost_parts)})" if cost_parts else ""
+                    lines.append(f"  {badge} <b>{e(action)} {e(f['symbol'])}</b>: {f['shares']} sh @ ₹{float(raw_px):,.2f}{tag}{cost_str}")
+                else:
+                    lines.append(f"  {badge} <b>{e(action)} {e(f['symbol'])}</b>: {f['shares']} sh @ ₹{f['fill_price']:,.2f}")
         else:
             lines.append("<i>No orders filled this session.</i>")
 

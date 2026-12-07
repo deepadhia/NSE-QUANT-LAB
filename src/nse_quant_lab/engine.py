@@ -27,7 +27,13 @@ from .base_strategy import BaseStrategy
 from .entry_filters import apply_entry_price_cap
 from .price_basis import execution_bar, previous_close, nominal_price, adjustment_factor, apply_share_action, sale_tax_lots
 from .config import BacktestConfig
-from .execution import is_locked_down, is_locked_up
+from .execution import (
+    calc_prev_close_buy_shares,
+    is_locked_down,
+    is_locked_up,
+    resolve_buy_limit_fill,
+    round_to_nse_tick,
+)
 from .fees import calc_buy_fees_exact, calc_sell_fees_exact
 from .metrics import calculate_financial_metrics as compute_metrics
 from .tax_india import compute_fy_tax, LTCG_MIN_HOLD_DAYS
@@ -43,12 +49,51 @@ class BacktestEngine:
         self.config = config
 
     def _slip(self, sym: str, bar: Any, price: float, shares: int, side: str) -> float:
-        """Per-leg slippage fraction. A strategy may provide slippage_pct_for(sym, bar, price, shares, side)
-        (liquidity-tiered spread + impact); otherwise the flat config.slippage_pct is used (previous behaviour)."""
+        """Per-leg slippage fraction. When config.slippage_model == 'flat', uses flat config.slippage_pct directly
+        (allowing exact 0/15/35 bps sensitivity tests); otherwise calls strategy hook when present."""
+        if getattr(self.config, "slippage_model", "strategy") == "flat":
+            return float(self.config.slippage_pct)
         fn = getattr(self.strategy, "slippage_pct_for", None)
         if fn is None:
-            return self.config.slippage_pct
+            return float(self.config.slippage_pct)
         return float(fn(sym, bar, float(price), int(shares), side))
+
+    @staticmethod
+    def _exec_record(
+        exec_id: int,
+        order_id: int,
+        date_str: str,
+        sym: str,
+        action: str,
+        shares: int,
+        raw_price: float,
+        fill_price: float,
+        gross_val: float,
+        net_cash: float,
+        fees_dict: Dict[str, float],
+        slip_loss: float,
+        fill_type: str,
+    ) -> Dict[str, Any]:
+        slip_bps = round(abs(fill_price / raw_price - 1.0) * 1e4, 2) if raw_price > 0 else 0.0
+        return {
+            "exec_id": exec_id,
+            "order_id": order_id,
+            "date": date_str,
+            "symbol": sym,
+            "action": action,
+            "shares": shares,
+            "raw_price": raw_price,
+            "raw_fill_price": raw_price,
+            "fill_price": fill_price,
+            "fill_type": fill_type,
+            "gross_val": gross_val,
+            "net_cash": net_cash,
+            "fees": fees_dict["total"],
+            "fees_breakdown": fees_dict,
+            "slippage": slip_loss,
+            "slippage_cost": slip_loss,
+            "slippage_bps": slip_bps,
+        }
 
     def run(
         self,
@@ -177,12 +222,15 @@ class BacktestEngine:
                     order_ledger.append({"order_id": order_id_counter, "date": date_str, "symbol": sym, "action": "SELL", "shares": shares,
                                          "order_type": "EXIT_AT_OPEN", "status": "FILLED", "reason": reason, "deferral_days": 0})
                     exec_id_counter += 1
-                    execution_ledger.append({"exec_id": exec_id_counter, "order_id": order_id_counter, "date": date_str, "symbol": sym,
-                                             "action": "SELL", "shares": shares, "raw_price": raw_exit_price, "fill_price": fill_price,
-                                             "gross_val": gross_proceeds, "net_cash": cash_received, "fees": sell_fees["total"], "slippage": slip_loss})
+                    execution_ledger.append(self._exec_record(
+                        exec_id_counter, order_id_counter, date_str, sym, "SELL", shares,
+                        raw_exit_price, fill_price, gross_proceeds, cash_received, sell_fees, slip_loss,
+                        reason,
+                    ))
                     closed_trades.append({
                         "symbol": sym, "entry_date": pos["entry_date"].strftime("%Y-%m-%d"), "entry_price": pos["entry_raw_price"],
-                        "entry_fill_price": pos["entry_fill_price"], "exit_date": date_str, "exit_price": raw_exit_price,
+                        "entry_fill_price": pos["entry_fill_price"], "entry_fill_type": pos.get("entry_fill_type", "FILLED_OPEN"),
+                        "exit_date": date_str, "exit_price": raw_exit_price,
                         "exit_fill_price": fill_price, "shares": shares, "hold_days": (current_date - pos["entry_date"]).days,
                         "tax_lots": sale_tax_lots(pos, shares, cash_received, current_date, fill_price, sell_fees),
                         "gross_pnl": (raw_exit_price - pos["entry_raw_price"]) * shares, "net_pnl": cash_received - pos["total_entry_outlay"],
@@ -268,20 +316,11 @@ class BacktestEngine:
                 })
 
                 exec_id_counter += 1
-                execution_ledger.append({
-                    "exec_id": exec_id_counter,
-                    "order_id": order_id_counter,
-                    "date": date_str,
-                    "symbol": sym,
-                    "action": "SELL",
-                    "shares": shares,
-                    "raw_price": raw_exit_price,
-                    "fill_price": fill_price,
-                    "gross_val": gross_proceeds,
-                    "net_cash": cash_received,
-                    "fees": sell_fees["total"],
-                    "slippage": slip_loss,
-                })
+                execution_ledger.append(self._exec_record(
+                    exec_id_counter, order_id_counter, date_str, sym, "SELL", shares,
+                    raw_exit_price, fill_price, gross_proceeds, cash_received, sell_fees, slip_loss,
+                    "EXIT_AT_OPEN",
+                ))
 
                 gross_pnl = (raw_exit_price - pos["entry_raw_price"]) * shares
                 net_pnl = cash_received - pos["total_entry_outlay"]
@@ -290,6 +329,7 @@ class BacktestEngine:
                     "entry_date": pos["entry_date"].strftime("%Y-%m-%d"),
                     "entry_price": pos["entry_raw_price"],
                     "entry_fill_price": pos["entry_fill_price"],
+                    "entry_fill_type": pos.get("entry_fill_type", "FILLED_OPEN"),
                     "exit_date": date_str,
                     "exit_price": raw_exit_price,
                     "exit_fill_price": fill_price,
@@ -382,20 +422,11 @@ class BacktestEngine:
                 })
 
                 exec_id_counter += 1
-                execution_ledger.append({
-                    "exec_id": exec_id_counter,
-                    "order_id": order_id_counter,
-                    "date": date_str,
-                    "symbol": sym,
-                    "action": "SELL",
-                    "shares": shares,
-                    "raw_price": raw_exit_price,
-                    "fill_price": fill_price,
-                    "gross_val": gross_proceeds,
-                    "net_cash": cash_received,
-                    "fees": sell_fees["total"],
-                    "slippage": slip_loss,
-                })
+                execution_ledger.append(self._exec_record(
+                    exec_id_counter, order_id_counter, date_str, sym, "SELL", shares,
+                    raw_exit_price, fill_price, gross_proceeds, cash_received, sell_fees, slip_loss,
+                    "EXIT_AT_OPEN",
+                ))
 
                 gross_pnl = (raw_exit_price - pos["entry_raw_price"]) * shares
                 net_pnl = cash_received - pos["total_entry_outlay"]
@@ -404,6 +435,7 @@ class BacktestEngine:
                     "entry_date": pos["entry_date"].strftime("%Y-%m-%d"),
                     "entry_price": pos["entry_raw_price"],
                     "entry_fill_price": pos["entry_fill_price"],
+                    "entry_fill_type": pos.get("entry_fill_type", "FILLED_OPEN"),
                     "exit_date": date_str,
                     "exit_price": raw_exit_price,
                     "exit_fill_price": fill_price,
@@ -513,20 +545,11 @@ class BacktestEngine:
                     })
 
                     exec_id_counter += 1
-                    execution_ledger.append({
-                        "exec_id": exec_id_counter,
-                        "order_id": order_id_counter,
-                        "date": date_str,
-                        "symbol": sym,
-                        "action": "SELL",
-                        "shares": shares,
-                        "raw_price": raw_exit_price,
-                        "fill_price": fill_price,
-                        "gross_val": gross_proceeds,
-                        "net_cash": cash_received,
-                        "fees": sell_fees["total"],
-                        "slippage": slip_loss,
-                    })
+                    execution_ledger.append(self._exec_record(
+                        exec_id_counter, order_id_counter, date_str, sym, "SELL", shares,
+                        raw_exit_price, fill_price, gross_proceeds, cash_received, sell_fees, slip_loss,
+                        "EXIT_AT_OPEN",
+                    ))
 
                     gross_pnl = (raw_exit_price - pos["entry_raw_price"]) * shares
                     net_pnl = cash_received - pos["total_entry_outlay"]
@@ -535,6 +558,7 @@ class BacktestEngine:
                         "entry_date": pos["entry_date"].strftime("%Y-%m-%d"),
                         "entry_price": pos["entry_raw_price"],
                         "entry_fill_price": pos["entry_fill_price"],
+                        "entry_fill_type": pos.get("entry_fill_type", "FILLED_OPEN"),
                         "exit_date": date_str,
                         "exit_price": raw_exit_price,
                         "exit_fill_price": fill_price,
@@ -632,24 +656,39 @@ class BacktestEngine:
                         continue
                     bar = execution_bar(day_rows.iloc[0])
                     actual_open = float(bar["open"])
+                    actual_low = float(bar["low"])
+                    exec_mode = getattr(self.config, "execution_mode", "open_only")
+                    sizing_basis = getattr(self.config, "sizing_basis", "open")
+                    round_tick = getattr(self.config, "round_limit_to_tick", False) or (exec_mode == "day_limit")
 
                     # Buy limit price cap (+2%)
                     signal_bar = df_sym.loc[df_sym["date"] == d_dec].iloc[-1]
                     signal_ratio = adjustment_factor(day_rows.iloc[0]) / adjustment_factor(signal_bar)
-                    limit_cap_price = p_decision_close / signal_ratio * (1.0 + self.config.limit_cap_pct)
-                    if actual_open > limit_cap_price:
+                    prev_close_exec_basis = p_decision_close / signal_ratio
+                    raw_cap_price = prev_close_exec_basis * (1.0 + self.config.limit_cap_pct)
+                    limit_cap_price = round_to_nse_tick(raw_cap_price, "down") if round_tick else raw_cap_price
+
+                    raw_buy_price, buy_fill_type = resolve_buy_limit_fill(
+                        actual_open, actual_low, limit_cap_price, exec_mode
+                    )
+                    if raw_buy_price is None:
                         had_rebal_skips = True
                         skipped_orders_count += 1
                         order_id_counter += 1
+                        skip_reason = (
+                            f"Open {actual_open:.2f}, Low {actual_low:.2f} > Cap {limit_cap_price:.2f}"
+                            if buy_fill_type == "SKIPPED_LOW_ABOVE_CAP"
+                            else f"Open {actual_open:.2f} > Cap {limit_cap_price:.2f}"
+                        )
                         order_ledger.append({
                             "order_id": order_id_counter,
                             "date": date_str,
                             "symbol": sym,
                             "action": "BUY",
                             "shares": 0,
-                            "order_type": "ENTRY_AT_OPEN",
-                            "status": "SKIPPED_GAP_LIMIT_EXCEEDED",
-                            "reason": f"Open {actual_open:.2f} > Cap {limit_cap_price:.2f}",
+                            "order_type": "DAY_LIMIT_AMO" if exec_mode == "day_limit" else "ENTRY_AT_OPEN",
+                            "status": buy_fill_type,
+                            "reason": skip_reason,
                             "deferral_days": 0,
                         })
                         continue
@@ -668,7 +707,7 @@ class BacktestEngine:
                             "symbol": sym,
                             "action": "BUY",
                             "shares": 0,
-                            "order_type": "ENTRY_AT_OPEN",
+                            "order_type": "DAY_LIMIT_AMO" if exec_mode == "day_limit" else "ENTRY_AT_OPEN",
                             "status": "SKIPPED_UPPER_CIRCUIT",
                             "reason": "Locked upper circuit",
                             "deferral_days": 0,
@@ -676,16 +715,28 @@ class BacktestEngine:
                         continue
 
                     buffer_mult = 1.0 + self.config.fees_buffer_pct
-                    sized_shares = int(alloc // (actual_open * buffer_mult))
-                    est_fill_px = actual_open * (1.0 + self._slip(sym, bar, actual_open, max(sized_shares, 1), "BUY"))
-                    shares_submitted = int(alloc // (est_fill_px * buffer_mult))
+                    if sizing_basis == "prev_close":
+                        shares_submitted = calc_prev_close_buy_shares(
+                            slot_budget=alloc,
+                            prev_close=prev_close_exec_basis,
+                            limit_px=limit_cap_price,
+                            amo_cash_reserve_pct=getattr(self.config, "amo_cash_reserve_pct", 0.0),
+                            fees_buffer_pct=self.config.fees_buffer_pct,
+                        )
+                        if math.isfinite(max_exec_val) and raw_buy_price > 0:
+                            shares_submitted = min(shares_submitted, int(max_exec_val // raw_buy_price))
+                    else:
+                        sized_shares = int(alloc // (raw_buy_price * buffer_mult))
+                        est_fill_px = raw_buy_price * (1.0 + self._slip(sym, bar, raw_buy_price, max(sized_shares, 1), "BUY"))
+                        shares_submitted = int(alloc // (est_fill_px * buffer_mult))
+
                     if shares_submitted <= 0:
                         had_rebal_skips = True
                         skipped_orders_count += 1
                         continue
 
-                    fill_price = actual_open * (1.0 + self._slip(sym, bar, actual_open, shares_submitted, "BUY"))
-                    gross_buy_val = shares_submitted * actual_open
+                    fill_price = raw_buy_price * (1.0 + self._slip(sym, bar, raw_buy_price, shares_submitted, "BUY"))
+                    gross_buy_val = shares_submitted * raw_buy_price
                     slipped_buy_val = shares_submitted * fill_price
                     buy_slip_loss = slipped_buy_val - gross_buy_val
                     buy_fees = calc_buy_fees_exact(slipped_buy_val, current_date, self.config)
@@ -695,8 +746,8 @@ class BacktestEngine:
                     while total_outlay > cash and shares_submitted > 0:
                         shares_submitted -= 1
                         # Re-price slippage at the reduced size (order-size-aware cost model), exactly as the paper manager does.
-                        fill_price = actual_open * (1.0 + self._slip(sym, bar, actual_open, max(shares_submitted, 1), "BUY"))
-                        gross_buy_val = shares_submitted * actual_open
+                        fill_price = raw_buy_price * (1.0 + self._slip(sym, bar, raw_buy_price, max(shares_submitted, 1), "BUY"))
+                        gross_buy_val = shares_submitted * raw_buy_price
                         slipped_buy_val = shares_submitted * fill_price
                         buy_slip_loss = slipped_buy_val - gross_buy_val
                         buy_fees = calc_buy_fees_exact(slipped_buy_val, current_date, self.config)
@@ -713,7 +764,7 @@ class BacktestEngine:
                             "symbol": sym,
                             "action": "BUY",
                             "shares": shares_submitted,
-                            "order_type": "ENTRY_AT_OPEN",
+                            "order_type": "DAY_LIMIT_AMO" if exec_mode == "day_limit" else "ENTRY_AT_OPEN",
                             "status": "REJECTED_INSUFFICIENT_CASH",
                             "reason": f"Required {total_outlay:.2f} > Cash {cash:.2f}",
                             "deferral_days": 0,
@@ -737,27 +788,18 @@ class BacktestEngine:
                         "symbol": sym,
                         "action": "BUY",
                         "shares": shares_submitted,
-                        "order_type": "ENTRY_AT_OPEN",
+                        "order_type": "DAY_LIMIT_AMO" if exec_mode == "day_limit" else "ENTRY_AT_OPEN",
                         "status": "FILLED",
                         "reason": f"RANK_{ranked_df.loc[sym, 'rank'] if 'rank' in ranked_df.columns else 1}",
                         "deferral_days": 0,
                     })
 
                     exec_id_counter += 1
-                    execution_ledger.append({
-                        "exec_id": exec_id_counter,
-                        "order_id": order_id_counter,
-                        "date": date_str,
-                        "symbol": sym,
-                        "action": "BUY",
-                        "shares": shares_submitted,
-                        "raw_price": actual_open,
-                        "fill_price": fill_price,
-                        "gross_val": gross_buy_val,
-                        "net_cash": -total_outlay,
-                        "fees": buy_fees["total"],
-                        "slippage": buy_slip_loss,
-                    })
+                    execution_ledger.append(self._exec_record(
+                        exec_id_counter, order_id_counter, date_str, sym, "BUY", shares_submitted,
+                        raw_buy_price, fill_price, gross_buy_val, -total_outlay, buy_fees, buy_slip_loss,
+                        buy_fill_type,
+                    ))
 
                     open_positions[sym] = {
                         "symbol": sym,
@@ -766,8 +808,9 @@ class BacktestEngine:
                         "price_adjustment_factor": adjustment_factor(day_rows.iloc[0]),
                         "tax_lots": [{"shares": shares_submitted, "entry_date": current_date,
                                       "outlay": total_outlay, "buy_stt": buy_fees["stt"]}],
-                        "entry_raw_price": actual_open,
+                        "entry_raw_price": raw_buy_price,
                         "entry_fill_price": fill_price,
+                        "entry_fill_type": buy_fill_type,
                         "entry_slip_loss": buy_slip_loss,
                         "buy_fees": buy_fees,
                         "total_entry_outlay": total_outlay,
@@ -898,12 +941,21 @@ class BacktestEngine:
         if order_ledger_df.empty:
             order_ledger_df = pd.DataFrame(columns=order_cols)
 
-        exec_cols = ["exec_id", "order_id", "date", "symbol", "action", "shares", "raw_price", "fill_price", "gross_val", "net_cash", "fees", "slippage"]
+        exec_cols = [
+            "exec_id", "order_id", "date", "symbol", "action", "shares",
+            "raw_price", "raw_fill_price", "fill_price", "fill_type",
+            "gross_val", "net_cash", "fees", "fees_breakdown",
+            "slippage", "slippage_cost", "slippage_bps",
+        ]
         exec_ledger_df = pd.DataFrame(execution_ledger)
         if exec_ledger_df.empty:
             exec_ledger_df = pd.DataFrame(columns=exec_cols)
 
-        trade_cols = ["symbol", "entry_date", "entry_price", "entry_fill_price", "exit_date", "exit_price", "exit_fill_price", "shares", "hold_days", "gross_pnl", "net_pnl", "total_fees", "total_slippage", "exit_reason", "deferral_days"]
+        trade_cols = [
+            "symbol", "entry_date", "entry_price", "entry_fill_price", "entry_fill_type",
+            "exit_date", "exit_price", "exit_fill_price", "shares", "hold_days",
+            "gross_pnl", "net_pnl", "total_fees", "total_slippage", "exit_reason", "deferral_days",
+        ]
         trades_df = pd.DataFrame(closed_trades)
         if trades_df.empty:
             trades_df = pd.DataFrame(columns=trade_cols)

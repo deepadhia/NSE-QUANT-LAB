@@ -47,10 +47,18 @@ def execute_strategy_morning_fills(strat_doc: dict, universe: dict, exec_dt: pd.
     mode = strat_doc.get("mode", "paper")
     rebal_freq = strat_doc.get("rebalance_frequency", "MONTHLY")
     max_entry_price = strat_doc.get("max_entry_price")          # entry-only price cap (Rs); None/absent = off
+    execution_mode = strat_doc.get("execution_mode", "open_only")
+    sizing_basis = strat_doc.get("sizing_basis", "open")
+    amo_cash_reserve_pct = float(strat_doc.get("amo_cash_reserve_pct", 0.0))
+    slippage_model = strat_doc.get("slippage_model", "strategy")
+    round_limit_to_tick = bool(strat_doc.get("round_limit_to_tick", execution_mode == "day_limit"))
 
     logger.info("-" * 65)
     logger.info(f"EXECUTING STRATEGY MORNING FILLS: {strategy_id.upper()} (Mode: {mode.upper()})")
-    logger.info(f"   Config from DB: Capital=INR {initial_capital:,.2f} | Slots={portfolio_size} | Rebalance={rebal_freq} | Approach={exec_approach} | PriceCap={max_entry_price or 'off'}")
+    logger.info(
+        f"   Config from DB: Capital=INR {initial_capital:,.2f} | Slots={portfolio_size} | Rebalance={rebal_freq} "
+        f"| Approach={exec_approach} | PriceCap={max_entry_price or 'off'} | FillMode={execution_mode} | Sizing={sizing_basis}"
+    )
     logger.info("-" * 65)
 
     cfg = PaperTradingConfig(
@@ -65,6 +73,11 @@ def execute_strategy_morning_fills(strat_doc: dict, universe: dict, exec_dt: pd.
         mode=mode,
         rebalance_frequency=rebal_freq,
         max_entry_price=float(max_entry_price) if max_entry_price else None,
+        execution_mode=execution_mode,
+        sizing_basis=sizing_basis,
+        amo_cash_reserve_pct=amo_cash_reserve_pct,
+        slippage_model=slippage_model,
+        round_limit_to_tick=round_limit_to_tick,
     )
     strategy = get_strategy(strategy_class, cfg)
     manager = PaperTradingManager(strategy=strategy, config=cfg, db=db)

@@ -14,7 +14,13 @@ from ..base_strategy import BaseStrategy
 from ..config import PaperTradingConfig
 from ..db.mongo_client import MongoDatabase
 from ..db.models import OrderModel, ExecutionModel, PositionModel, TradeModel, DailyNavModel, StrategyModel
-from ..execution import is_locked_down, is_locked_up
+from ..execution import (
+    calc_prev_close_buy_shares,
+    is_locked_down,
+    is_locked_up,
+    resolve_buy_limit_fill,
+    round_to_nse_tick,
+)
 from ..fees import calc_buy_fees_exact, calc_sell_fees_exact
 from ..notifications.telegram import TelegramNotifier
 from ..entry_filters import apply_entry_price_cap
@@ -610,6 +616,9 @@ class PaperTradingManager:
                     entry_outlay=outlay, entry_fees=float(prior["fees"]), last_close=float(prior["raw_price"]),
                     market_value=float(prior["gross_val"]), unrealized_pnl=0.0,
                     peak_price=fill_price,
+                    entry_fill_type=prior.get("fill_type"),
+                    model_open_price=prior.get("raw_fill_price") or prior.get("raw_price"),
+                    entry_slippage_bps=prior.get("slippage_bps"),
                 )
                 self.db.positions.replace_one({"strategy_id": self.config.strategy_id, "mode": self._mode, "symbol": sym},
                                               pos_model.to_dict(), upsert=True)
@@ -990,12 +999,30 @@ class PaperTradingManager:
 
             new_buys = candidate_pool[:max(0, open_slots + backup_slots)]
 
+            exec_mode = getattr(self.config, "execution_mode", "open_only")
+            sizing_basis = getattr(self.config, "sizing_basis", "open")
+            round_tick = getattr(self.config, "round_limit_to_tick", False) or (exec_mode == "day_limit")
+
             for sym in new_buys:
                 ord_id = self._order_id("BUY", date_str, sym)
                 c_px = float(candidates_df.loc[sym, "close"])
-                lim_px = c_px * (1.0 + self.config.limit_cap_pct)
-                denom = c_px * (1.0 + self.config.slippage_pct + self.config.fees_buffer_pct)
-                est_sh = int(target_alloc // denom) if denom > 0 else 0
+                raw_lim_px = c_px * (1.0 + self.config.limit_cap_pct)
+                lim_px = round_to_nse_tick(raw_lim_px, "down") if round_tick else raw_lim_px
+                if sizing_basis == "prev_close":
+                    est_sh = calc_prev_close_buy_shares(
+                        slot_budget=target_alloc,
+                        prev_close=c_px,
+                        limit_px=lim_px,
+                        amo_cash_reserve_pct=getattr(self.config, "amo_cash_reserve_pct", 0.0),
+                        fees_buffer_pct=self.config.fees_buffer_pct,
+                    )
+                    staged_shares = est_sh
+                    order_type = "DAY_LIMIT_AMO" if exec_mode == "day_limit" else "ENTRY_AT_OPEN"
+                else:
+                    denom = c_px * (1.0 + self.config.slippage_pct + self.config.fees_buffer_pct)
+                    est_sh = int(target_alloc // denom) if denom > 0 else 0
+                    staged_shares = 0  # Sized dynamically at open fill
+                    order_type = "ENTRY_AT_OPEN"
                 rk = f"RANK_{candidates_df.loc[sym, 'rank'] if 'rank' in candidates_df.columns else 1}"
 
                 order = OrderModel(
@@ -1004,22 +1031,27 @@ class PaperTradingManager:
                     mode=self._mode,
                     symbol=sym,
                     action="BUY",
-                    shares=0,  # Sized dynamically at open fill
+                    shares=staged_shares,
                     price=c_px,
-                    order_type="ENTRY_AT_OPEN",
+                    order_type=order_type,
                     status="PENDING_OPEN",
                     reason=rk,
                     signal_date=date_str,
                 )
                 self._stage_order(order)
-                buys_to_log.append({
+                buy_ticket = {
+                    "action": "BUY",
                     "symbol": sym,
                     "alloc": target_alloc,
                     "close": c_px,
                     "limit_price": lim_px,
                     "est_shares": est_sh,
                     "reason": rk,
-                })
+                }
+                if exec_mode == "day_limit" or sizing_basis == "prev_close":
+                    buy_ticket["est_value"] = round(est_sh * c_px, 2)
+                    buy_ticket["route_tag"] = "Route: Dhan Pre-Open AMO"
+                buys_to_log.append(buy_ticket)
 
             if is_rebal:
                 self.db.strategies.update_one(
@@ -1108,10 +1140,12 @@ class PaperTradingManager:
         return {"adt_prev": adt, "sig_prev": sig, "series": str(last["series"]) if "series" in prev_rows.columns else "EQ"}
 
     def _slip(self, sym: str, bar: Dict[str, Any], price: float, shares: int, side: str) -> float:
-        """Per-leg slippage fraction: the strategy's liquidity-tiered model when it defines one, else flat config."""
+        """Per-leg slippage fraction: flat config.slippage_pct when slippage_model=='flat', else strategy hook."""
+        if getattr(self.config, "slippage_model", "strategy") == "flat":
+            return float(self.config.slippage_pct)
         fn = getattr(self.strategy, "slippage_pct_for", None)
         if fn is None:
-            return self.config.slippage_pct
+            return float(self.config.slippage_pct)
         return float(fn(sym, bar, float(price), int(shares), side))
 
     def _audit_fill(self, order: Dict[str, Any], sym: str, side: str, shares: int, bar: Dict[str, Any],
@@ -1456,12 +1490,17 @@ class PaperTradingManager:
                 retained_ids.add(order["order_id"])
                 no_quote.append({"symbol": sym, "reason": "NO_LIQUIDITY: no executable bid; sell retained"})
                 continue
+            exec_mode = getattr(self.config, "execution_mode", "open_only")
+            raw_sell_price = open_px if (exec_mode == "day_limit" and open_px > 0) else open_price
             shares = int(pos["shares"])  # always the CURRENT holding (a corporate action may have changed it since staging)
-            fill_price = open_price * (1.0 - self._slip(sym, bar, open_price, shares, "SELL"))
+            slip_frac = self._slip(sym, bar, raw_sell_price, shares, "SELL")
+            fill_price = raw_sell_price * (1.0 - slip_frac)
             gross_val = shares * fill_price
             fees_dict = calc_sell_fees_exact(gross_val, execution_date, self.config)
             net_proceeds = gross_val - fees_dict["total"]
             cash += net_proceeds
+            sell_slip_total = round((raw_sell_price - fill_price) * shares, 2)
+            slip_bps = round(slip_frac * 1e4, 2)
 
             # Ordered, idempotent writes (each step is safe to repeat; _recover_fill resumes from any crash point):
             # execution -> cash (once, keyed by exec_id) -> trade (once) -> position delete -> order FILLED.
@@ -1474,18 +1513,23 @@ class PaperTradingManager:
                 symbol=sym,
                 action="SELL",
                 shares=shares,
-                raw_price=open_price,
+                raw_price=raw_sell_price,
+                raw_fill_price=raw_sell_price,
                 fill_price=fill_price,
+                fill_type="EXIT_AT_OPEN",
                 gross_val=gross_val,
                 net_cash=net_proceeds,
                 fees=fees_dict["total"],
-                slippage=round((open_price - fill_price) * shares, 2),
+                fees_breakdown=fees_dict,
+                slippage=sell_slip_total,
+                slippage_cost=sell_slip_total,
+                slippage_bps=slip_bps,
                 session_date=date_str,
             )
             self._record_execution(exec_model)
             self._persist_cash(cash, date_str, exec_id)
-            self._audit_fill(order, sym, "SELL", shares, bar, open_price, fill_price, date_str)
-            self._record_trade(pos, order, shares, open_price, fill_price, net_proceeds, fees_dict["total"], execution_date, date_str, exec_id)
+            self._audit_fill(order, sym, "SELL", shares, bar, raw_sell_price, fill_price, date_str)
+            self._record_trade(pos, order, shares, raw_sell_price, fill_price, net_proceeds, fees_dict["total"], execution_date, date_str, exec_id)
             self.db.positions.delete_one({"strategy_id": self.config.strategy_id, "mode": self._mode, "symbol": sym})
             positions.pop(sym, None)
 
@@ -1494,7 +1538,11 @@ class PaperTradingManager:
                 {"order_id": order["order_id"]},
                 {"$set": {"status": "FILLED", "execution_date": date_str}}
             )
-            fills_log.append({"action": "SELL", "symbol": sym, "shares": shares, "fill_price": fill_price})
+            fills_log.append({
+                "action": "SELL", "symbol": sym, "shares": shares,
+                "raw_price": raw_sell_price, "fill_price": fill_price,
+                "fill_type": "EXIT_AT_OPEN", "slippage_bps": slip_bps, "fees": fees_dict["total"],
+            })
 
         # 2. Execute Buys
         # Re-estimate current equity for sizing
@@ -1583,18 +1631,48 @@ class PaperTradingManager:
                 retained_ids.add(order["order_id"])
                 no_quote.append({"symbol": sym, "reason": "NO_LIQUIDITY: no executable ask; buy retained"})
                 continue
+            exec_mode = getattr(self.config, "execution_mode", "open_only")
+            sizing_basis = getattr(self.config, "sizing_basis", "open")
+            round_tick = getattr(self.config, "round_limit_to_tick", False) or (exec_mode == "day_limit")
+
+            # In day_limit (Pre-Open AMO) mode, check NSE's settled equilibrium Open (bar["open"]),
+            # not the 09:16 continuous-book ask which may already have run away post-09:15 open.
+            fill_check_open = open_px if (exec_mode == "day_limit" and open_px > 0) else open_price
+
             signal_close = float(order.get("price") or 0.0)
             ref_close = signal_close if signal_close > 0 else (prev_close if (prev_close and prev_close > 0) else 0.0)
+            raw_buy_price = fill_check_open
+            buy_fill_type = "PREOPEN_FILL" if exec_mode == "day_limit" else "FILLED_OPEN"
+            limit_cap_price = 0.0
             if ref_close > 0:
-                limit_cap_price = ref_close * (1.0 + self.config.limit_cap_pct)
-                if open_price > limit_cap_price:
-                    order["status"] = "SKIPPED_GAP_LIMIT_EXCEEDED"
+                raw_cap = ref_close * (1.0 + self.config.limit_cap_pct)
+                limit_cap_price = round_to_nse_tick(raw_cap, "down") if round_tick else raw_cap
+                raw_buy_price, buy_fill_type = resolve_buy_limit_fill(fill_check_open, low_px, limit_cap_price, exec_mode)
+                if raw_buy_price is None:
+                    if exec_mode == "day_limit" and bar.get("is_live_quote"):
+                        # At 09:16 IST, day's final Low is not yet known: retain as resting DAY limit until EOD settle.
+                        retained_ids.add(order["order_id"])
+                        self.db.orders.update_one(
+                            {"order_id": order["order_id"]},
+                            {"$set": {"note": "RESTING_DAY_LIMIT", "last_attempt": date_str}},
+                        )
+                        deferred_log.append({
+                            "symbol": sym,
+                            "reason": f"Resting DAY limit (Open ₹{fill_check_open:.2f} > Cap ₹{limit_cap_price:.2f})",
+                        })
+                        continue
+                    order["status"] = buy_fill_type
                     had_rebal_skips = True
                     self.db.orders.update_one(
                         {"order_id": order["order_id"]},
-                        {"$set": {"status": "SKIPPED_GAP_LIMIT_EXCEEDED", "execution_date": date_str}}
+                        {"$set": {"status": buy_fill_type, "execution_date": date_str}}
                     )
-                    deferred_log.append({"symbol": sym, "reason": f"Skipped: Open ₹{open_price:.2f} > +2% Cap ₹{limit_cap_price:.2f}"})
+                    skip_msg = (
+                        f"Skipped: Low ₹{low_px:.2f} > +2% Cap ₹{limit_cap_price:.2f}"
+                        if buy_fill_type == "SKIPPED_LOW_ABOVE_CAP"
+                        else f"Skipped: Open ₹{fill_check_open:.2f} > +2% Cap ₹{limit_cap_price:.2f}"
+                    )
+                    deferred_log.append({"symbol": sym, "reason": skip_msg})
                     continue
 
             # Volume participation cap: max 10% of 50-day average daily turnover
@@ -1605,12 +1683,26 @@ class PaperTradingManager:
             slot_cash_share = cash / float(open_slots_remain) if approach in ("APPROACH_1B", "APPROACH_3") else cash
             avail = min(target_alloc, slot_cash_share, cash, max_exec_val)
 
-            # Order size is set from the pre-slippage open (as the backtest engine does), then the cost model prices it
-            buffer_mult = 1.0 + self.config.fees_buffer_pct
-            sized_shares = int(avail // (open_price * buffer_mult))
-            est_fill_px = open_price * (1.0 + self._slip(sym, bar, open_price, max(sized_shares, 1), "BUY"))
-            est_cost_per_sh = est_fill_px * buffer_mult
-            shares = int(avail // est_cost_per_sh)
+            if sizing_basis == "prev_close":
+                shares = int(order.get("shares") or 0)
+                if ref_close > 0:
+                    avail_cap_shares = calc_prev_close_buy_shares(
+                        slot_budget=avail,
+                        prev_close=ref_close,
+                        limit_px=limit_cap_price or ref_close,
+                        amo_cash_reserve_pct=getattr(self.config, "amo_cash_reserve_pct", 0.0),
+                        fees_buffer_pct=self.config.fees_buffer_pct,
+                    )
+                    shares = avail_cap_shares if shares <= 0 else min(shares, avail_cap_shares)
+                if math.isfinite(max_exec_val) and raw_buy_price > 0:
+                    shares = min(shares, int(max_exec_val // raw_buy_price))
+            else:
+                # Order size is set from the pre-slippage open (as the backtest engine does), then the cost model prices it
+                buffer_mult = 1.0 + self.config.fees_buffer_pct
+                sized_shares = int(avail // (raw_buy_price * buffer_mult))
+                est_fill_px = raw_buy_price * (1.0 + self._slip(sym, bar, raw_buy_price, max(sized_shares, 1), "BUY"))
+                est_cost_per_sh = est_fill_px * buffer_mult
+                shares = int(avail // est_cost_per_sh)
 
             if shares <= 0:
                 order["status"] = "SKIPPED_UNAFFORDABLE"
@@ -1622,14 +1714,16 @@ class PaperTradingManager:
                 continue
 
             # Second-pass pricing: recompute fill_price at exact submitted share count (matches BacktestEngine)
-            fill_price = open_price * (1.0 + self._slip(sym, bar, open_price, shares, "BUY"))
+            slip_frac = self._slip(sym, bar, raw_buy_price, shares, "BUY")
+            fill_price = raw_buy_price * (1.0 + slip_frac)
             gross_val = shares * fill_price
             buy_fees = calc_buy_fees_exact(gross_val, execution_date, self.config)
             total_outlay = gross_val + buy_fees["total"]
 
             while total_outlay > cash and shares > 0:
                 shares -= 1
-                fill_price = open_price * (1.0 + self._slip(sym, bar, open_price, max(shares, 1), "BUY"))
+                slip_frac = self._slip(sym, bar, raw_buy_price, max(shares, 1), "BUY")
+                fill_price = raw_buy_price * (1.0 + slip_frac)
                 gross_val = shares * fill_price
                 buy_fees = calc_buy_fees_exact(gross_val, execution_date, self.config)
                 total_outlay = gross_val + buy_fees["total"]
@@ -1644,7 +1738,8 @@ class PaperTradingManager:
                 continue
 
             cash -= total_outlay
-            buy_slip_total = round((fill_price - open_price) * shares, 2)
+            buy_slip_total = round((fill_price - raw_buy_price) * shares, 2)
+            slip_bps = round(slip_frac * 1e4, 2)
 
             # Record Execution (deterministic id: a retry can never create a second execution for the same order)
             exec_id = f"EXEC_{order['order_id']}"
@@ -1656,17 +1751,22 @@ class PaperTradingManager:
                 symbol=sym,
                 action="BUY",
                 shares=shares,
-                raw_price=open_price,
+                raw_price=raw_buy_price,
+                raw_fill_price=raw_buy_price,
                 fill_price=fill_price,
+                fill_type=buy_fill_type,
                 gross_val=gross_val,
                 net_cash=-total_outlay,
                 fees=buy_fees["total"],
+                fees_breakdown=buy_fees,
                 slippage=buy_slip_total,
+                slippage_cost=buy_slip_total,
+                slippage_bps=slip_bps,
                 session_date=date_str,
             )
             self._record_execution(exec_model)
             self._persist_cash(cash, date_str, exec_id)
-            self._audit_fill(order, sym, "BUY", shares, bar, open_price, fill_price, date_str)
+            self._audit_fill(order, sym, "BUY", shares, bar, raw_buy_price, fill_price, date_str)
 
             # Add Position
             pos_model = PositionModel(
@@ -1674,12 +1774,16 @@ class PaperTradingManager:
                 mode=self._mode,
                 symbol=sym,
                 shares=shares,
-                entry_price=open_price,
+                entry_price=raw_buy_price,
                 entry_fill_price=fill_price,
+                entry_fill_type=buy_fill_type,
+                model_open_price=raw_buy_price,
+                model_qty=shares,
+                entry_slippage_bps=slip_bps,
                 entry_date=date_str,
                 entry_outlay=total_outlay,
                 entry_fees=buy_fees["total"],
-                last_close=open_price,
+                last_close=raw_buy_price,
                 market_value=gross_val,
                 unrealized_pnl=0.0,
                 peak_price=fill_price,
@@ -1697,7 +1801,11 @@ class PaperTradingManager:
                 {"order_id": order["order_id"]},
                 {"$set": {"status": "FILLED", "shares": shares, "execution_date": date_str}}
             )
-            fills_log.append({"action": "BUY", "symbol": sym, "shares": shares, "fill_price": fill_price})
+            fills_log.append({
+                "action": "BUY", "symbol": sym, "shares": shares,
+                "raw_price": raw_buy_price, "fill_price": fill_price,
+                "fill_type": buy_fill_type, "slippage_bps": slip_bps, "fees": buy_fees["total"],
+            })
 
         # Expire leftover PENDING_OPEN buys from earlier signal dates (e.g. unreached backup slots), except orders
         # retained this run because no price was available.
@@ -1727,6 +1835,7 @@ class PaperTradingManager:
                 "signal_date": {"$lt": date_str},
                 "status": {"$in": [
                     "SKIPPED_GAP_LIMIT_EXCEEDED",
+                    "SKIPPED_LOW_ABOVE_CAP",
                     "SKIPPED_LOCKED_UP",
                     "SKIPPED_UNAFFORDABLE",
                     "SKIPPED_MIN_OUTLAY",
@@ -1751,6 +1860,17 @@ class PaperTradingManager:
             })
             was_catchup_session = bool(strat_doc.get("is_catchup_session", False)) if isinstance(strat_doc, dict) else False
 
+            has_resting_day_limits = any(
+                isinstance(o, dict) and o.get("note") == "RESTING_DAY_LIMIT"
+                for o in self.db.orders.find({
+                    "strategy_id": self.config.strategy_id,
+                    "mode": self._mode,
+                    "action": "BUY",
+                    "status": "PENDING_OPEN",
+                    "order_id": {"$in": list(retained_ids)} if retained_ids else "__NONE__",
+                })
+            ) if retained_ids else False
+
             if len(positions) < self.config.portfolio_size and had_skips_today and not was_catchup_session:
                 logger.info(
                     f"[{self.config.strategy_id}] Empty slots ({len(positions)}/{self.config.portfolio_size}) after skips. "
@@ -1760,7 +1880,7 @@ class PaperTradingManager:
                     {"strategy_id": self.config.strategy_id, "mode": self._mode},
                     {"$set": {"catchup_eligible": True}}
                 )
-            else:
+            elif not has_resting_day_limits:
                 self.db.strategies.update_one(
                     {"strategy_id": self.config.strategy_id, "mode": self._mode},
                     {"$set": {"catchup_eligible": False, "is_catchup_session": False}}

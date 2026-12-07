@@ -50,6 +50,11 @@ class BacktestConfig:
 
     # Execution limits & buffers
     slippage_pct: float = 0.0010                 # 0.10% per leg
+    slippage_model: str = "strategy"             # "strategy" (cost_model hook if present) or "flat" (exact config.slippage_pct)
+    execution_mode: str = "open_only"            # "open_only" (strict open <= cap) or "day_limit" (Pre-Open + intraday fade)
+    sizing_basis: str = "open"                   # "open" (T open sizing) or "prev_close" (T-1 close deterministic AMO sizing)
+    amo_cash_reserve_pct: float = 0.0            # Optional reserve subtracted from slot budget when sizing_basis='prev_close'
+    round_limit_to_tick: bool = False            # Auto-enabled when execution_mode='day_limit'
     limit_cap_pct: float = 0.0200                # +2% gap limit cap
     gap_limit_cap_pct: Optional[float] = 0.02    # Alias
     gap_buffer_pct: float = 0.0150               # 1.5% sizing buffer

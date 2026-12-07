@@ -378,3 +378,51 @@ def test_send_periodic_report_all_respects_allowlist(monkeypatch):
 
     send_periodic_report.main()
     assert reported == ["fwd_trend_momentum_pit_50k_10slots_under1000"]
+
+
+def test_send_signal_alert_amo_ticket_and_raw_execution_alert():
+    """Verify AMO order sheet includes exact qty, PrevClose, limit, est value, route tag, and morning alert keeps raw tick separate from slippage."""
+    notifier = TelegramNotifier(bot_token="fake_token", chat_id="12345", enabled=True)
+    sent_messages = []
+    notifier.send_message = lambda text, parse_mode="HTML": (sent_messages.append(text) or True)
+
+    buys = [
+        {
+            "symbol": "SBC",
+            "action": "BUY",
+            "alloc": 5000.0,
+            "close": 71.06,
+            "limit_price": 72.48,
+            "est_shares": 70,
+            "est_value": 4974.20,
+            "reason": "RANK_3",
+            "route_tag": "Route: Dhan Pre-Open AMO",
+        }
+    ]
+    assert notifier.send_signal_alert("live_trend_momentum_pit_50k_10slots_under1000", "2026-12-04", buys, []) is True
+    sig_msg = sent_messages[-1]
+    assert "BUY" in sig_msg
+    assert "70 sh" in sig_msg
+    assert "PrevClose ₹71.06" in sig_msg or "Close ₹71.06" in sig_msg
+    assert "Limit ₹72.48" in sig_msg
+    assert "Est. ₹4,974" in sig_msg
+    assert "Route: Dhan Pre-Open AMO" in sig_msg
+
+    fills = [
+        {
+            "action": "BUY",
+            "symbol": "SETL",
+            "shares": 12,
+            "raw_price": 421.70,
+            "fill_price": 422.33,
+            "fill_type": "INTRADAY_FADE_FILL",
+            "slippage_bps": 15.0,
+            "fees": 5.90,
+        }
+    ]
+    assert notifier.send_execution_alert("live_trend_momentum_pit_50k_10slots_under1000", "2026-12-07", fills, [], nav=50000.0, cash=44933.70) is True
+    exec_msg = sent_messages[-1]
+    assert "₹421.70" in exec_msg
+    assert "INTRADAY_FADE_FILL" in exec_msg
+    assert "15.0 bps" in exec_msg
+    assert "₹422.33" not in exec_msg  # Raw tick shown, synthetic slipped price not printed as primary fill

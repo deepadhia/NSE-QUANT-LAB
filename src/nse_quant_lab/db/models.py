@@ -4,7 +4,7 @@ models.py -- Unified Schema Models for Backtest, Paper Trading & Real Execution
 
 from __future__ import annotations
 from dataclasses import dataclass, asdict, field
-from typing import Optional, Dict, Any
+from typing import Optional, Dict, Any, List
 from datetime import datetime, timezone
 
 
@@ -44,6 +44,11 @@ class ExecutionModel:
     net_cash: float
     fees: float
     slippage: float
+    raw_fill_price: Optional[float] = None
+    fill_type: Optional[str] = None     # "PREOPEN_FILL", "INTRADAY_FADE_FILL", "FILLED_OPEN", "EXIT_AT_OPEN"
+    slippage_bps: Optional[float] = None
+    slippage_cost: Optional[float] = None
+    fees_breakdown: Optional[Dict[str, float]] = None
     executed_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
     session_date: Optional[str] = None   # actual fill session; survives a later-day restart
 
@@ -73,6 +78,12 @@ class PositionModel:
     sma150_stop: Optional[float] = None
     stop_buffer_pct: Optional[float] = None
     peak_price: Optional[float] = None
+    entry_fill_type: Optional[str] = None
+    model_open_price: Optional[float] = None
+    model_qty: Optional[int] = None
+    broker_avg_price: Optional[float] = None
+    broker_qty: Optional[int] = None
+    entry_slippage_bps: Optional[float] = None
     applied_actions: list = field(default_factory=list)   # corporate-action keys already applied to shares/prices
     updated_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
@@ -172,6 +183,30 @@ class DailyPortfolioAuditModel:
     slippage_summary: Dict[str, Any]
     positions_snapshot: str = "CURRENT"   # "UNAVAILABLE_HISTORICAL": positions of a past date cannot be reconstructed from the live collection
     created_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
+
+    def to_dict(self) -> Dict[str, Any]:
+        return asdict(self)
+
+
+@dataclass
+class ExecutionAuditModel:
+    """Tracks model execution vs. actual broker fill per order for slippage & parity auditing."""
+    strategy_id: str
+    mode: str
+    date: str
+    symbol: str
+    side: str                           # "BUY", "SELL"
+    decision_close: float
+    nse_open: Optional[float]
+    engine_fill_type: str
+    engine_price: Optional[float]
+    engine_qty: int
+    broker_price: Optional[float]
+    broker_qty: int
+    qty_diff: int
+    status_match: bool
+    slippage_bps: Optional[float]
+    updated_at: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat())
 
     def to_dict(self) -> Dict[str, Any]:
         return asdict(self)
