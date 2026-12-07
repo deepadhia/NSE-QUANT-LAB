@@ -168,13 +168,20 @@ def _order_row(
 
 
 def _execution_row(doc: Dict[str, Any]) -> Dict[str, Any]:
+    action = doc.get("action")
+    raw_px = _num(doc.get("raw_price"))
+    fill_px = _num(doc.get("fill_price"))
+    if action == "RECONCILE_ADJ":
+        raw_px = None
+        fill_px = None
     return {
         "session_date": doc.get("session_date") or str(doc.get("executed_at") or "")[:10],
-        "symbol": doc.get("symbol"),
-        "action": doc.get("action"),
+        "symbol": "Cash Adj (Dhan)" if doc.get("symbol") == "CASH_ADJ" else doc.get("symbol"),
+        "action": "SYNC ADJ" if action == "RECONCILE_ADJ" else action,
         "shares": int(_num(doc.get("shares")) or 0),
-        "raw_price": _num(doc.get("raw_price")),
-        "fill_price": _num(doc.get("fill_price")),
+        "raw_price": raw_px,
+        "fill_price": fill_px,
+        "fill_type": doc.get("fill_type"),
         "fees": _num(doc.get("fees")),
         "net_cash": _num(doc.get("net_cash")),
     }
@@ -271,10 +278,18 @@ def _strategy_block(db, sdoc: Dict[str, Any], mode: str) -> Dict[str, Any]:
     if realized is not None and pnl_total is not None:
         total_pnl = realized + pnl_total
 
+    is_live = bool(sdoc.get("is_live") or sid.startswith("live_") or mode == "real")
+
     return {
         "strategy_id": sid,
         "name": sdoc.get("name") or sid,
         "status": sdoc.get("status", "ACTIVE"),
+        "is_live": is_live,
+        "execution_mode": sdoc.get("execution_mode", "open_only"),
+        "sizing_basis": sdoc.get("sizing_basis", "open"),
+        "portfolio_size": int(portfolio_size) if portfolio_size is not None else None,
+        "max_entry_price": _num(sdoc.get("max_entry_price")),
+        "last_reconciled_date": sdoc.get("last_reconciled_date"),
         "initial_capital": initial,
         "cash": cash,
         "cash_pct": (cash / total * 100.0)
@@ -308,11 +323,12 @@ def build_snapshot(db, mode: str = "paper") -> Dict[str, Any]:
         s for s in db.strategies.find({"mode": mode}) if s.get("strategy_id")
     ]
     blocks = [_strategy_block(db, s, mode) for s in sdocs]
-    # Live accounts first, archived last, then by id for a stable order.
+    # Live accounts first, then other ACTIVE strategies, paused next, archived last, then by id.
     blocks.sort(
         key=lambda b: (
             b["status"] == "ARCHIVED",
             b["status"] != "ACTIVE",
+            not b.get("is_live", False),
             b["strategy_id"],
         )
     )
@@ -371,39 +387,60 @@ PAGE_HTML = r"""<!doctype html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NSE Quant Lab - Portfolio</title>
 <style>
-:root{--bg:#0f1419;--card:#171d25;--line:#273040;--fg:#e6edf3;--mut:#8b98a8;--up:#3fb950;--down:#f85149;--warn:#d29922}
-@media (prefers-color-scheme:light){:root{--bg:#f4f6f8;--card:#fff;--line:#d8dee6;--fg:#1b2430;--mut:#5d6b7c;--up:#1a7f37;--down:#cf222e;--warn:#9a6700}}
+:root{--bg:#0d1117;--card:#161b22;--card-soft:#1c222b;--line:#28313d;--fg:#e6edf3;--mut:#8b949e;--up:#3fb950;--down:#f85149;--warn:#d29922;--accent:#58a6ff}
+@media (prefers-color-scheme:light){:root{--bg:#f5f7fa;--card:#fff;--card-soft:#f8fafc;--line:#d8dee6;--fg:#1b2430;--mut:#5d6b7c;--up:#1a7f37;--down:#cf222e;--warn:#9a6700;--accent:#0969da}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif}
-main{max-width:1240px;margin:0 auto;padding:16px}
-h1{font-size:18px;margin:0 0 4px}
-.sub{color:var(--mut);font-size:12px;margin-bottom:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:14px}
-.card h2{font-size:15px;margin:0 0 10px;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
-.badge{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:10px;padding:1px 8px;font-weight:400}
-.badge.exit{color:var(--down);border-color:var(--down);background:rgba(248,81,73,0.12);font-weight:600}
-.badge.buy{color:var(--up);border-color:var(--up);background:rgba(63,185,80,0.12);font-weight:600}
-.badge.warn{color:var(--warn);border-color:var(--warn);background:rgba(210,153,34,0.12);font-weight:600}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:10px;margin-bottom:12px}
-.kpi .l{color:var(--mut);font-size:11px;text-transform:uppercase;letter-spacing:.04em}
-.kpi .v{font-size:16px;font-weight:600;font-variant-numeric:tabular-nums}
-.sect-title{font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 6px}
+body{margin:0;background:var(--bg);color:var(--fg);font:14px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:1280px;margin:0 auto;padding:18px 16px 32px}
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+h1{font-size:20px;margin:0 0 3px;letter-spacing:-.01em}
+.sub{color:var(--mut);font-size:12px}
+.filters{display:flex;gap:6px;flex-wrap:wrap}
+.fbtn{background:var(--card);color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;font-weight:500;cursor:pointer}
+.fbtn.active{background:var(--accent);border-color:var(--accent);color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:16px}
+.card.live{border-color:rgba(63,185,80,.55);box-shadow:0 0 0 1px rgba(63,185,80,.15) inset}
+.card-head{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.card h2{font-size:16px;margin:0;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.badge{font-size:11px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:2px 9px;font-weight:500}
+.badge.live{color:var(--up);border-color:rgba(63,185,80,.5);background:rgba(63,185,80,.14);font-weight:700}
+.badge.mode{color:var(--accent);border-color:rgba(88,166,255,.35);background:rgba(88,166,255,.08)}
+.badge.exit{color:var(--down);border-color:var(--down);background:rgba(248,81,73,.12);font-weight:600}
+.badge.buy{color:var(--up);border-color:var(--up);background:rgba(63,185,80,.12);font-weight:600}
+.badge.warn{color:var(--warn);border-color:var(--warn);background:rgba(210,153,34,.12);font-weight:600}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin-bottom:14px}
+.kpi{background:var(--card-soft);border:1px solid var(--line);border-radius:8px;padding:8px 10px}
+.kpi .l{color:var(--mut);font-size:10.5px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:2px}
+.kpi .v{font-size:15px;font-weight:600;font-variant-numeric:tabular-nums}
+.sect-title{font-size:11.5px;font-weight:700;color:var(--mut);text-transform:uppercase;letter-spacing:.05em;margin:14px 0 8px}
+details.sect-box{margin-top:10px;border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card-soft)}
+details.sect-box summary{cursor:pointer;font-size:12px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.04em;user-select:none}
+details.sect-box[open] summary{margin-bottom:8px;color:var(--fg)}
 .tw{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-bottom:10px}
-th,td{padding:5px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
-th{color:var(--mut);font-weight:500;font-size:12px;text-align:right;cursor:pointer;user-select:none}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums;margin-bottom:4px;font-size:13px}
+th,td{padding:7px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--mut);font-weight:600;font-size:11.5px;text-align:right;cursor:pointer;user-select:none}
 tbody tr:hover{background:rgba(139,152,168,.08)}
 td{text-align:right}
-th:first-child,td:first-child{text-align:left}
+th:first-child,td:first-child{text-align:left;font-weight:600}
 .up{color:var(--up)}.down{color:var(--down)}.warn{color:var(--warn)}.mut{color:var(--mut)}
-.note{color:var(--mut);font-size:12px;margin-top:8px}
+.note{color:var(--mut);font-size:12px;margin-top:6px}
 #err{display:none;border:1px solid var(--down);color:var(--down);border-radius:8px;padding:10px;margin-bottom:14px}
 </style>
 </head>
 <body>
 <main>
-<h1>NSE Quant Lab - Portfolio tracker</h1>
-<div class="sub" id="meta">loading...</div>
+<div class="topbar">
+  <div>
+    <h1>NSE Quant Lab - Portfolio tracker</h1>
+    <div class="sub" id="meta">loading...</div>
+  </div>
+  <div class="filters" id="filters">
+    <button class="fbtn active" data-filter="all">All Strategies</button>
+    <button class="fbtn" data-filter="live">🟢 Live Only</button>
+    <button class="fbtn" data-filter="paper">🧪 Forward / Paper Models</button>
+  </div>
+</div>
 <div id="err"></div>
 <div id="root"></div>
 <div class="note">Read-only view of the database. "Last close" is the price stored by the last post-market pipeline run
@@ -418,6 +455,14 @@ const px  = v => v == null ? "-" : v.toLocaleString("en-IN", {minimumFractionDig
 const pct = v => v == null ? "-" : (v >= 0 ? "+" : "") + v.toFixed(2) + "%";
 const cls = v => v == null ? "mut" : (v > 0 ? "up" : (v < 0 ? "down" : ""));
 const sortState = {};
+let activeFilter = "all";
+document.getElementById("filters").addEventListener("click", ev => {
+  const btn = ev.target.closest(".fbtn");
+  if (!btn) return;
+  activeFilter = btn.dataset.filter || "all";
+  for (const b of document.querySelectorAll(".fbtn")) b.classList.toggle("active", b === btn);
+  if (window.__data) render(window.__data);
+});
 
 function el(tag, props, ...kids) {
   const e = document.createElement(tag);
@@ -562,36 +607,49 @@ function render(d) {
   window.__data = d;
   const root = document.getElementById("root");
   root.replaceChildren();
+  const visible = d.strategies.filter(s => {
+    if (activeFilter === "live") return !!s.is_live;
+    if (activeFilter === "paper") return !s.is_live;
+    return true;
+  });
   const t = d.totals;
-  const sum = el("div", {class: "card"}, el("h2", null, "All strategies (" + d.mode + ")"),
+  const sum = el("div", {class: "card"},
+    el("div", {class: "card-head"}, el("h2", null, "Overview (" + d.mode.toUpperCase() + ")", el("span", {class: "badge"}, d.strategies.length + " strategies"))),
     el("div", {class: "kpis"},
-      kpi("Total value", "Rs " + inr(t.total_value)),
-      kpi("Cash", "Rs " + inr(t.cash)),
-      kpi("Holdings", "Rs " + inr(t.holdings_value)),
-      kpi("Return vs capital", pct(t.return_pct), cls(t.return_pct)),
-      kpi("Realised P&L", "Rs " + inr(t.realized_pnl), cls(t.realized_pnl)),
-      kpi("Unrealised P&L", "Rs " + inr(t.unrealized_pnl), cls(t.unrealized_pnl)),
-      kpi("Total P&L", "Rs " + inr(t.total_pnl), cls(t.total_pnl)),
-      kpi("Open positions", String(t.open_positions)),
-      kpi("Pending orders", String(t.pending_orders_count || 0)),
-      kpi("Closed exits", String(t.closed_trades_count || 0))));
+      kpi("Total Value", "₹" + inr(t.total_value)),
+      kpi("Cash", "₹" + inr(t.cash)),
+      kpi("Holdings", "₹" + inr(t.holdings_value)),
+      kpi("Return", pct(t.return_pct), cls(t.return_pct)),
+      kpi("Realised P&L", "₹" + inr(t.realized_pnl), cls(t.realized_pnl)),
+      kpi("Unrealised P&L", "₹" + inr(t.unrealized_pnl), cls(t.unrealized_pnl)),
+      kpi("Total P&L", "₹" + inr(t.total_pnl), cls(t.total_pnl)),
+      kpi("Positions", String(t.open_positions)),
+      kpi("Queued", String(t.pending_orders_count || 0)),
+      kpi("Closed", String(t.closed_trades_count || 0))));
   root.append(sum);
 
-  for (const s of d.strategies) {
-    const h = el("h2", null, s.name, el("span", {class: "badge"}, s.strategy_id), el("span", {class: "badge"}, s.status));
+  for (const s of visible) {
+    const badges = [el("span", {class: "badge"}, s.strategy_id), el("span", {class: "badge"}, s.status)];
+    if (s.is_live) badges.unshift(el("span", {class: "badge live"}, "🟢 LIVE · DHAN SYNCED"));
+    if (s.execution_mode === "day_limit") badges.push(el("span", {class: "badge mode"}, "Pre-Open DAY Limit"));
+    if (s.sizing_basis === "prev_close") badges.push(el("span", {class: "badge mode"}, "PrevClose Sizing"));
+    if (s.max_entry_price != null) badges.push(el("span", {class: "badge"}, "< ₹" + inr(s.max_entry_price)));
+
+    const slotText = s.portfolio_size ? (s.open_positions + " / " + s.portfolio_size) : String(s.open_positions);
+    const h = el("h2", null, s.is_live ? "Live Small-Cap Momentum (₹50k · 10 Slots)" : s.name, ...badges);
     const k = el("div", {class: "kpis"},
-      kpi("Total value", "Rs " + inr(s.total_value)),
-      kpi("Cash", "Rs " + inr(s.cash) + (s.cash_pct == null ? "" : " (" + s.cash_pct.toFixed(1) + "%)")),
-      kpi("Holdings", "Rs " + inr(s.holdings_value)),
-      kpi("Return vs capital", pct(s.return_pct), cls(s.return_pct)),
-      kpi("Realised P&L", "Rs " + inr(s.realized_pnl), cls(s.realized_pnl)),
-      kpi("Unrealised P&L", "Rs " + inr(s.unrealized_pnl), cls(s.unrealized_pnl)),
-      kpi("Total P&L", "Rs " + inr(s.total_pnl), cls(s.total_pnl)),
-      kpi("Positions", String(s.open_positions)),
-      kpi("Closed exits", String(s.closed_trades_count)),
-      kpi("Last execution", s.last_execution_date || "-"),
-      kpi("Last EOD run", s.last_nav_date || "-"));
-    const card = el("div", {class: "card"}, h, k);
+      kpi("NAV / Equity", "₹" + inr(s.total_value)),
+      kpi("Cash", "₹" + inr(s.cash) + (s.cash_pct == null ? "" : " (" + s.cash_pct.toFixed(1) + "%)")),
+      kpi("Holdings", "₹" + inr(s.holdings_value)),
+      kpi("Net Return", pct(s.return_pct), cls(s.return_pct)),
+      kpi("Realised P&L", "₹" + inr(s.realized_pnl), cls(s.realized_pnl)),
+      kpi("Unrealised P&L (Net)", "₹" + inr(s.unrealized_pnl), cls(s.unrealized_pnl)),
+      kpi("Total P&L", "₹" + inr(s.total_pnl), cls(s.total_pnl)),
+      kpi("Slots Filled", slotText),
+      kpi("Closed Exits", String(s.closed_trades_count)),
+      kpi("Last EOD", s.last_nav_date || "-"),
+      kpi(s.last_reconciled_date ? "Dhan Synced" : "Last Exec", s.last_reconciled_date || s.last_execution_date || "-"));
+    const card = el("div", {class: s.is_live ? "card live" : "card"}, el("div", {class: "card-head"}, h), k);
 
     if (s.unpriced_symbols.length)
       card.append(el("div", {class: "warn"}, "Valuation unavailable: no last close for " + s.unpriced_symbols.join(", ")));
@@ -605,20 +663,24 @@ function render(d) {
     }
 
     if (s.recent_executions && s.recent_executions.length) {
-      card.append(el("div", {class: "sect-title"}, "Recent " + d.mode + " executions (latest " + s.recent_executions.length + ")"));
-      card.append(executionTable(s.recent_executions));
-      card.append(el("div", {class: "note"}, d.mode === "paper" ? "Model fills and fees from the execution ledger; these are not broker confirmations." : "Executions from the account ledger."));
+      const detExec = el("details", {class: "sect-box"},
+        el("summary", null, "Recent Executions (" + s.recent_executions.length + ")"),
+        executionTable(s.recent_executions),
+        el("div", {class: "note"}, s.is_live ? "Includes broker reconciliation adjustment rows alongside morning executions." : "Model fills and fees from the execution ledger."));
+      card.append(detExec);
     }
 
     if (s.closed_trades && s.closed_trades.length) {
-      card.append(el("div", {class: "sect-title"}, "Recent Exits / Closed Trades (" + s.closed_trades.length + ")"));
-      card.append(closedTradesTable(s.closed_trades));
-      card.append(el("div", {class: "note"}, "Peak high is the highest recorded held-session daily high. Legacy exits without a saved peak use an EOD estimate; an entry-day high may have preceded the 09:16 paper fill. Return % is net trade return after costs."));
+      const detTr = el("details", {class: "sect-box"},
+        el("summary", null, "Recent Exits / Closed Trades (" + s.closed_trades.length + ")"),
+        closedTradesTable(s.closed_trades),
+        el("div", {class: "note"}, "Peak high is the highest recorded held-session daily high. Return % is net trade return after costs."));
+      card.append(detTr);
     }
 
     root.append(card);
   }
-  document.getElementById("meta").textContent = "Updated " + new Date(d.generated_at).toLocaleString("en-IN") + " - auto-refresh every 60s";
+  document.getElementById("meta").textContent = "Updated " + new Date(d.generated_at).toLocaleString("en-IN") + " · auto-refresh every 60s";
 }
 
 async function load() {

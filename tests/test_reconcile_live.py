@@ -182,6 +182,9 @@ def test_reconcile_dry_run_is_readonly_and_apply_is_idempotent(tmp_path):
     setl_audit2 = next(a for a in db.get_collection("execution_audit").docs if a["symbol"] == "SETL")
     assert setl_audit2["engine_qty"] == 0
     assert setl_audit2["status_match"] is False
+    assert "DHAN RECONCILIATION" in res1["telegram_text"]
+    assert "Qty / Status Mismatches" in res1["telegram_text"]
+    assert "match=" not in res1["telegram_text"]
 
 
 def test_parse_dhan_tradebook_csv_vwap_aggregation(tmp_path):

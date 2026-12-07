@@ -413,3 +413,18 @@ def test_pending_buy_order_leaves_est_shares_none_when_equity_unavailable():
     buy = snap["strategies"][0]["pending_orders"][0]
     assert buy["limit_price"] == pytest.approx(510.0)
     assert buy["est_shares"] is None
+
+
+def test_live_strategies_are_sorted_first_with_is_live_flag():
+    db = FakeDb()
+    db.strategies.docs += [
+        {"strategy_id": "alpha_semivol_pit", "mode": "paper", "status": "ACTIVE", "initial_capital": 100_000.0, "cash": 100_000.0},
+        {"strategy_id": "fwd_trend_momentum_pit_50k_10slots", "mode": "paper", "status": "ACTIVE", "initial_capital": 50_000.0, "cash": 50_000.0},
+        {"strategy_id": "live_trend_momentum_pit_50k_10slots_under1000", "mode": "paper", "status": "ACTIVE", "initial_capital": 50_000.0, "cash": 50_000.0, "execution_mode": "day_limit", "sizing_basis": "prev_close"},
+    ]
+    snap = build_snapshot(db, "paper")
+    ids = [s["strategy_id"] for s in snap["strategies"]]
+    assert ids[0] == "live_trend_momentum_pit_50k_10slots_under1000"
+    assert snap["strategies"][0]["is_live"] is True
+    assert snap["strategies"][0]["execution_mode"] == "day_limit"
+    assert snap["strategies"][1]["is_live"] is False

@@ -245,32 +245,60 @@ def format_reconciliation_telegram(
     audit_rows: List[Dict[str, Any]],
     applied: bool,
 ) -> str:
-    """Format a concise Telegram reconciliation & slippage report."""
+    """Format a clean, mobile-readable HTML Telegram reconciliation report."""
+    from html import escape as e
+
+    icon = "✅" if applied else "🔍"
     mode_tag = "APPLIED" if applied else "DRY-RUN"
+    nav_d = float(summary["nav_delta_inr"])
+    sf_inr = float(summary["shortfall_inr"])
+    nav_d_str = f"{'+' if nav_d >= 0 else '-'}₹{abs(nav_d):,.2f}"
+    sf_str = f"{'+' if sf_inr >= 0 else '-'}₹{abs(sf_inr):,.2f}"
     lines = [
-        f"RECONCILE ({mode_tag}) | {exec_date}",
-        f"Strategy: {strategy_id}",
-        f"Live NAV (Dhan): Rs {summary['live_nav']:,.2f} | Cash: Rs {summary['live_cash']:,.2f} ({summary['live_positions']} pos)",
-        f"Model NAV (Engine): Rs {summary['model_nav']:,.2f} | Cash: Rs {summary['model_cash']:,.2f} ({summary['model_positions']} pos)",
-        f"NAV Delta: Rs {summary['nav_delta_inr']:+,.2f}",
-        f"Execution Shortfall vs NSE Open: Rs {summary['shortfall_inr']:+,.2f} ({summary['shortfall_bps']:+.1f} bps)",
+        f"{icon} <b>DHAN RECONCILIATION ({mode_tag}) · {e(exec_date)}</b>",
+        f"<code>{e(strategy_id)}</code>",
+        "",
+        "<b>💰 Portfolio Summary</b>",
+        f"  • <b>Live (Dhan):</b> ₹{summary['live_nav']:,.2f} <i>(Holdings ₹{summary['live_holdings_val']:,.2f} · Cash ₹{summary['live_cash']:,.2f} · {summary['live_positions']} pos)</i>",
+        f"  • <b>Model (Engine):</b> ₹{summary['model_nav']:,.2f} <i>(Cash ₹{summary['model_cash']:,.2f} · {summary['model_positions']} pos)</i>",
+        f"  • <b>NAV Delta:</b> {nav_d_str}",
+        f"  • <b>Slippage vs NSE Open:</b> {sf_str} ({summary['shortfall_bps']:+.1f} bps)",
     ]
+
     outliers = summary.get("outliers") or []
-    if outliers:
-        lines.append("")
-        lines.append(f"Outliers ({len(outliers)}):")
-        for o in outliers:
-            slip = f"{o['slippage_bps']:+.1f}bps" if o.get("slippage_bps") is not None else "n/a"
-            eng_px_str = f"{o['engine_price']:.2f}" if o.get("engine_price") is not None else "SKIP"
-            brk_px_str = f"{o['broker_price']:.2f}" if o.get("broker_price") is not None else "NONE"
+    mismatches = [o for o in outliers if o.get("qty_diff", 0) != 0 or not o.get("status_match", True)]
+    slip_outliers = sorted(
+        [o for o in outliers if o not in mismatches],
+        key=lambda x: abs(float(x.get("slippage_bps") or 0.0)),
+        reverse=True,
+    )
+
+    if mismatches:
+        lines.extend(["", f"<b>🚨 Qty / Status Mismatches ({len(mismatches)})</b>"])
+        for o in mismatches:
+            sym = e(str(o["symbol"]))
+            if o["engine_qty"] == 0:
+                eng_part = "<i>SKIPPED</i>"
+            else:
+                eng_part = f"{o['engine_qty']} sh"
+            brk_px = f"₹{o['broker_price']:,.2f}" if o.get("broker_price") is not None else "NONE"
+            slip = f" · {o['slippage_bps']:+.1f} bps vs Open" if o.get("slippage_bps") is not None else ""
             lines.append(
-                f"  - {o['symbol']}: eng {o['engine_qty']}@{eng_px_str} "
-                f"vs dhan {o['broker_qty']}@{brk_px_str} "
-                f"(dQty={o['qty_diff']:+d}, slip={slip}, match={o['status_match']})"
+                f"  • <b>{sym}</b>: Engine {eng_part} → Dhan <b>{o['broker_qty']} @ {brk_px}</b> ({o['qty_diff']:+d} sh{slip})"
             )
-    else:
-        lines.append("")
-        lines.append("Outliers: None (all qty/status within <=25 bps)")
+
+    if slip_outliers:
+        lines.extend(["", f"<b>⚠️ Slippage &gt; 25 bps vs NSE Open ({len(slip_outliers)})</b>"])
+        for o in slip_outliers:
+            sym = e(str(o["symbol"]))
+            op_str = f"₹{o['nse_open']:,.2f}" if o.get("nse_open") is not None else "n/a"
+            brk_str = f"₹{o['broker_price']:,.2f}" if o.get("broker_price") is not None else "NONE"
+            slip = f"{o['slippage_bps']:+.1f} bps" if o.get("slippage_bps") is not None else "n/a"
+            lines.append(f"  • <b>{sym}</b> ({o['broker_qty']} sh): Open {op_str} → Dhan {brk_str} (<b>{slip}</b>)")
+
+    if not mismatches and not slip_outliers:
+        lines.extend(["", "✅ <b>All fills matched within ±25 bps of NSE Open.</b>"])
+
     return "\n".join(lines)
 
 
